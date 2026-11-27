@@ -35,7 +35,7 @@ Mathematics
 Informatics
   Information Theory
   Computation Theory
-    Computibility Theory
+    Computability Theory
       Turing Machine
       Lambda Calculus
     Complexity Theory
