@@ -600,6 +600,11 @@ a.site-brand-container:hover {
   color: var(--toc-highlight);
 }
 
+/* The minimal skin's "On this page" label (styles/minimal.css). */
+.toc-label {
+  display: none;
+}
+
 /* The post title heads the outline; clicking it returns to the top. */
 .sidebar-inner a.post-toc-title {
   border-bottom: 1px solid var(--rule);

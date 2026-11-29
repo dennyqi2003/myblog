@@ -1,18 +1,21 @@
 <script setup>
-// The switches in the bottom-right corner: background picture on/off (off by
-// default), and — only while the picture is off — night mode. Both states
-// live on <html> (data-bg, data-theme), which an inline script in index.html
-// sets before first paint; this component flips them and remembers the choice.
+// The switches in the bottom-right corner: the minimal skin on/off, background
+// picture on/off (off by default, and not offered in the minimal skin), and —
+// only while the picture is off — night mode. All three states live on <html>
+// (data-skin, data-bg, data-theme), which an inline script in index.html sets
+// before first paint; this component flips them and remembers the choice.
 import { onMounted, ref } from 'vue'
 import FaIcon from './FaIcon.vue'
 
 const bgOn = ref(false)
 const dark = ref(false)
+const minimal = ref(false)
 
 onMounted(() => {
   const root = document.documentElement
   bgOn.value = root.dataset.bg === 'on'
   dark.value = root.dataset.theme === 'dark'
+  minimal.value = root.dataset.skin === 'minimal'
 })
 
 function remember(key, value) {
@@ -29,6 +32,20 @@ function toggleBg() {
   if (bgOn.value) root.dataset.bg = 'on'
   else delete root.dataset.bg
   remember('bg', bgOn.value ? 'on' : 'off')
+}
+
+/** The minimal skin has no background picture, so turning it on also turns
+ *  the picture off. */
+function toggleSkin() {
+  minimal.value = !minimal.value
+  const root = document.documentElement
+  if (minimal.value) {
+    root.dataset.skin = 'minimal'
+    if (bgOn.value) toggleBg()
+  } else {
+    delete root.dataset.skin
+  }
+  remember('skin', minimal.value ? 'minimal' : 'default')
 }
 
 function toggleTheme() {
@@ -56,6 +73,17 @@ function toggleTheme() {
       </button>
     </Transition>
     <button
+      class="corner-button"
+      type="button"
+      :aria-pressed="minimal"
+      :title="minimal ? 'Default skin' : 'Minimal skin'"
+      aria-label="Toggle minimal skin"
+      @click="toggleSkin"
+    >
+      <FaIcon name="columns" />
+    </button>
+    <button
+      v-if="!minimal"
       class="corner-button"
       type="button"
       :aria-pressed="bgOn"

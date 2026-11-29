@@ -7,6 +7,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { byHash } from '../data.js'
 import { outlineOf } from '../toc.js'
+import FaIcon from './FaIcon.vue'
 import TocList from './TocList.vue'
 
 const emit = defineEmits(['navigate'])
@@ -65,6 +66,17 @@ const topHeight = computed(() => expanded.value.top)
 
 let sections = []
 
+/** Room a heading keeps above it when scrolled to: its CSS scroll-margin-top,
+ *  which the minimal skin sets to clear its sticky top bar (0 otherwise). */
+function marginOf(el) {
+  return el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0
+}
+
+/** Window scroll position that puts a heading at the top of the view. */
+function scrollTopOf(el) {
+  return el.getBoundingClientRect().top + window.scrollY - marginOf(el)
+}
+
 function collectSections() {
   sections = outline.value.flat.map((node) => document.getElementById(node.id))
   const row = container.value?.querySelector('.post-toc .nav-item')
@@ -75,7 +87,7 @@ function collectSections() {
  *  the top of the window; before the first one, the first one. */
 function updateActiveNav() {
   if (!sections.length) return
-  let index = sections.findIndex((el) => el?.getBoundingClientRect().top > 10)
+  let index = sections.findIndex((el) => el && el.getBoundingClientRect().top - marginOf(el) > 10)
   if (index === -1) index = sections.length - 1
   else if (index > 0) index--
   if (index !== currentIndex.value) currentIndex.value = index
@@ -107,8 +119,7 @@ let stopFollowing = null
 
 function followHeading(target) {
   stopFollowing?.()
-  const align = () =>
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
+  const align = () => window.scrollTo({ top: scrollTopOf(target), behavior: 'instant' })
   const observer = new ResizeObserver(align)
   observer.observe(target.closest('.markdown-body') ?? document.body)
   const stop = () => {
@@ -126,7 +137,7 @@ function jump(id) {
   const target = document.getElementById(id)
   if (!target) return
   // Straight to the heading, no scroll animation.
-  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
+  window.scrollTo({ top: scrollTopOf(target), behavior: 'instant' })
   followHeading(target)
   // replaceState rather than pushState: the router owns history entries.
   history.replaceState(history.state, '', `#${encodeURIComponent(id)}`)
@@ -171,6 +182,8 @@ onBeforeUnmount(() => {
     <div v-if="hasToc" class="sidebar-inner toc-card">
       <div ref="container" class="toc-scroll">
         <div class="post-toc">
+          <!-- Shown only in the minimal skin, in place of the post title. -->
+          <p class="toc-label"><FaIcon name="outline" />On this page</p>
           <a class="post-toc-title" :href="route.path" @click.prevent="toTitle">
             {{ postTitle }}
           </a>

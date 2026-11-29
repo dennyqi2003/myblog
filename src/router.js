@@ -59,7 +59,18 @@ export function createAppRouter(ssr = false) {
     history: ssr ? createMemoryHistory('/') : createWebHistory('/'),
     routes,
     scrollBehavior(to, from, saved) {
-      if (to.hash) return { el: to.hash, top: 64 }
+      if (to.hash) {
+        // 64px of air above the heading, or more if the heading asks for it
+        // (the minimal skin's scroll-margin clears its sticky top bar).
+        let el = null
+        try {
+          el = document.getElementById(decodeURIComponent(to.hash.slice(1)))
+        } catch {
+          /* malformed hash */
+        }
+        const margin = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0
+        return { el: to.hash, top: Math.max(64, margin) }
+      }
       if (to.path !== from.path) return { top: 0 }
       // Same page. A saved position (back/forward) wins; otherwise the only
       // thing that changed is the query — picking a tag filters the list

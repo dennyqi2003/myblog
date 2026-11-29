@@ -1,0 +1,311 @@
+/* ---------------------------------------------------------------------------
+   Minimal skin — html[data-skin='minimal'], switched from the corner buttons.
+   A second look for the same pages, after the Claude Code docs
+   (code.claude.com/docs): one white sheet with no cards or shadows, the site
+   name and motto in a bar across the top, the menu as a plain list on the
+   left, and the outline on the right fully unfolded. Every rule here is
+   scoped to the skin; the default NexT look is untouched.
+   --------------------------------------------------------------------------- */
+
+html[data-skin='minimal'] {
+  --mn-side: 220px;
+  --mn-gap: 48px;
+  --mn-header-h: 64px;
+  --mn-top: calc(var(--mn-header-h) + 40px);
+
+  /* Outline and menu greys, from the docs: top-level entries a shade darker
+     and heavier than their children, the current entry near-black. */
+  --mn-toc-top: #505050;
+  --mn-toc-child: #707070;
+  --mn-nav: #3e3e3e;
+  --mn-strong: #0e0e0e;
+  --mn-active-bg: rgba(0, 0, 0, 0.06);
+
+  --content-width: 720px;
+  --layout-width: calc(2 * var(--mn-side) + 2 * var(--mn-gap) + var(--content-width));
+  --layout-shift: 0px;
+}
+
+html[data-skin='minimal'][data-theme='dark'] {
+  --mn-toc-top: #c4c4c4;
+  --mn-toc-child: #8f8f8f;
+  --mn-nav: #cccccc;
+  --mn-strong: #f2f2f2;
+  --mn-active-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* --- one white sheet ------------------------------------------------------- */
+
+html[data-skin='minimal'] body {
+  background: var(--card-solid);
+}
+
+html[data-skin='minimal'] .site-bg,
+html[data-skin='minimal'] .headband {
+  display: none;
+}
+
+html[data-skin='minimal'] .header,
+html[data-skin='minimal'] .sidebar-inner,
+html[data-skin='minimal'] .post-block,
+html[data-skin='minimal'] .pagination {
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-skin='minimal'] .post-block {
+  padding: 0;
+}
+
+/* The post list: entries divided by a hairline instead of stacked cards. */
+html[data-skin='minimal'] .post-block + .post-block,
+html[data-skin='minimal'] .post-block + .pagination {
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
+  margin-top: 40px;
+  padding-top: 40px;
+}
+
+/* --- brand: name and motto, dark on white ---------------------------------- */
+
+html[data-skin='minimal'] .site-brand-container {
+  background: transparent;
+}
+
+html[data-skin='minimal'] a.site-brand-container,
+html[data-skin='minimal'] a.site-brand-container:hover {
+  color: var(--text);
+}
+
+html[data-skin='minimal'] .site-title {
+  color: var(--mn-strong);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+html[data-skin='minimal'] .site-subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* --- menu: a plain list, the current page on a soft rounded fill ---------- */
+
+html[data-skin='minimal'] .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 24px;
+  padding: 0;
+}
+
+html[data-skin='minimal'] .menu-item a {
+  border-radius: 12px;
+  color: var(--mn-nav);
+  font-size: 14px;
+  padding: 6px 12px 6px 16px;
+}
+
+html[data-skin='minimal'] .menu-item a:hover {
+  background: var(--mn-active-bg);
+  color: var(--mn-strong);
+}
+
+html[data-skin='minimal'] .menu-item a.menu-item-active {
+  background: var(--mn-active-bg);
+  color: var(--mn-strong);
+}
+
+html[data-skin='minimal'] .menu-item .fa-icon {
+  display: none;
+}
+
+/* --- outline: "On this page", every level open ----------------------------- */
+
+html[data-skin='minimal'] .toc-column .toc-card {
+  padding: 0;
+  text-align: left;
+}
+
+/* A long outline still scrolls inside its column, just without a bar. */
+html[data-skin='minimal'] .toc-scroll {
+  scrollbar-width: none;
+}
+
+html[data-skin='minimal'] .toc-label {
+  align-items: center;
+  color: var(--mn-toc-top);
+  display: flex;
+  font-size: 14px;
+  gap: 8px;
+  line-height: 24px;
+  margin: 0 0 6px;
+}
+
+html[data-skin='minimal'] .toc-label .fa-icon {
+  height: 16px;
+  width: 16px;
+}
+
+html[data-skin='minimal'] .sidebar-inner a.post-toc-title {
+  display: none;
+}
+
+html[data-skin='minimal'] .post-toc {
+  font-size: 14px;
+}
+
+html[data-skin='minimal'] .post-toc ol {
+  padding: 0;
+}
+
+html[data-skin='minimal'] .post-toc ol.nav-child {
+  padding-left: 16px;
+}
+
+html[data-skin='minimal'] .post-toc ol > :last-child {
+  margin-bottom: 0;
+}
+
+/* Unfolded throughout, so the --height animation of the default skin is
+   overridden rather than used. */
+html[data-skin='minimal'] .post-toc .nav .nav-child,
+html[data-skin='minimal'] .post-toc .nav .active > .nav-child {
+  height: auto;
+  opacity: 1;
+  overflow: visible;
+  visibility: visible;
+}
+
+html[data-skin='minimal'] .post-toc .nav-item {
+  line-height: 24px;
+  overflow: visible;
+  white-space: normal;
+}
+
+html[data-skin='minimal'] .post-toc .nav a {
+  border-bottom: 0;
+  color: var(--mn-toc-child);
+  display: block;
+  font-weight: 400;
+  padding: 4px 0;
+}
+
+html[data-skin='minimal'] .post-toc ol.nav > li > a {
+  color: var(--mn-toc-top);
+  font-weight: 500;
+}
+
+html[data-skin='minimal'] .post-toc .nav a:hover,
+html[data-skin='minimal'] .post-toc .nav .active > a,
+html[data-skin='minimal'] .post-toc .nav .active-current > a,
+html[data-skin='minimal'] .post-toc .nav .active-current > a:hover {
+  border-bottom: 0;
+  color: var(--mn-strong);
+}
+
+/* --- three columns under a full-width top bar (wide screens) -------------- */
+
+@media (min-width: 992px) {
+  html[data-skin='minimal'] .main {
+    column-gap: var(--mn-gap);
+    grid-template-areas:
+      'brand brand brand'
+      'left content right';
+    grid-template-columns: var(--mn-side) minmax(0, 1fr) var(--mn-side);
+    row-gap: 40px;
+  }
+
+  /* The menu column and its header card stop being boxes: the brand, the
+     menu and the overview card become grid items of their own. */
+  html[data-skin='minimal'] .column,
+  html[data-skin='minimal'] .header {
+    display: contents;
+  }
+
+  /* The overview card (and the back-to-top inside it) is not part of this
+     look; the corner buttons stay. */
+  html[data-skin='minimal'] .column .sidebar {
+    display: none;
+  }
+
+  /* The bar's white and its rule reach past the grid to both window edges.
+     Shadows are drawn outside the box without making the page any wider,
+     so this cannot cause a sideways scroll; the clip keeps them to the
+     bar's own height plus the 1px rule. */
+  html[data-skin='minimal'] .site-brand-container {
+    align-items: center;
+    background: var(--card-solid);
+    box-shadow:
+      0 0 0 100vmax var(--card-solid),
+      0 1px 0 100vmax var(--border);
+    clip-path: inset(0 -100vmax -1px);
+    grid-area: brand;
+    height: var(--mn-header-h);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  html[data-skin='minimal'] .site-meta {
+    align-items: baseline;
+    display: flex;
+    gap: 14px;
+    line-height: 1.4;
+    padding: 0;
+    text-align: left;
+  }
+
+  html[data-skin='minimal'] .site-subtitle {
+    margin: 0;
+  }
+
+  /* Headings stop below the sticky bar when jumped to, from the outline or
+     from an in-page link. */
+  html[data-skin='minimal'] .markdown-body :is(h2, h3, h4, h5, h6) {
+    scroll-margin-top: calc(var(--mn-header-h) + 16px);
+  }
+
+  html[data-skin='minimal'] .site-nav {
+    align-self: start;
+    grid-area: left;
+    position: sticky;
+    top: var(--mn-top);
+  }
+
+  html[data-skin='minimal'] .toc-column {
+    max-height: calc(100vh - var(--mn-top) - 20px);
+    top: var(--mn-top);
+  }
+
+  html[data-skin='minimal'] .site-footer {
+    padding-left: calc(var(--mn-side) + var(--mn-gap));
+    padding-right: calc(var(--mn-side) + var(--mn-gap));
+  }
+}
+
+/* --- phones ---------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  /* Without card padding the text needs its own margin from the screen edge. */
+  html[data-skin='minimal'] .main-inner {
+    padding: 16px 20px;
+  }
+
+  html[data-skin='minimal'] .drawer {
+    background: var(--card-solid);
+  }
+
+  html[data-skin='minimal'] .header,
+  html[data-skin='minimal'] .sidebar-inner {
+    background: transparent;
+  }
+
+  html[data-skin='minimal'] .menu {
+    padding: 8px 12px;
+  }
+
+  html[data-skin='minimal'] .toc-column .toc-card {
+    padding: 16px 20px;
+  }
+}

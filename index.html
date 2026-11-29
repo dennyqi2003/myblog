@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>DennyQi's Blog</title>
-    <!-- Background and night mode are decided before first paint, so a reader
-         who turned the picture on (it is off by default) or chose night mode
-         never sees the page flash the other way on the next load. -->
+    <!-- Background, night mode and skin are decided before first paint, so a
+         reader who turned the picture on (it is off by default), chose night
+         mode or the minimal skin never sees the page flash the other way on
+         the next load. -->
     <script>
       try {
         var root = document.documentElement
         if (localStorage.getItem('bg') === 'on') root.dataset.bg = 'on'
         if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark'
+        // The minimal skin is a second look for the whole site; it has no
+        // background picture, so the two never apply together.
+        if (localStorage.getItem('skin') === 'minimal') {
+          root.dataset.skin = 'minimal'
+          delete root.dataset.bg
+        }
       } catch (e) {}
     </script>
   </head>
