@@ -76,6 +76,10 @@ Physics
 - 构建时会提示：文件里写了但没有任何笔记用到的分类（通常是拼写错误），以及同一个分类写了两次（以第一次为准）。
 - 改完需要重新构建才会生效。
 
+## 分类显示名
+
+分类在笔记和链接里用英文名，页面上显示的是 `src/data/category-names.txt` 里的名字。一行一个，写成 `English = 中文`，比如 `Music = 音乐`。没写进去的分类显示英文原名；想保留英文就写成 `English = English`。这个文件只在前端用，改完重新构建生效。
+
 ## 图片
 
 图片路径照 Typora 生成的样子写就行，比如 `![](C:\Users\...\image-123.png)` 或 `![](image%5Cfoo.png)`，都会解析成 `notes/image/` 里名为 `image-123.png` 的文件。路径**不**相对笔记所在的文件夹解析，只看文件名。
@@ -107,9 +111,10 @@ npm run preview   # 预览构建好的 dist/，http://127.0.0.1:4173
 
 ## 页面上的功能
 
-- **布局**：仿 hexo-theme-next 的 Pisces 主题。左边是黑框加菜单、下面是大纲或站点概览卡片，右边是文章卡片。左侧栏始终固定不动。
-- **文章大纲**：文章有标题时，左侧显示大纲，顶部是文章标题（点击回到顶部）。当前读到的章节高亮，只展开它所在的那一支；点条目平滑跳转。底部的「↑ xx%」显示阅读进度，点击回到顶部。
-- **右下角按钮**：图片按钮开关全屏背景图（`public/background.jpg`，默认关闭）；背景图关闭时会多出月亮按钮，切换夜间模式。两个选择都记在浏览器里。
+- **外观（简约皮肤）**：仿 Claude Code 文档的白底三栏。顶部是固定的标题栏（站名，下面一行是座右铭）；左边是菜单，进入文章后换成分类树，并展开到当前文章；中间是文章；右边是大纲「Contents」，所有层级都展开，当前章节加深。
+- **文章大纲**：标题自动编号（1、1.1、1.1.1），「参考资料 / 参考文献 / References」不编号。点条目瞬间跳到对应标题。
+- **右下角按钮**：只有一个白天 / 黑夜切换，选择记在浏览器里。
+- **旧皮肤（已隐藏，代码保留）**：原来仿 hexo-theme-next 的经典皮肤（灰底卡片、可选全屏背景图 `public/background.jpg`）以及它的切换按钮都还在代码里，只是关掉了。要恢复，把 `src/site.js` 里的 `skinSwitch` 和 `index.html` 开头脚本里的 `SKIN_SWITCH` 同时改成 `true`（两处必须一致），右下角就会重新出现皮肤切换和背景图按钮，默认仍是简约皮肤。经典皮肤的样式在 `src/styles/base.css`，简约皮肤是叠在它上面的 `src/styles/minimal.css`，不需要恢复任何文件。
 - **Categories**：手风琴式分类树，点一个分类展开，同级的其他分类自动收起；展开后直接列出这个分类下的文章。
 - **搜索**：标题和正文都能搜，命中处黄色高亮。中英文都支持，第一次打开搜索页时才下载索引。
 - **代码块**：带复制按钮，任何长度都完整显示，不折叠。
@@ -145,7 +150,11 @@ dist/                        index.html · categories/ · archive/ · search/ ·
 | `src/router.js` | 路由和页面标题 |
 | `src/views/` | 每个页面一个组件 |
 | `src/toc.js` | 给正文标题加锚点、生成侧边栏大纲 |
-| `src/components/SiteSidebar.vue` | 大纲 / 概览卡片、阅读进度、回到顶部 |
-| `src/styles/` | 布局与配色、正文排版、代码高亮主题 |
+| `src/data/category-names.txt` | 分类的中文显示名 |
+| `src/components/PostToc.vue` | 右侧大纲「Contents」、跟随滚动、点击跳转 |
+| `src/components/PostCategoryTree.vue` | 文章页左侧的分类树 |
+| `src/components/SiteSidebar.vue` | 概览卡片、回到顶部（经典皮肤用） |
+| `src/components/CornerButtons.vue` | 右下角按钮：白天 / 黑夜（以及隐藏的皮肤开关） |
+| `src/styles/` | 布局与配色、正文排版、代码高亮主题；`minimal.css` 是简约皮肤 |
 
 Markdown 渲染：GFM 表格和勾选框，`$…$` / `$$…$$` 公式由 KaTeX 渲染，单个换行即换行。`\[…\]` 和 `\(…\)` 会先转成 `$…$`。正文里的原始 HTML（`<img>`、`<u>`、`<div align="center">` 等）会保留。代码高亮用 highlight.js 的 Tokyo Night Dark 主题。

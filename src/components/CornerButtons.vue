@@ -1,11 +1,12 @@
 <script setup>
-// The switches in the bottom-right corner: minimal (the default) or classic
-// skin, background picture on/off (off by default, and only offered in the
-// classic skin), and —
-// only while the picture is off — night mode. All three states live on <html>
-// (data-skin, data-bg, data-theme), which an inline script in index.html sets
-// before first paint; this component flips them and remembers the choice.
+// The switches in the bottom-right corner: day/night, and — only while
+// site.skinSwitch is on — minimal (the default) or classic skin and, in the
+// classic skin, a background picture (night mode is offered only while the
+// picture is off). All three states live on <html> (data-skin, data-bg,
+// data-theme), which an inline script in index.html sets before first paint;
+// this component flips them and remembers the choice.
 import { onMounted, ref } from 'vue'
+import { site } from '../site.js'
 import FaIcon from './FaIcon.vue'
 
 const bgOn = ref(false)
@@ -73,7 +74,10 @@ function toggleTheme() {
         <FaIcon :name="dark ? 'sun' : 'moon'" />
       </button>
     </Transition>
+    <!-- The skin and background switches are hidden while site.skinSwitch is
+         off; only day/night is offered. -->
     <button
+      v-if="site.skinSwitch"
       class="corner-button"
       type="button"
       :aria-pressed="minimal"
@@ -84,7 +88,7 @@ function toggleTheme() {
       <FaIcon name="columns" />
     </button>
     <button
-      v-if="!minimal"
+      v-if="site.skinSwitch && !minimal"
       class="corner-button"
       type="button"
       :aria-pressed="bgOn"

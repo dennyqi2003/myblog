@@ -9,6 +9,11 @@ export const site = {
   avatar: '/avatar.jpg',
   description: 'A personal notebook — algorithms, logic, physics, music and readings.',
   perPage: 10,
+  /** Show the corner switches for the classic (NexT) skin and its background
+   *  picture. Off: every reader gets the minimal skin and only the day/night
+   *  switch is offered. The code behind both stays in place. Keep in step with
+   *  SKIN_SWITCH in index.html. */
+  skinSwitch: false,
 }
 
 const MONTHS = [

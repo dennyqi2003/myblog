@@ -100,6 +100,14 @@ the file does not mention come after the listed ones, alphabetically. The build
 warns about names it lists that no note uses (usually a typo) and names listed
 twice.
 
+### Category names
+
+Categories are filed and linked by their English names, but shown under the
+names in `src/data/category-names.txt`, one `English = 中文` per line (e.g.
+`Music = 音乐`). A category the file does not list is shown by its English
+name; to keep one in English, map it to itself. The file is read by the
+frontend only and takes effect on the next build.
+
 The **file name and folder carry no metadata** — they are only a way for you to
 find the file. Renaming or moving a note does change its URL, though: the post
 id is a hash of the note's path relative to `notes/`.
@@ -150,8 +158,12 @@ dist/                        index.html · categories/ · archive/ · search/ ·
 | `src/router.js` | Routes; `titleFor()` sets `<title>` without loading post bodies |
 | `src/views/` | One component per section of the sidebar |
 | `src/toc.js` | Heading anchors + the sidebar outline, derived from the rendered body |
-| `src/components/SiteSidebar.vue` | Outline / overview card, scroll tracking, back-to-top |
-| `src/styles/` | Layout tokens, note typography, syntax theme |
+| `src/components/PostToc.vue` | The outline ("Contents") column, scroll tracking, jumps |
+| `src/components/PostCategoryTree.vue` | Category tree beside a post, opened to that post |
+| `src/components/SiteSidebar.vue` | Overview card and back-to-top (classic skin) |
+| `src/components/CornerButtons.vue` | Corner switches: day/night (and the hidden skin switches) |
+| `src/categoryNames.js` | Display names for categories, from `src/data/category-names.txt` |
+| `src/styles/` | Layout tokens, note typography, syntax theme; `minimal.css` is the minimal skin |
 
 ### Markdown
 
@@ -181,13 +193,33 @@ Copy buttons on code blocks (always shown in full, never folded),
 and Mermaid diagrams — the diagram renderer is downloaded only if a page
 actually contains one.
 
-The layout copies hexo-theme-next's Pisces scheme: a brand + menu card and a
-sticky sidebar card on the left, the content card on the right. On a post with
-headings the sidebar card shows the outline (current section highlighted, its
-branch unfolded); elsewhere it shows the site overview. The corner buttons
-switch on a full-screen background picture (`public/background.jpg`, off by
-default) behind translucent cards, and — while the picture is off — a night
-mode. Both choices are remembered in `localStorage`.
+### Skins
+
+The site has two looks, chosen by `data-skin` on `<html>`:
+
+- **Minimal** (`html[data-skin='minimal']`, `src/styles/minimal.css`) — the
+  look every reader gets. A single white sheet after the Claude Code docs: the
+  site name over its motto in a sticky bar across the top; on the left the
+  menu, or on a post the category tree opened to that post; the article in
+  the middle; on the right the outline ("Contents"), every level unfolded,
+  current section darkened. The only corner button is day/night.
+- **Classic** (no `data-skin`) — the earlier hexo-theme-next (Pisces/Gemini)
+  look: grey page, cards, a brand + menu card and overview card on the left,
+  the outline card on the right, and an optional full-screen background
+  picture (`public/background.jpg`) behind translucent cards.
+
+**The classic skin and the background picture are switched off, not
+removed.** Their corner buttons are hidden and the reader's stored choice is
+ignored while `skinSwitch` is `false` in `src/site.js` *and* `SKIN_SWITCH` is
+`false` in the inline script in `index.html` (the two must agree — the script
+runs before the app to avoid a flash). Set both to `true` to bring back the
+skin switch (minimal stays the default; choosing classic is remembered under
+`localStorage.look`) and, in the classic skin, the background-picture switch.
+All the classic CSS (`src/styles/base.css`) and components are still in use
+underneath — the minimal skin is written as overrides on top of them — so
+nothing needs restoring.
+
+Night mode works in both skins and is remembered in `localStorage.theme`.
 
 ## Notes on the build
 
