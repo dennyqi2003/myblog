@@ -1,6 +1,7 @@
 <script setup>
-// The switches in the bottom-right corner: the minimal skin on/off, background
-// picture on/off (off by default, and not offered in the minimal skin), and —
+// The switches in the bottom-right corner: minimal (the default) or classic
+// skin, background picture on/off (off by default, and only offered in the
+// classic skin), and —
 // only while the picture is off — night mode. All three states live on <html>
 // (data-skin, data-bg, data-theme), which an inline script in index.html sets
 // before first paint; this component flips them and remembers the choice.
@@ -45,7 +46,7 @@ function toggleSkin() {
   } else {
     delete root.dataset.skin
   }
-  remember('skin', minimal.value ? 'minimal' : 'default')
+  remember('look', minimal.value ? 'minimal' : 'classic')
 }
 
 function toggleTheme() {
@@ -76,7 +77,7 @@ function toggleTheme() {
       class="corner-button"
       type="button"
       :aria-pressed="minimal"
-      :title="minimal ? 'Default skin' : 'Minimal skin'"
+      :title="minimal ? 'Classic skin' : 'Minimal skin'"
       aria-label="Toggle minimal skin"
       @click="toggleSkin"
     >

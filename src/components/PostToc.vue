@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
       <div ref="container" class="toc-scroll">
         <div class="post-toc">
           <!-- Shown only in the minimal skin, in place of the post title. -->
-          <p class="toc-label"><FaIcon name="outline" />On this page</p>
+          <p class="toc-label"><FaIcon name="outline" />Contents</p>
           <a class="post-toc-title" :href="route.path" @click.prevent="toTitle">
             {{ postTitle }}
           </a>

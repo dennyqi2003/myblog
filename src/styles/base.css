@@ -600,8 +600,10 @@ a.site-brand-container:hover {
   color: var(--toc-highlight);
 }
 
-/* The minimal skin's "On this page" label (styles/minimal.css). */
-.toc-label {
+/* The minimal skin's "Contents" label and its category tree on post pages
+   (styles/minimal.css). */
+.toc-label,
+.side-tree {
   display: none;
 }
 

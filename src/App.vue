@@ -5,6 +5,7 @@ import { site } from './site.js'
 import FaIcon from './components/FaIcon.vue'
 import SiteSidebar from './components/SiteSidebar.vue'
 import PostToc from './components/PostToc.vue'
+import PostCategoryTree from './components/PostCategoryTree.vue'
 import CornerButtons from './components/CornerButtons.vue'
 
 const route = useRoute()
@@ -50,7 +51,7 @@ const year = new Date().getFullYear()
       <router-link class="topbar-title" to="/">{{ site.title }}</router-link>
     </header>
 
-    <main class="main" :class="{ 'drawer-open': drawerOpen }">
+    <main class="main" :class="{ 'drawer-open': drawerOpen, 'on-post': route.name === 'post' }">
       <!-- On a wide screen the drawer box drops out of the layout (display:
            contents): the menu column sits left of the article and the outline
            right of it. On a phone the two slide in together as one drawer. -->
@@ -80,6 +81,10 @@ const year = new Date().getFullYear()
           </header>
 
           <SiteSidebar />
+
+          <!-- Minimal skin only: on a post, the category tree stands in for
+               the menu in the left column. -->
+          <PostCategoryTree v-if="route.name === 'post'" />
         </div>
 
         <PostToc @navigate="drawerOpen = false" />

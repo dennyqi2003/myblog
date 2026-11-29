@@ -22,7 +22,7 @@ const ICONS = {
     d: 'M16.5 12a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0zM12 1.75v2.5M12 19.75v2.5M4.75 4.75l1.77 1.77M17.48 17.48l1.77 1.77M1.75 12h2.5M19.75 12h2.5M4.75 19.25l1.77-1.77M17.48 6.52l1.77-1.77',
   },
   // Three left-aligned lines of falling length: the minimal skin's
-  // "On this page" outline label.
+  // "Contents" outline label.
   outline: {
     viewBox: '0 0 24 24',
     stroke: true,

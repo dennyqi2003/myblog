@@ -14,6 +14,8 @@ const props = defineProps({
   openPath: { type: String, default: '' },
   /** Tag path -> notes whose tags end exactly there, in display order. */
   direct: { type: Map, required: true },
+  /** Indent per level, in px (narrower in the post sidebar). */
+  indent: { type: Number, default: 22 },
 })
 
 const emit = defineEmits(['toggle'])
@@ -53,7 +55,7 @@ function onAfterLeave(el) {
     <button
       class="tag-row"
       type="button"
-      :style="{ paddingLeft: `${depth * 22 + 8}px` }"
+      :style="{ paddingLeft: `${depth * indent + 8}px` }"
       :aria-expanded="open"
       @click="emit('toggle', node.path)"
     >
@@ -78,6 +80,7 @@ function onAfterLeave(el) {
             :depth="depth + 1"
             :open-path="openPath"
             :direct="direct"
+            :indent="indent"
             @toggle="emit('toggle', $event)"
           />
         </ul>
@@ -86,7 +89,7 @@ function onAfterLeave(el) {
             <router-link
               class="tag-post"
               :to="`/post/${post.hash}/`"
-              :style="{ paddingLeft: `${(depth + 1) * 22 + 8}px` }"
+              :style="{ paddingLeft: `${(depth + 1) * indent + 8}px` }"
             >
               <span class="tag-post-title">{{ post.title }}</span>
               <time class="tag-post-date" :datetime="post.date">{{ formatDate(post.date) }}</time>

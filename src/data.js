@@ -20,6 +20,24 @@ export const postsByTag = (() => {
   return map
 })()
 
+/** Tag path -> notes whose tag list ends exactly there, in the order the
+ *  category tree lists them: by [^Order] ascending, then the notes without
+ *  one, all ties broken by title (A→Z). */
+export const postsDirectlyUnder = (() => {
+  const map = new Map()
+  for (const post of posts) {
+    const key = post.tags.join('/')
+    if (!key) continue
+    if (!map.has(key)) map.set(key, [])
+    map.get(key).push(post)
+  }
+  const rank = (post) => (post.order ?? Number.POSITIVE_INFINITY)
+  for (const list of map.values()) {
+    list.sort((a, b) => rank(a) - rank(b) || a.titleOrder - b.titleOrder)
+  }
+  return map
+})()
+
 export const years = (() => {
   const map = new Map()
   for (const post of posts) {
