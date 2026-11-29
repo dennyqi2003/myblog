@@ -4,6 +4,7 @@
 // on the left is a hollow ring while closed and filled while open.
 import { computed } from 'vue'
 import { formatDate } from '../site.js'
+import { categoryName } from '../categoryNames.js'
 
 defineOptions({ name: 'TagNode' })
 
@@ -60,7 +61,7 @@ function onAfterLeave(el) {
       @click="emit('toggle', node.path)"
     >
       <span class="tag-dot" aria-hidden="true" />
-      <span class="tag-label">{{ node.name }}</span>
+      <span class="tag-label">{{ categoryName(node.name) }}</span>
       <span class="tag-count">{{ node.count }}</span>
     </button>
 

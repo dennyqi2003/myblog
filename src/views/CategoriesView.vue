@@ -7,6 +7,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { postsByTag, postsDirectlyUnder, tagTree } from '../data.js'
 import TagNode from '../components/TagNode.vue'
+import { categoryName } from '../categoryNames.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -61,7 +62,7 @@ const openCount = computed(() => postsByTag.get(openPath.value)?.length ?? 0)
             type="button"
             @click="setOpen(step.path)"
           >
-            {{ step.name }}
+            {{ categoryName(step.name) }}
           </button>
         </template>
         <span class="trail-count">{{ openCount }} notes</span>

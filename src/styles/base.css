@@ -886,15 +886,15 @@ html:not([data-bg='on']) .corner-button[aria-label='Toggle background image'] .f
 }
 
 /* On the home page each item is a card of its own, so the rules go — and,
-   as in NexT, the title, meta line and button are centred over the excerpt. */
+   as in NexT, the title and meta line are centred over the excerpt. The
+   title is the way into the post; there is no "Read more" button. */
 .post-item.post-block {
   border: 0;
   padding: var(--card-padding);
 }
 
 .post-item.post-block .post-item-title,
-.post-item.post-block .post-meta,
-.post-item.post-block .post-button {
+.post-item.post-block .post-meta {
   text-align: center;
 }
 
@@ -964,37 +964,15 @@ html:not([data-bg='on']) .corner-button[aria-label='Toggle background image'] .f
   margin: 0 0 0.6em;
 }
 
-/* Without one, the opening text is a two-line teaser, as on Lil'Log. */
+/* Without one, the opening text is a three-line teaser. */
 .post-item.post-block .post-item-excerpt:not(.post-item-summary) {
   -webkit-box-orient: vertical;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
 }
 
-/* NexT .post-button .btn: outlined, fills black on hover. */
-.post-button {
-  margin-top: 16px;
-}
-
-.btn {
-  background: var(--btn-bg);
-  border: 2px solid var(--btn-border);
-  border-radius: 2px;
-  color: var(--btn-color);
-  display: inline-block;
-  font-size: 13px;
-  line-height: 2;
-  padding: 0 20px;
-  transition: background-color var(--t-next);
-}
-
-.btn:hover {
-  background: var(--btn-hover-bg);
-  border-color: var(--btn-hover-border);
-  color: var(--btn-hover-color);
-}
 
 /* --- pagination ----------------------------------------------------------- */
 

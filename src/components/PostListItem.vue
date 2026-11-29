@@ -57,8 +57,5 @@ const stagger = computed(() => Math.min(props.index, 8))
     </div>
     <div v-if="summaryHtml" class="post-item-excerpt post-item-summary" v-html="summaryHtml" />
     <p v-else-if="excerpt" class="post-item-excerpt" v-html="excerptHtml" />
-    <div class="post-button">
-      <router-link class="btn" :to="`/post/${post.hash}/`">Read more &raquo;</router-link>
-    </div>
   </article>
 </template>

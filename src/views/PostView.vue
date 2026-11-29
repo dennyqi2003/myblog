@@ -1,4 +1,5 @@
 <script setup>
+import { categoryName } from '../categoryNames.js'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { outlineOf } from '../toc.js'
@@ -44,7 +45,7 @@ const tagsWithCount = computed(() => {
             class="tag-chip"
             :to="`/categories/?t=${encodeURIComponent(tag.path)}`"
           >
-            {{ tag.name }}
+            {{ categoryName(tag.name) }}
           </router-link>
         </div>
 

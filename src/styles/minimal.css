@@ -9,6 +9,8 @@
    --------------------------------------------------------------------------- */
 
 html[data-skin='minimal'] {
+  /* The sheet: a warm off-white, as on the Claude Code docs. */
+  --mn-bg: #fdfdf7;
   --mn-side: 220px;
   --mn-gap: 48px;
   --mn-header-h: 72px;
@@ -28,6 +30,7 @@ html[data-skin='minimal'] {
 }
 
 html[data-skin='minimal'][data-theme='dark'] {
+  --mn-bg: var(--card-solid);
   --mn-toc-top: #c4c4c4;
   --mn-toc-child: #8f8f8f;
   --mn-nav: #cccccc;
@@ -38,7 +41,7 @@ html[data-skin='minimal'][data-theme='dark'] {
 /* --- one white sheet ------------------------------------------------------- */
 
 html[data-skin='minimal'] body {
-  background: var(--card-solid);
+  background: var(--mn-bg);
 }
 
 html[data-skin='minimal'] .site-bg,
@@ -65,6 +68,13 @@ html[data-skin='minimal'] .post-block + .pagination {
   box-shadow: none;
   margin-top: 40px;
   padding-top: 40px;
+}
+
+/* Screenshots (scores, figures) are mostly white paper; multiplied onto the
+   off-white sheet their white disappears into it and the ink is unchanged.
+   Light mode only: at night it would darken them into the grey. */
+html[data-skin='minimal']:not([data-theme='dark']) .markdown-body img {
+  mix-blend-mode: multiply;
 }
 
 /* --- brand: name and motto, dark on white ---------------------------------- */
@@ -235,9 +245,9 @@ html[data-skin='minimal'] .post-toc .nav .active-current > a:hover {
      bar's own height plus the 1px rule. */
   html[data-skin='minimal'] .site-brand-container {
     align-items: center;
-    background: var(--card-solid);
+    background: var(--mn-bg);
     box-shadow:
-      0 0 0 100vmax var(--card-solid),
+      0 0 0 100vmax var(--mn-bg),
       0 1px 0 100vmax var(--border);
     clip-path: inset(0 -100vmax -1px);
     grid-area: brand;
@@ -312,7 +322,7 @@ html[data-skin='minimal'] .post-toc .nav .active-current > a:hover {
   }
 
   html[data-skin='minimal'] .drawer {
-    background: var(--card-solid);
+    background: var(--mn-bg);
   }
 
   html[data-skin='minimal'] .header,
