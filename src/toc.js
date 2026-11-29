@@ -11,6 +11,9 @@ const ID_ATTR = /\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/i
 
 const cache = new Map()
 
+/** Headings that close a note with its sources get no section number. */
+const UNNUMBERED = /^(参考资料|参考文献|references?|bibliography)$/i
+
 function decodeEntities(text) {
   return text
     .replace(/&nbsp;/g, ' ')
@@ -65,7 +68,8 @@ export function buildOutline(html) {
   const levelOf = (tag, attrs) => (/\bclass\s*=\s*"[^"]*\bmd-h1\b/.test(attrs) ? 1 : Number(tag))
   let top = 7
   for (const [, tag, attrs = '', inner] of html.matchAll(HEADING)) {
-    if (headingText(inner)) top = Math.min(top, levelOf(tag, attrs))
+    const text = headingText(inner)
+    if (text && !UNNUMBERED.test(text)) top = Math.min(top, levelOf(tag, attrs))
   }
   const counts = [0, 0, 0, 0, 0, 0, 0]
 
@@ -73,13 +77,19 @@ export function buildOutline(html) {
   const out = html.replace(HEADING, (whole, tag, attrs = '', inner) => {
     const text = headingText(inner)
     if (!text) return whole
-    const level = levelOf(tag, attrs)
 
-    // Same rule as the CSS counters in the Typora theme: a skipped level
-    // shows as 0 (h2 followed straight by h4 gives 1.0.1).
-    counts[level]++
-    for (let l = level + 1; l < counts.length; l++) counts[l] = 0
-    const number = counts.slice(top, level + 1).join('.')
+    // A references heading is left unnumbered, does not advance the count,
+    // and sits at the top of the outline whatever its markdown level.
+    const unnumbered = UNNUMBERED.test(text)
+    const level = unnumbered ? Math.min(top, levelOf(tag, attrs)) : levelOf(tag, attrs)
+    let number = ''
+    if (!unnumbered) {
+      // Same rule as the CSS counters in the Typora theme: a skipped level
+      // shows as 0 (h2 followed straight by h4 gives 1.0.1).
+      counts[level]++
+      for (let l = level + 1; l < counts.length; l++) counts[l] = 0
+      number = counts.slice(top, level + 1).join('.')
+    }
 
     const existing = attrs.match(ID_ATTR)
     let id = existing ? existing[1] ?? existing[2] : ''
@@ -91,7 +101,7 @@ export function buildOutline(html) {
     }
 
     flat.push({ id, level, number, html: outlineHtml(inner), children: [] })
-    const numbered = `<span class="heading-number">${number}</span>${inner}`
+    const numbered = number ? `<span class="heading-number">${number}</span>${inner}` : inner
     const open = existing ? `<h${tag}${attrs}>` : `<h${tag} id="${id}"${attrs}>`
     return `${open}${numbered}</h${tag}>`
   })
