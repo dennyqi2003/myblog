@@ -75,12 +75,13 @@
   /* Article column as on lilianweng.github.io: 720px of text plus the 24px
      card padding either side. */
   --content-width: 768px;
-  /* Sidebar + gap + article. */
-  --layout-width: calc(var(--sidebar-width) + var(--sidebar-offset) + var(--content-width));
-  /* Sidebar + article are centred as one block. To nudge the whole block,
+  /* Menu column + gap + article + gap + outline column. The two side columns
+     are the same width, so the article sits in the middle of the window. */
+  --layout-width: calc(2 * var(--sidebar-width) + 2 * var(--sidebar-offset) + var(--content-width));
+  /* The three columns are centred as one block. To nudge the whole block,
      change --layout-shift: negative moves it left, positive moves it right
      (e.g. -40px). It never comes closer than 10px to the left edge. */
-  --layout-shift: -17px;
+  --layout-shift: 0px;
   --layout-left: max(10px, calc((100% - var(--layout-width)) / 2 + var(--layout-shift)));
   /* Card padding follows lilianweng.github.io's post entries. */
   --card-padding: 24px;
@@ -343,24 +344,35 @@ html[data-bg='on'] .site-bg {
 }
 
 .main {
-  align-items: stretch;
-  display: flex;
-  justify-content: space-between;
+  column-gap: var(--sidebar-offset);
+  display: grid;
+  grid-template-areas: 'left content right';
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
   margin: 0 0 0 var(--layout-left);
   max-width: calc(100% - 20px);
   width: var(--layout-width);
 }
 
-.column {
-  flex: 0 0 var(--sidebar-width);
-  width: var(--sidebar-width);
+/* On a wide screen the drawer box is not a box at all: its two children are
+   placed straight into the grid either side of the article. */
+.drawer {
+  display: contents;
 }
 
-/* The whole left column (brand, menu, sidebar card) stays in view on every
-   page. It is capped at the window height; when an outline is longer than
-   the room left, it scrolls inside its card rather than off the screen. */
+.column {
+  grid-area: left;
+}
+
+.toc-column {
+  grid-area: right;
+}
+
+/* Both side columns stay in view on every page. Each is capped at the window
+   height; an outline longer than that scrolls inside its own card rather than
+   off the screen. */
 @media (min-width: 992px) {
-  .column {
+  .column,
+  .toc-column {
     align-self: flex-start;
     display: flex;
     flex-direction: column;
@@ -383,6 +395,13 @@ html[data-bg='on'] .site-bg {
 
   .column .sidebar-inner {
     max-height: none;
+    min-height: 0;
+  }
+
+  /* Level with the top of the article and of the menu card opposite. */
+  .toc-column .toc-card {
+    margin-top: 0;
+    max-height: 100%;
     min-height: 0;
   }
 }
@@ -495,119 +514,24 @@ a.site-brand-container:hover {
   color: var(--text);
 }
 
-/* Tabs: collapsed to nothing unless the page has an outline. */
-.sidebar-nav {
-  font-size: 0.875em;
-  height: 0;
-  list-style: none;
-  margin: 0;
-  overflow: hidden;
-  padding-left: 0;
-  pointer-events: none;
-  transition: height var(--t-next), visibility var(--t-next);
-  visibility: hidden;
-}
-
-.sidebar-nav-active .sidebar-nav {
-  height: calc(2em + 1px);
-  pointer-events: unset;
-  visibility: unset;
-}
-
-.sidebar-nav li {
-  border-bottom: 1px solid transparent;
-  color: var(--text-body);
-  cursor: pointer;
-  display: inline-block;
-  transition: border-bottom-color var(--t-next), color var(--t-next);
-}
-
-.sidebar-nav li.sidebar-nav-overview {
-  margin-left: 10px;
-}
-
-.sidebar-nav li:hover {
-  color: var(--toc-highlight);
-}
-
-.sidebar-toc-active .sidebar-nav-toc,
-.sidebar-overview-active .sidebar-nav-overview {
-  border-bottom-color: var(--toc-highlight);
-  color: var(--toc-highlight);
-  transition-delay: 0.2s;
-}
-
-/* The two panels share one grid cell and cross-fade. */
-.sidebar-panel-container {
-  align-items: start;
-  display: grid;
-  flex: 1;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding-top: 0;
-  transition: padding-top var(--t-next);
-}
-
-.sidebar-nav-active .sidebar-panel-container {
-  padding-top: 20px;
-}
-
-.sidebar-panel {
-  animation: deactivate-sidebar-panel 0.2s ease-in-out;
-  grid-area: 1 / 1;
-  height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transform: translateY(0);
-  transition: opacity var(--t-next), transform var(--t-next), visibility var(--t-next);
-  transition-delay: 0s;
-  visibility: hidden;
-}
-
-.sidebar-nav-active .sidebar-panel,
-.sidebar-overview-active .sidebar-panel.post-toc-wrap {
-  transform: translateY(-20px);
-}
-
-.sidebar-overview-active:not(.sidebar-nav-active) .sidebar-panel.post-toc-wrap {
-  transition-delay: 0s, 0.2s, 0s;
-}
-
-.sidebar-overview-active .sidebar-panel.site-overview-wrap,
-.sidebar-toc-active .sidebar-panel.post-toc-wrap {
-  animation-name: activate-sidebar-panel;
-  height: auto;
-  opacity: 1;
-  pointer-events: unset;
-  transform: translateY(0);
-  transition-delay: 0.2s, 0.2s, 0s;
-  visibility: unset;
-}
-
-.sidebar-panel.site-overview-wrap {
+/* Left card: the site overview, always. */
+.site-overview-wrap {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* Right card: the outline. The scroll box is what keeps the current entry in
+   view when the outline is taller than the window. */
+.toc-card {
   justify-content: flex-start;
 }
 
-@keyframes deactivate-sidebar-panel {
-  from {
-    height: var(--inactive-panel-height, 0);
-  }
-  to {
-    height: var(--active-panel-height, 0);
-  }
-}
-
-@keyframes activate-sidebar-panel {
-  from {
-    height: var(--inactive-panel-height, auto);
-  }
-  to {
-    height: var(--active-panel-height, auto);
-  }
+.toc-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Outline. Only the current branch is unfolded; each open list animates to
@@ -795,8 +719,8 @@ a.site-brand-container:hover {
 /* --- content card and footer --- */
 
 .main-inner {
+  grid-area: content;
   min-width: 0;
-  width: calc(100% - var(--sidebar-width) - var(--sidebar-offset));
 }
 
 /* NexT Gemini: the content column is a stack of cards, one per post (and one
@@ -822,7 +746,7 @@ a.site-brand-container:hover {
   font-size: 13px;
   margin: 0 0 0 var(--layout-left);
   max-width: calc(100% - 20px);
-  padding: 20px 0 20px calc(var(--sidebar-width) + var(--sidebar-offset));
+  padding: 20px calc(var(--sidebar-width) + var(--sidebar-offset));
   text-align: center;
   width: var(--layout-width);
 }
@@ -1592,8 +1516,9 @@ a.page-number:hover {
     width: auto;
   }
 
-  /* Both sidebar cards — menu and outline — slide in together as a drawer. */
-  .column {
+  /* The menu column and the outline slide in together as a drawer. */
+  .drawer {
+    display: block;
     background: var(--body-bg);
     bottom: 0;
     box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
@@ -1607,8 +1532,12 @@ a.page-number:hover {
     z-index: 40;
   }
 
-  .column.open {
+  .drawer.open {
     transform: translateX(0);
+  }
+
+  .toc-column.empty {
+    display: none;
   }
 
   .header,
@@ -1624,7 +1553,7 @@ a.page-number:hover {
     max-height: none;
   }
 
-  .sidebar-panel-container {
+  .toc-scroll {
     overflow: visible;
   }
 

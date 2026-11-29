@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { site } from './site.js'
 import FaIcon from './components/FaIcon.vue'
 import SiteSidebar from './components/SiteSidebar.vue'
+import PostToc from './components/PostToc.vue'
 import CornerButtons from './components/CornerButtons.vue'
 
 const route = useRoute()
@@ -50,31 +51,38 @@ const year = new Date().getFullYear()
     </header>
 
     <main class="main" :class="{ 'drawer-open': drawerOpen }">
-      <div class="column" :class="{ open: drawerOpen }">
-        <header class="header">
-          <!-- The whole black box is the link home, not just the title. -->
-          <router-link class="site-brand-container brand" to="/">
-            <div class="site-meta">
-              <p class="site-title">{{ site.title }}</p>
-              <p class="site-subtitle">{{ site.subtitle }}</p>
-            </div>
-          </router-link>
+      <!-- On a wide screen the drawer box drops out of the layout (display:
+           contents): the menu column sits left of the article and the outline
+           right of it. On a phone the two slide in together as one drawer. -->
+      <div class="drawer" :class="{ open: drawerOpen }">
+        <div class="column">
+          <header class="header">
+            <!-- The whole black box is the link home, not just the title. -->
+            <router-link class="site-brand-container brand" to="/">
+              <div class="site-meta">
+                <p class="site-title">{{ site.title }}</p>
+                <p class="site-subtitle">{{ site.subtitle }}</p>
+              </div>
+            </router-link>
 
-          <nav class="site-nav">
-            <ul class="menu">
-              <li v-for="item in nav" :key="item.to" class="menu-item">
-                <router-link
-                  :to="item.to"
-                  :class="{ 'menu-item-active': current === item.to }"
-                >
-                  <FaIcon :name="item.icon" />{{ item.label }}
-                </router-link>
-              </li>
-            </ul>
-          </nav>
-        </header>
+            <nav class="site-nav">
+              <ul class="menu">
+                <li v-for="item in nav" :key="item.to" class="menu-item">
+                  <router-link
+                    :to="item.to"
+                    :class="{ 'menu-item-active': current === item.to }"
+                  >
+                    <FaIcon :name="item.icon" />{{ item.label }}
+                  </router-link>
+                </li>
+              </ul>
+            </nav>
+          </header>
 
-        <SiteSidebar @navigate="drawerOpen = false" />
+          <SiteSidebar />
+        </div>
+
+        <PostToc @navigate="drawerOpen = false" />
       </div>
 
       <div class="drawer-mask" :class="{ open: drawerOpen }" @click="drawerOpen = false" />
