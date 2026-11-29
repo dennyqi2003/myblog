@@ -661,6 +661,11 @@ a.site-brand-container:hover {
   color: var(--toc-link);
 }
 
+/* Section number in front of each outline entry, matching the body. */
+.post-toc .nav-number {
+  margin-right: 0.4em;
+}
+
 .post-toc .nav .active > a {
   border-bottom-color: var(--toc-highlight);
   color: var(--toc-highlight);

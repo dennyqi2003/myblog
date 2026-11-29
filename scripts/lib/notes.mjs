@@ -231,11 +231,16 @@ function rehypeImages() {
   }
 }
 
-/** The page supplies the <h1>; demote any in-body H1 so there is only one. */
+/** The page supplies the <h1>; demote any in-body H1 so there is only one.
+ *  The `md-h1` class keeps its markdown level visible to the frontend, which
+ *  styles it apart from a `##` and numbers the outline from it. */
 function rehypeDemoteHeadings() {
   return (tree) => {
     visit(tree, 'element', (node) => {
-      if (node.tagName === 'h1') node.tagName = 'h2'
+      if (node.tagName !== 'h1') return
+      node.tagName = 'h2'
+      const cls = node.properties.className
+      node.properties.className = [...(Array.isArray(cls) ? cls : cls ? [cls] : []), 'md-h1']
     })
   }
 }

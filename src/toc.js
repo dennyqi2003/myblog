@@ -52,17 +52,34 @@ function outlineHtml(inner) {
  * @param {string} html rendered post body
  * @returns {{ html: string, items: Array, flat: Array }}
  *   `html` — the body with an id on every h2–h6;
- *   `items` — nested outline, each node `{ id, level, html, children }`;
+ *   `items` — nested outline, each node `{ id, level, number, html, children }`;
  *   `flat` — the same nodes in document order (what the scroll spy indexes).
  */
 export function buildOutline(html) {
   const taken = new Set()
   for (const m of html.matchAll(/\sid\s*=\s*"([^"]*)"/g)) taken.add(m[1])
 
+  // Markdown level of every heading: a `#` arrives as h2.md-h1 (the page owns
+  // the real <h1>). Numbering starts from the note's highest level, so a note
+  // whose top headings are `##` is numbered 1, 1.1, … just like one using `#`.
+  const levelOf = (tag, attrs) => (/\bclass\s*=\s*"[^"]*\bmd-h1\b/.test(attrs) ? 1 : Number(tag))
+  let top = 7
+  for (const [, tag, attrs = '', inner] of html.matchAll(HEADING)) {
+    if (headingText(inner)) top = Math.min(top, levelOf(tag, attrs))
+  }
+  const counts = [0, 0, 0, 0, 0, 0, 0]
+
   const flat = []
-  const out = html.replace(HEADING, (whole, level, attrs = '', inner) => {
+  const out = html.replace(HEADING, (whole, tag, attrs = '', inner) => {
     const text = headingText(inner)
     if (!text) return whole
+    const level = levelOf(tag, attrs)
+
+    // Same rule as the CSS counters in the Typora theme: a skipped level
+    // shows as 0 (h2 followed straight by h4 gives 1.0.1).
+    counts[level]++
+    for (let l = level + 1; l < counts.length; l++) counts[l] = 0
+    const number = counts.slice(top, level + 1).join('.')
 
     const existing = attrs.match(ID_ATTR)
     let id = existing ? existing[1] ?? existing[2] : ''
@@ -73,8 +90,10 @@ export function buildOutline(html) {
       taken.add(id)
     }
 
-    flat.push({ id, level: Number(level), html: outlineHtml(inner), children: [] })
-    return existing ? whole : `<h${level} id="${id}"${attrs}>${inner}</h${level}>`
+    flat.push({ id, level, number, html: outlineHtml(inner), children: [] })
+    const numbered = `<span class="heading-number">${number}</span>${inner}`
+    const open = existing ? `<h${tag}${attrs}>` : `<h${tag} id="${id}"${attrs}>`
+    return `${open}${numbered}</h${tag}>`
   })
 
   // Nest by relative level, so a note that skips from h2 to h4 still gets a

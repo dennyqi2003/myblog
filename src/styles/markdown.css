@@ -45,9 +45,22 @@
 }
 
 .markdown-body h2 {
-  border-bottom: 1px solid var(--border);
   font-size: 23px;
+}
+
+/* A markdown `#`. The page owns the real <h1>, so the build hands it over as
+   h2.md-h1: a size up from `##` but still under the 28px post title, and the
+   only heading with a rule beneath it. */
+.markdown-body h2.md-h1 {
+  border-bottom: 1px solid var(--border);
+  font-size: 26px;
   padding-bottom: 0.3em;
+}
+
+/* Section numbers (1, 1.1, 1.1.2) are added by src/toc.js, not typed in the
+   note. */
+.markdown-body .heading-number {
+  margin-right: 0.5em;
 }
 
 .markdown-body h3 {
