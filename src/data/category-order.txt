@@ -62,5 +62,5 @@ Informatics
     Harness Engineering
 Music
   Tonal Music
-    Tonal Harmany
+    Tonal Harmony
   Atonal Music
