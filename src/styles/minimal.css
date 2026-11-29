@@ -9,8 +9,8 @@
    --------------------------------------------------------------------------- */
 
 html[data-skin='minimal'] {
-  /* The sheet: a warm off-white, as on the Claude Code docs. */
-  --mn-bg: #fdfdf7;
+  /* The sheet: plain white. */
+  --mn-bg: #ffffff;
   --mn-side: 220px;
   --mn-gap: 48px;
   --mn-header-h: 72px;
@@ -68,13 +68,6 @@ html[data-skin='minimal'] .post-block + .pagination {
   box-shadow: none;
   margin-top: 40px;
   padding-top: 40px;
-}
-
-/* Screenshots (scores, figures) are mostly white paper; multiplied onto the
-   off-white sheet their white disappears into it and the ink is unchanged.
-   Light mode only: at night it would darken them into the grey. */
-html[data-skin='minimal']:not([data-theme='dark']) .markdown-body img {
-  mix-blend-mode: multiply;
 }
 
 /* --- brand: name and motto, dark on white ---------------------------------- */
