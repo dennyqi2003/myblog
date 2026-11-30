@@ -144,7 +144,9 @@ $\begin{aligned}(A \boldsymbol{w}_k)^2 & =[\left(\sigma_{1} \boldsymbol{u}_{1} \
 
 由奇异值分解及伪逆矩阵的定义可得
 
-$AA^+b=U\Sigma V^\top V \Sigma^+ U^\top b=U \Sigma \Sigma^{+} U^\top b$
+$$
+AA^+b=U\Sigma V^\top V \Sigma^+ U^\top b=U \Sigma \Sigma^{+} U^\top b
+$$
 
 $=\begin{bmatrix}
 u_1 & \cdots & u_m

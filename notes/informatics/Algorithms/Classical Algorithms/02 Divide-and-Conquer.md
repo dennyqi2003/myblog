@@ -19,7 +19,9 @@
 
 我们依然画出递归树。得到（$k=\log_b n$）
 
-$T(n)=O\left(n^d+a \cdot \dfrac{n^d}{b^d}+a^2 \cdot \dfrac{n^d}{(b^2)^d}+\cdots+a^k \cdot \dfrac{n^d}{(b^k)^d}\right)$
+$$
+T(n)=O\left(n^d+a \cdot \dfrac{n^d}{b^d}+a^2 \cdot \dfrac{n^d}{(b^2)^d}+\cdots+a^k \cdot \dfrac{n^d}{(b^k)^d}\right)
+$$
 
 这是等比数列，公比为$\dfrac{a}{b^d}$。因此需要分类讨论。
 
@@ -80,17 +82,25 @@ P_{4}=D(G-E) \\
 
 点值表达式中的点的选取是随意的。因此算法的效率很可能取决于点的选取策略。我们发现当我们正负正负成对的选取时，会发生有趣的事。假设我们选择$\pm x_0,\pm x_1,\cdots,\pm x_{n/2}$，那么假设有多项式
 
-$A(x) = 3+4x+6x^2+2x^3+x^4+10x^5$
+$$
+A(x) = 3+4x+6x^2+2x^3+x^4+10x^5
+$$
 
 那么
 
-$A(x_i) = 3+4x_i+6x_i^2+2x_i^3+x_i^4+10x_i^5$
+$$
+A(x_i) = 3+4x_i+6x_i^2+2x_i^3+x_i^4+10x_i^5
+$$
 
-$A(-x_i) = 3-4x_i+6x_i^2-2x_i^3+x_i^4-10x_i^5$
+$$
+A(-x_i) = 3-4x_i+6x_i^2-2x_i^3+x_i^4-10x_i^5
+$$
 
 正是我们选取了正负成对的点这个事实决定了得到的多项式只在奇数次系数上出现符号不同，而在其余方面两个结果是完全相同的——冗余信息对算法的优化是至关重要的！如果我们用分治的观点，把奇数次项和偶数次项看作两个子多项式$A_o(x)=4+2x+10x^2$和$A_e(x)=3+6x+x^2$，那么就会发现
 
-$A(x) = xA_o(x^2)+A_e(x^2),A(-x)=-xA_o(x^2)+A_e(x^2)$
+$$
+A(x) = xA_o(x^2)+A_e(x^2),A(-x)=-xA_o(x^2)+A_e(x^2)
+$$
 
 这样只要我们计算出了$A_o,A_e$的点值表达式，就可以得到$A$的点值表达式。可惜这样是有问题的。我们所需要的$A_o,A_e$的$n/2$个点值都是关于$x^2$的，因此符号都是正的，没法满足原来“正负成对”这一特殊的取点规则了！
 
@@ -103,7 +113,9 @@ $A(x) = xA_o(x^2)+A_e(x^2),A(-x)=-xA_o(x^2)+A_e(x^2)$
 
 我们把这个变换（FFT）写作矩阵的形式：
 
-$\begin{bmatrix}A(\omega_0) \\ A(\omega_1) \\ \vdots \\ A(\omega_{n-1})\end{bmatrix}=\begin{bmatrix}1 & \omega_0 & \omega_0^2 & \cdots & \omega_{0}^{n-1}\\1 & \omega_1 & \omega_1^2 & \cdots & \omega_{1}^{n-1}\\& \vdots & & \ddots & \vdots\\1 & \omega_{n-1} & \omega_{n-1}^2 & \cdots & \omega_{n-1}^{n-1}\end{bmatrix}\begin{bmatrix}a_0 \\ a_1 \\ \vdots \\ a_{n-1}\end{bmatrix}$
+$$
+\begin{bmatrix}A(\omega_0) \\ A(\omega_1) \\ \vdots \\ A(\omega_{n-1})\end{bmatrix}=\begin{bmatrix}1 & \omega_0 & \omega_0^2 & \cdots & \omega_{0}^{n-1}\\1 & \omega_1 & \omega_1^2 & \cdots & \omega_{1}^{n-1}\\& \vdots & & \ddots & \vdots\\1 & \omega_{n-1} & \omega_{n-1}^2 & \cdots & \omega_{n-1}^{n-1}\end{bmatrix}\begin{bmatrix}a_0 \\ a_1 \\ \vdots \\ a_{n-1}\end{bmatrix}
+$$
 
 所以FFT其实干了这么一件事：对于一个多项式（一个客观实体），它有两种表达方式。这两种表达方式都可以表示为一个$n$维向量。这两个向量之间存在一个线性映射，而普通的计算矩阵乘法需要消耗$O(n^2)$的时间，而FFT用分治的方法只用$O(n \log n)$就完成了这个矩阵乘法。
 

@@ -132,6 +132,11 @@
   color: var(--text-muted);
 }
 
+/* Numbers of an ordered list read as part of the text, not muted. */
+.markdown-body ol > li::marker {
+  color: var(--text-body);
+}
+
 .markdown-body input[type='checkbox'] {
   margin-right: 6px;
 }
@@ -158,13 +163,9 @@
    and a title. */
 
 .markdown-body {
-  /* Width of a proof block as a share of the text column. */
+  /* Width of the text inside a proof block, as a share of the column; the
+     grey block itself spans the full column. */
   --proof-width: 80%;
-  --proof-bg: #f4f4f4;
-}
-
-:root[data-theme='dark'] .markdown-body {
-  --proof-bg: rgba(255, 255, 255, 0.06);
 }
 
 .markdown-body blockquote.callout {
@@ -185,16 +186,17 @@
 .markdown-body blockquote.callout-caution { border-left-color: #cf222e; }
 .markdown-body blockquote.callout-caution::before { color: #cf222e; content: 'Caution'; }
 
-/* Proof (NOTE) and proof sketch (TIP): one grey block, narrower than the
-   text and centred, titled in italics on a line of its own. A proof also
-   closes with "Qed."; a sketch does not. */
+/* Proof (NOTE) and proof sketch (TIP): a block across the column with no fill
+   or rule, its text held to --proof-width in the middle, titled on a line of
+   its own.
+   A proof also closes with "Qed."; a sketch does not. Padding in % is a share
+   of the column, so the two side paddings leave exactly --proof-width. */
 .markdown-body blockquote.callout-note,
 .markdown-body blockquote.callout-tip {
-  background: var(--proof-bg);
+  background: none;
   border-left: 0;
-  margin: 1.2em auto;
-  padding: 0.8em 1.2em;
-  width: var(--proof-width);
+  margin: 1.2em 0;
+  padding: 0.8em calc((100% - var(--proof-width)) / 2);
 }
 
 .markdown-body blockquote.callout-note::before,
@@ -203,7 +205,7 @@
   color: var(--text);
   display: block;
   font-size: 1em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
 }
 

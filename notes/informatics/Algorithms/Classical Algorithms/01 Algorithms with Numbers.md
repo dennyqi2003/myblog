@@ -38,7 +38,9 @@ x+2(x \cdot\lfloor y / 2\rfloor) & \text { if } y \text { is odd }
 
 对于$x$除以$N$的商为$q$，余数为$r$，可以写出$x = qN+r$，其中$r$被限制在$\{0,\cdots,N-1\}$内。如果对于$y$也有$y=q'N+r$，那么就称$x$和$y$是同余的。记作
 
-$x \equiv y \pmod N$
+$$
+x \equiv y \pmod N
+$$
 
 由此可见$x-y$一定是$N$的倍数，即$x-y \equiv 0 \pmod N$。
 
