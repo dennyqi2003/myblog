@@ -99,11 +99,12 @@
 }
 
 /* <u> in a note is emphasis: Chinese emphasis dots (着重号) under each
-   character instead of a line. The dots are a background on each run of text
-   (src/emphasis.js wraps the runs), so they take no room and the line height
-   stays as it is; text-emphasis would make the line taller. One dot per 1em
-   tile: under each Chinese character, which is 1em wide. Formulas inside get
-   neither dots nor a line. */
+   Chinese character instead of a line. The dots are a background on each run
+   of Han characters (src/emphasis.js wraps the runs), so they take no room and
+   the line height stays as it is; text-emphasis would make the line taller.
+   One dot per 1em tile: under each Chinese character, which is 1em wide.
+   Latin letters, digits, punctuation and formulas get neither dots nor a
+   line. */
 .markdown-body u {
   text-decoration: none;
 }
@@ -165,11 +166,6 @@
 
 .markdown-body blockquote > *:last-child {
   margin-bottom: 0;
-}
-
-/* A plain quote is set in 楷体. Alert quotes (callouts) keep the body font. */
-.markdown-body blockquote:not(.callout) {
-  font-family: 'Kaiti SC', STKaiti, KaiTi, 'Kaiti', serif;
 }
 
 /* --- callouts: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] -
