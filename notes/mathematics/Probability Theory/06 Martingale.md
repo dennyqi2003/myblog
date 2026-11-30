@@ -83,7 +83,7 @@ Upcrossing Theorem对于sub-martingale也是成立的。我们令$N\to\infty$，
 
 ## Martingale and Uniformly Integrable(UI，一致可积)
 
-我们定义过$X_n$以$L_1$收敛到$X$意味着$\lim\limits_{n\to\infty}\mathbb{E}[X_n]=\mathbb{E}[X]$。依概率收敛意味着$\forall \varepsilon>0$，$\lim\limits_{n\to \infty}\Pr[|X_n-X|>\varepsilon]=0$。我们已经知道$X_n\stackrel{L_1}\to X\implies X_n\stackrel{p}\to X$，我们想知道什么时候成立$X_n\stackrel{p}\to X\implies X_n\stackrel{L_1}\to X$。这其实又是一个期望和极限何时可交换的问题，如果记$\lim\limits_{n\to \infty}X_n=X$表示$X_n\stackrel{p}\to X$，那么我们就是在讨论$\mathbb{E}[\lim\limits_{n\to\infty}X_n]=\lim\limits_{n\to\infty}\mathbb{E}[X_n]$的成立条件。这个条件就是$X_n$一致可积。我们的定理表述如下：若$\mathbb{E}[|X_n|],\mathbb{E}[|X|]<\infty$，那么$X_n\stackrel{L_1}\to X \iff (X_n\stackrel{p}\to X \and X_n一致可积)$。（证明略）
+我们定义过$X_n$以$L_1$收敛到$X$意味着$\lim\limits_{n\to\infty}\mathbb{E}[X_n]=\mathbb{E}[X]$。依概率收敛意味着$\forall \varepsilon>0$，$\lim\limits_{n\to \infty}\Pr[|X_n-X|>\varepsilon]=0$。我们已经知道$X_n\stackrel{L_1}\to X\implies X_n\stackrel{p}\to X$，我们想知道什么时候成立$X_n\stackrel{p}\to X\implies X_n\stackrel{L_1}\to X$。这其实又是一个期望和极限何时可交换的问题，如果记$\lim\limits_{n\to \infty}X_n=X$表示$X_n\stackrel{p}\to X$，那么我们就是在讨论$\mathbb{E}[\lim\limits_{n\to\infty}X_n]=\lim\limits_{n\to\infty}\mathbb{E}[X_n]$的成立条件。这个条件就是$X_n$一致可积。我们的定理表述如下：若$\mathbb{E}[|X_n|],\mathbb{E}[|X|]<\infty$，那么$X_n\stackrel{L_1}\to X \iff (X_n\stackrel{p}\to X \land X_n一致可积)$。（证明略）
 
 其中一致可积就是随机变量在所有样本点上“以相同的速率可积”。可积可以定义为$\lim\limits_{N\to\infty}\displaystyle\int_{|X|>N}|X|dP=0$，表示无穷的样本点积分收敛于0。那么一致可积就可以定义为$\forall\varepsilon>0$，$\exists N>0$使得$\forall \alpha \in I$都有$\lim\limits_{N\to\infty}\displaystyle\int_{|X_\alpha|>N}|X_\alpha|dP\leq \varepsilon$，这样我们就保证了在所有样本点上步调一致。
 

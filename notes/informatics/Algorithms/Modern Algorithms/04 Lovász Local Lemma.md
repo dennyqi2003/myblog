@@ -27,7 +27,7 @@ LLL就是这样一个利用了事件本事之间联系的定理。我们定义�
 
 ### k-SAT
 
-对于一个$m$个clause的CNF，每个clause的literals都为$k$，它由$n$个变量构成：$\phi=C_1 \and C_2 \and \cdots \and C_m$。定义$d(x_i)$表示有多少个clause里出现了变量$x_i$，$d(x_i)$的最大值称为这个CNF的度数$\Delta$。我们现在想通过LLL求出当$\Delta$满足什么条件时，一定能找到一组变量的赋值使得CNF满足。
+对于一个$m$个clause的CNF，每个clause的literals都为$k$，它由$n$个变量构成：$\phi=C_1 \land C_2 \land \cdots \land C_m$。定义$d(x_i)$表示有多少个clause里出现了变量$x_i$，$d(x_i)$的最大值称为这个CNF的度数$\Delta$。我们现在想通过LLL求出当$\Delta$满足什么条件时，一定能找到一组变量的赋值使得CNF满足。
 
 定义坏事件$B_i$表示clause[i]不满足，由于clause内部是“或”，不满足当且仅当自变量的赋值使得每个参与运算的都为0，因此$\Pr[B_i] = 2^{-k}$。$B_i,B_j$如果没有公共变量就一定独立，而由于$\Delta$的限制一个clause最多只能与$k(\Delta-1)$个clause不独立，因此在依赖图上$d\leq k(\Delta-1)$。直接代入LLL可得：只要$2^{-k}\cdot k\Delta<\dfrac{1}{e}$就能使得所有坏事件都不发生的概率大于0，等价于，只要$\Delta<\dfrac{2^k}{ek}$时一定能找到一组变量的值使得CNF为true。
 
