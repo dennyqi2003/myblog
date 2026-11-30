@@ -49,7 +49,6 @@ Informatics
     Approximation Algorithms
     Modern Algorithms
     Cryptography
-    Beyond-the-worst-case Analysis
     Data Structures
     Game Theory
     Quantum Computing
