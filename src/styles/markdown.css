@@ -98,9 +98,20 @@
   font-style: italic;
 }
 
+/* <u> in a note is emphasis: Chinese emphasis dots (着重号) under each
+   character instead of a line. A formula inside gets neither dots nor a
+   line. */
 .markdown-body u {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  -webkit-text-emphasis: filled dot;
+  text-emphasis: filled dot;
+  -webkit-text-emphasis-position: under;
+  text-emphasis-position: under right;
+}
+
+.markdown-body u .katex {
+  -webkit-text-emphasis: none;
+  text-emphasis: none;
 }
 
 .markdown-body del {
