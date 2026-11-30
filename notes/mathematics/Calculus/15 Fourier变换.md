@@ -31,7 +31,7 @@
 
 用离散的求和来近似Fourier变换，我们在$f(x)$上选取$N$个点$x_0,\cdots,x_{N-1}$，我们称以下变换为离散Fourier变换：$D[x](j)=X(j)=\sum\limits_{n=0}^{N-1}x_ne^{-2\pi ij \frac{n}{N}}$。我们选取的离散形式下基$e^{-2\pi i\frac{n}{N}\cdot k}$是内积$\sum ()()$意义下的正交基：$\dfrac{1}{N}\sum\limits_{n=0}^{N-1}e^{-2\pi i\frac{nj}{N}}e^{-2\pi i\frac{nk}{N}}=\delta_{j,k}$。由此可以验证离散Fourier逆变换$D^{-1}[X](k)=\dfrac{1}{N}\sum\limits_{j=0}^{N-1}X(j)e^{2\pi i\frac{jk}{N}}$满足：$\dfrac{1}{N}\sum\limits_{j=0}^{N-1}X(j)e^{2\pi i\frac{jk}{N}} =\dfrac{1}{N}\sum\limits_{j=0}^{N-1}\sum\limits_{n=0}^{N-1}x_ne^{-2\pi ij \frac{n}{N}}e^{2\pi i\frac{jk}{N}} =\sum\limits_{n=0}^{N-1}x_n\sum\limits_{j=0}^{N-1}\left[\dfrac{1}{N}e^{-2\pi ij \frac{n}{N}}e^{2\pi i\frac{jk}{N}}\right] =\sum\limits_{n=0}^{N-1}x_n\delta_{n,k}=x_k$。
 
-Fourier变换有这样的性质，如果被变换的函数本身是由几个基频的三角函数叠加而成，那么变换后的函数只会在基频附近得到一个模长较大的峰。由此可以对任意函数做谱的分解。在数字信号传输中，如果应用离散Fourier变换，我们只需关注模长较大的那些$X_j$就可以基本正确地还原出原始数据，这使得信号传输的效率大大提高。同时，1960年代人们也发现了$O(n\log n)$完成离散Fourier变换计算的方法，称为快速Fourier变换（FFT），见算法课的笔记[[分治]](https://www.cnblogs.com/qixingzhi/p/17207353.html)。
+Fourier变换有这样的性质，如果被变换的函数本身是由几个基频的三角函数叠加而成，那么变换后的函数只会在基频附近得到一个模长较大的峰。由此可以对任意函数做谱的分解。在数字信号传输中，如果应用离散Fourier变换，我们只需关注模长较大的那些$X_j$就可以基本正确地还原出原始数据，这使得信号传输的效率大大提高。同时，1960年代人们也发现了$O(n\log n)$完成离散Fourier变换计算的方法，称为快速Fourier变换（FFT），见算法课的笔记[[分治]](/post/7eockn/)。
 
 ## 参考文献
 
