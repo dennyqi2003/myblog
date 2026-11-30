@@ -344,6 +344,12 @@ function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]*>/g, ' '))
 }
 
+/** An alert quote's marker line (`> [!NOTE]` …) is markup, not text: the
+ *  page turns it into a styled block (src/callouts.js), so the excerpt and the
+ *  search index leave it out. */
+const ALERT_MARKER = /\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/gi
+const dropAlertMarkers = (text) => text.replace(ALERT_MARKER, '')
+
 /**
  * Plain text used for the list excerpt and the search index. Maths is dropped
  * entirely (the KaTeX markup would otherwise index as a soup of symbols) and
@@ -357,7 +363,7 @@ export function toPlainText(source, { limit = Infinity } = {}) {
     if (chunks.join(' ').length > limit) return
     switch (node.type) {
       case 'text':
-        if (!inMath) chunks.push(node.value)
+        if (!inMath) chunks.push(dropAlertMarkers(node.value))
         break
       case 'inlineCode':
       case 'code':
@@ -429,7 +435,10 @@ export function openingHtml(source, limit = 300) {
   const walk = (node) => {
     if (length > limit) return
     switch (node.type) {
-      case 'text':
+      case 'text': {
+        const text = dropAlertMarkers(node.value)
+        return push(escapeHtml(text), text.length)
+      }
       case 'inlineCode':
       case 'code':
         return push(escapeHtml(node.value), node.value.length)

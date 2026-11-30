@@ -29,7 +29,12 @@ $\lambda$-calculus则把计算看作对表达式的变换。通过基本的归�
 - 对于两个$\lambda$-term $M,N$，$\text{FV}(MN) = \text{FV}(M)\cup \text{FV}(N)$；
 - 对于变量$x$与$\lambda$-term $M$，$\text{FV}(\lambda xM) = \text{FV}(M)\setminus \{x\}$
 
-直观上，$\lambda x$“约束”了它后面的$M$中出现的$x$。如果变量$x$在一个$\lambda$-term中的某次出现位于某个形如$\lambda xN$的子项之中，就称这次出现是受限的(bound)；否则称这次出现是自由的(free)。$\text{FV}(M)$恰好就是在$M$中有自由出现的变量的集合。注意，同一个变量可以在一个$\lambda$-term中既有自由出现又有受限出现，例如在$x(\lambda xx)$中，最左边的$x$是自由的，而$\lambda xx$中的$x$是受限的。
+直观上，$\lambda x$“约束”了它后面的$M$中出现的$x$。
+
+- 如果变量$x$在一个$\lambda$-term中的某次出现位于某个形如$\lambda xN$的子项之中，就称这次出现是受限的(bound)；
+- 否则称这次出现是自由的(free)。
+
+$\text{FV}(M)$恰好就是在$M$中有自由出现的变量的集合。注意，同一个变量可以在一个$\lambda$-term中既有自由出现又有受限出现，例如在$x(\lambda xx)$中，最左边的$x$是自由的，而$\lambda xx$中的$x$是受限的。
 
 如果$M$中没有自由变量，也即$\text{FV}(M)=\varnothing$（比如$M\equiv\lambda x x$），就称$M$是一个closed $\lambda$-term。全体closed $\lambda$-term集合记为$\Lambda^0$。
 

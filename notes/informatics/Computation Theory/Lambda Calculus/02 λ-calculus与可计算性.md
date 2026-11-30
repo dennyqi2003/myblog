@@ -23,7 +23,10 @@
 
 我们可以用combinator来表示逻辑真和逻辑假：用combinator $\textsf{K}$表示逻辑真，用$\textsf{K}_\ast$表示逻辑假。记$\textsf{true}\equiv \textsf{K}$，$\textsf{false}\equiv \textsf{K}_\ast$。把$\textsf{true}$和$\textsf{false}$称为布尔值(Boolean values)。
 
-假设一个$\lambda$-term $B$满足$B=_\beta\textsf{true}$或$B=_\beta\textsf{false}$，那么对于任意的$P,Q\in \Lambda$，$BPQ$就可以用来表示一个“if语句”`if B then P else Q`：若$B=_\beta\textsf{true}$，则$BPQ=_\beta\textsf{true}PQ=_\beta P$；若$B=_\beta\textsf{false}$，则$BPQ=_\beta\textsf{false}PQ=_\beta Q$。
+假设一个$\lambda$-term $B$满足$B=_\beta\textsf{true}$或$B=_\beta\textsf{false}$，那么对于任意的$P,Q\in \Lambda$，$BPQ$就可以用来表示一个“if语句”`if B then P else Q`：
+
+- 若$B=_\beta\textsf{true}$，则$BPQ=_\beta\textsf{true}PQ=_\beta P$；
+- 若$B=_\beta\textsf{false}$，则$BPQ=_\beta\textsf{false}PQ=_\beta Q$。
 
 有了布尔值和if语句，就可以表示逻辑联结词。令
 $$
@@ -99,7 +102,12 @@ $$
 $$
 Fxy_1\cdots y_p=_\beta \textsf{Zero}\,x\,(Gy_1\cdots y_p)\,(H(F(\textsf{P}^- x)y_1\cdots y_p)(\textsf{P}^- x)y_1\cdots y_p)
 $$
-其中$\textsf{Zero}\,x$是一个布尔值：如果为真（此时$x\equiv \lceil 0\rceil$）就取前项$Gy_1\cdots y_p$，如果为假（$x\not\equiv \lceil 0\rceil$）就取后项$H(F(\textsf{P}^- x)y_1\cdots y_p)(\textsf{P}^- x)y_1\cdots y_p$。我们注意到，正因为$\varphi$是递归定义的，所以我们写出的式子左右都包含$F$。所以刚才写出的式子不能作为$F$的构造式，而是一个关于$F$的“方程”。
+其中$\textsf{Zero}\,x$是一个布尔值：
+
+- 如果为真（此时$x\equiv \lceil 0\rceil$）就取前项$Gy_1\cdots y_p$，
+- 如果为假（$x\not\equiv \lceil 0\rceil$）就取后项$H(F(\textsf{P}^- x)y_1\cdots y_p)(\textsf{P}^- x)y_1\cdots y_p$。
+
+我们注意到，正因为$\varphi$是递归定义的，所以我们写出的式子左右都包含$F$。所以刚才写出的式子不能作为$F$的构造式，而是一个关于$F$的“方程”。
 
 把右边的式子记为$D(F,x,y_1,\cdots,y_p)$。只要$F=_\beta\lambda xy_1\cdots y_p.D(F,x,y_1,\cdots,y_p)$，上式就成立。而由$\beta$-axiom，右边$=_\beta(\lambda fxy_1\cdots y_p.D(f,x,y_1,\cdots,y_p))F$。把$\lambda fxy_1\cdots y_p.D(f,x,y_1,\cdots,y_p)$记为$M$，我们也就是要找到满足$F=_\beta MF$的$F$。令$F\equiv (\lambda z.M(zz))(\lambda z.M(zz))$，可以验证
 $$
@@ -145,7 +153,12 @@ $$
 
 自然数上的$p$元关系$R\subseteq\mathbb{N}^p$也称为$p$元谓词。对于一个$p$元谓词$R$，如果能找到一个combinator $P$满足：对于任意的$n_1,\cdots,n_p\in\mathbb{N}$，$R(n_1,\cdots,n_p)$成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{true}$，不成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{false}$，就称$R$是$\lambda$-definable的（或称$R$ is $\lambda$-defined by $P$）。例如，谓词“$n=0$”由$\textsf{Zero}$定义。
 
-谓词与数值函数通过特征函数相互转化。记$R$的特征函数为$\chi_R$（$R$成立时取$0$，否则取$1$）。若$R$由$P$定义，则$\chi_R$由$\lambda x_1\cdots x_p.Px_1\cdots x_p\lceil 0\rceil\lceil 1\rceil$定义；反过来，若$\chi_R$由$C$定义，则$R$由$\lambda x_1\cdots x_p.\textsf{Zero}(Cx_1\cdots x_p)$定义。所以由$\Lambda_F=\mathcal{R}$，一个谓词是$\lambda$-definable的，当且仅当它的特征函数是递归函数。
+谓词与数值函数通过特征函数相互转化。记$R$的特征函数为$\chi_R$（$R$成立时取$0$，否则取$1$）。
+
+- 若$R$由$P$定义，则$\chi_R$由$\lambda x_1\cdots x_p.Px_1\cdots x_p\lceil 0\rceil\lceil 1\rceil$定义；
+- 反过来，若$\chi_R$由$C$定义，则$R$由$\lambda x_1\cdots x_p.\textsf{Zero}(Cx_1\cdots x_p)$定义。
+
+所以由$\Lambda_F=\mathcal{R}$，一个谓词是$\lambda$-definable的，当且仅当它的特征函数是递归函数。
 
 由逻辑联结词的表示立即可知，$\lambda$-definable的谓词对$\neg,\land,\lor$封闭：若$R,S$分别由$P,Q$定义，那么$\neg R$由$\lambda\vec x.\textsf{not}(P\vec x)$定义，$R\land S$由$\lambda\vec x.\textsf{and}(P\vec x)(Q\vec x)$定义，$R\lor S$由$\lambda\vec x.\textsf{or}(P\vec x)(Q\vec x)$定义（$\vec x$是$x_1\cdots x_p$的简写）。
 
@@ -159,7 +172,12 @@ $$
 $$
 \textsf{E}\,x\,\vec y=_\beta\textsf{Zero}\,x\,\textsf{false}\,\big(\textsf{or}\,(\textsf{E}(\textsf{P}^-x)\vec y)\,(P\vec y(\textsf{P}^-x))\big)
 $$
-由不动点定理，令$\textsf{E}\equiv\textsf{Y}(\lambda ex\vec y.\textsf{Zero}\,x\,\textsf{false}\,(\textsf{or}\,(e(\textsf{P}^-x)\vec y)\,(P\vec y(\textsf{P}^-x))))$即可。对$k$归纳验证：$\textsf{E}\lceil 0\rceil\lceil\vec n\rceil=_\beta\textsf{false}$；$\textsf{E}\lceil k+1\rceil\lceil\vec n\rceil=_\beta\textsf{or}\,(\textsf{E}\lceil k\rceil\lceil\vec n\rceil)\,(P\lceil\vec n\rceil\lceil k\rceil)$，由归纳假设，它恰好在$\exists m<k+1.R(\vec n,m)$成立时$=_\beta\textsf{true}$，否则$=_\beta\textsf{false}$。因此$\exists m<k.R(\vec n,m)$由$\textsf{E}$定义。
+由不动点定理，令$\textsf{E}\equiv\textsf{Y}(\lambda ex\vec y.\textsf{Zero}\,x\,\textsf{false}\,(\textsf{or}\,(e(\textsf{P}^-x)\vec y)\,(P\vec y(\textsf{P}^-x))))$即可。对$k$归纳验证：
+
+- $\textsf{E}\lceil 0\rceil\lceil\vec n\rceil=_\beta\textsf{false}$；
+- $\textsf{E}\lceil k+1\rceil\lceil\vec n\rceil=_\beta\textsf{or}\,(\textsf{E}\lceil k\rceil\lceil\vec n\rceil)\,(P\lceil\vec n\rceil\lceil k\rceil)$，由归纳假设，它恰好在$\exists m<k+1.R(\vec n,m)$成立时$=_\beta\textsf{true}$，否则$=_\beta\textsf{false}$。
+
+因此$\exists m<k.R(\vec n,m)$由$\textsf{E}$定义。
 
 全称量词同理：把$\textsf{false}$换成$\textsf{true}$，$\textsf{or}$换成$\textsf{and}$，就得到定义$\forall m<k.R(\vec n,m)$的combinator：
 $$

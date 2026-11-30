@@ -9,7 +9,12 @@
 
 这个问题的$\text{OPT}$应当如何设计呢？也即如果提前知道所有页请求的数据， 该如何决策踢出哪个页呢？容易发现这样的事实：对于当前cache中的$k$个页，如果某个页之后再也不会被访问了，那么直接踢出即可。类似的道理，如果某个页将会是最晚被访问的，那么踢出它一定不会比踢出别的页产生更多的cache miss（真的吗？仔细思考）。
 
-对于在线的情况下，我们无法预测未来的页访问顺序，因此无法踢出将被最迟访问的那个页。对于这个问题，人们提出了很多算法：先进先出算法(First In First Out, FIFO)认为应当踢出当前cache中最早存进来的那个页；后进先出算法(Last In First Out, LIFO)认为应当踢出当前cache中最晚存进来的那个页；最近最早访问算法(Least Recently Used, LRU)认为应当踢出当前cache中上一次访问时间最远的那个页；最近最少访问算法(Least Frequently Used, LFU)认为应当踢出当前cache中从存进来以后开始计算被cache hit击中次数最早的那个页；……
+对于在线的情况下，我们无法预测未来的页访问顺序，因此无法踢出将被最迟访问的那个页。对于这个问题，人们提出了很多算法：
+
+- 先进先出算法(First In First Out, FIFO)认为应当踢出当前cache中最早存进来的那个页；
+- 后进先出算法(Last In First Out, LIFO)认为应当踢出当前cache中最晚存进来的那个页；
+- 最近最早访问算法(Least Recently Used, LRU)认为应当踢出当前cache中上一次访问时间最远的那个页；
+- 最近最少访问算法(Least Frequently Used, LFU)认为应当踢出当前cache中从存进来以后开始计算被cache hit击中次数最早的那个页；……
 
 ### LIFO
 
@@ -25,7 +30,12 @@
 
 考虑任意的一个页请求序列，从第一个请求到第一次出现第$k+1$个不同的页之前，$\text{OPT}$和$\text{ALG}$都最多miss $k$次。我们称以上部分为phase 0。接下来重新计数，在下一次出现第$k+1$个不同的页之前称为phase 1；再重新计数，在下一次出现第$k+1$个不同的页之前称为phase 2；……我们注意到，对于任何一个phase $i$，$i>0$，在phase $i+1$的第一个请求发生以后，$\text{OPT}$一定会增加1个miss（不然存不下）；而在phase $i$之内，LRU算法或是FIFO算法如果需要踢走某个页，那这个页一定是上一个phase残留下来的页，因此总共不超过$k$个。综上，对于每个phase，$\text{ALG}$的miss数量都不超过$\text{OPT}$的$k$倍，因此竞争比不超过$k$。
 
-竞争比$k$对于LRU和FIFO算法来说是tight的。考虑以下请求顺序：1 2 3 4 $\cdots k \ k+1$ 1 2 3 4 $\cdots k \ k+1\cdots$，请求刚好以1 2 3 4 $\cdots k$为一个phase。对于phase 1，$\text{OPT}$会把$k$踢走放进$k+1$，接下来都不会miss；对于phase 2，会把$k-1$踢走放进$k$，接下来都不会miss；也即$\text{OPT}$每个phase只会miss 1次。然而LRU在phase 1 $k+1$进来时会踢走1，1进来时踢走2……每个都发生miss。可见竞争比恰好为$k$（由于第一个phase大家的miss相同，因此这是在序列趋向无穷的意义下说的）。
+竞争比$k$对于LRU和FIFO算法来说是tight的。考虑以下请求顺序：1 2 3 4 $\cdots k \ k+1$ 1 2 3 4 $\cdots k \ k+1\cdots$，请求刚好以1 2 3 4 $\cdots k$为一个phase。
+
+- 对于phase 1，$\text{OPT}$会把$k$踢走放进$k+1$，接下来都不会miss；
+- 对于phase 2，会把$k-1$踢走放进$k$，接下来都不会miss；
+
+也即$\text{OPT}$每个phase只会miss 1次。然而LRU在phase 1 $k+1$进来时会踢走1，1进来时踢走2……每个都发生miss。可见竞争比恰好为$k$（由于第一个phase大家的miss相同，因此这是在序列趋向无穷的意义下说的）。
 
 ## Marking算法
 

@@ -35,7 +35,13 @@ LLL就是这样一个利用了事件本事之间联系的定理。我们定义�
 
 假设图$G(V,E)$上点的最大度数为$\Delta$，将$V$划分成$m$个集合$V_1,\cdots,V_m$，且$|V_i| \geq k$。当$k$满足什么条件时，存在一种方案从每个$V_i$中挑出一个点$u_i$使得$\{u_i\}$构成一个独立集？
 
-不妨设每个$|V_i|$都为$k$，因为如果某些$|V_i|>k$，我们可以删点后分析，删点后的图中的独立集一定也是原图中的独立集，因为遗失的边都是关于那些删掉的点的。接下来我们用概率法，随机<u>从每个集合中挑一个点</u>，因此每个点被挑中的概率就恰好是$\dfrac{1}{k}$。我们对每条端点不属于同一个$V_i$的边定义坏事件，根据条件坏事件应当是这条边的两个点都被挑中了，这发生的概率为$\dfrac{1}{k^2}$。按照惯例，接下来我们要分析依赖图来使用LLL，两个坏事件（两条边）如果没有公共点，并且四个点分属不同的$V_i$，那么这两个事件独立；如果存在两个点在同一个集合，那么这两个事件是互斥的，不可能独立；如果存在公共点，也即存在<u>一个</u>公共点， 那么可能不独立。后面两种情况可以统一为“不能存在两条边中有两个端点处于同一个集合”的情况，因此对于每一个坏事件（一条边）与其不独立的$\leq 2[(k-1)\Delta+\Delta-1]=2k\Delta-2<2k\Delta -1$个（稍微放松了）。于是代入LLL可得$\dfrac{1}{k^2}\cdot 2k\Delta<\dfrac{1}{e}$，解得$k>2e\Delta$。
+不妨设每个$|V_i|$都为$k$，因为如果某些$|V_i|>k$，我们可以删点后分析，删点后的图中的独立集一定也是原图中的独立集，因为遗失的边都是关于那些删掉的点的。接下来我们用概率法，随机<u>从每个集合中挑一个点</u>，因此每个点被挑中的概率就恰好是$\dfrac{1}{k}$。我们对每条端点不属于同一个$V_i$的边定义坏事件，根据条件坏事件应当是这条边的两个点都被挑中了，这发生的概率为$\dfrac{1}{k^2}$。按照惯例，接下来我们要分析依赖图来使用LLL，
+
+- 两个坏事件（两条边）如果没有公共点，并且四个点分属不同的$V_i$，那么这两个事件独立；
+- 如果存在两个点在同一个集合，那么这两个事件是互斥的，不可能独立；
+- 如果存在公共点，也即存在<u>一个</u>公共点， 那么可能不独立。
+
+后面两种情况可以统一为“不能存在两条边中有两个端点处于同一个集合”的情况，因此对于每一个坏事件（一条边）与其不独立的$\leq 2[(k-1)\Delta+\Delta-1]=2k\Delta-2<2k\Delta -1$个（稍微放松了）。于是代入LLL可得$\dfrac{1}{k^2}\cdot 2k\Delta<\dfrac{1}{e}$，解得$k>2e\Delta$。
 
 ## 非对称洛瓦兹局部引理
 
@@ -49,11 +55,12 @@ LLL就是这样一个利用了事件本事之间联系的定理。我们定义�
 
 下面我们来证明。
 
-根据链式法则，我们可以把$\Pr[\bigcap\limits_{i=1}^m \overline B_i]$写作$\prod\limits_{i=1}^m \Pr[\overline B_i\mid \bigcap\limits_{j<i} \overline B_j]$。记$F_S:= \bigcap\limits_{i\in S,S \in [n]}\overline B_i$，即坏事件集合$S$通通不发生这一事件，那么又可以把它写作$\prod\limits_{i=1}^m\left(1-\Pr[B_i\mid F_{[i-1]}]\right)$。那么要证$\Pr[\bigcap\limits_{i=1}^m \overline B_i]\geq \prod\limits_{i=1}^m (1-x(B_i))$，只需证$\Pr[B_i\mid F_{[i-1]}] \leq x(B_i	)$。为此，我们可以转而证明$\Pr[B_i \mid F_S] \leq x(B_i)$对所有$i \notin S$成立。
-
-对$S$的大小归纳。当$S=\emptyset$时，$F_S=1$，那么根据$\Pr[B_i]\leq  x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))$直接得到$\Pr[B_i\mid F_S]=\Pr[B_i] \leq x(B_i)$。
-
-当$S\neq \empty$时，如果$S$中的所有坏事件$B_j$都和$B_i$独立，此时也有$\Pr[B_i\mid F_S]=\Pr[B_i] \leq x(B_i)$。否则，我们把$S$划分成两部分$S_1,S_2$，其中$S_1$是所有与$B_i$不独立的坏事件构成的（在依赖图上必须与$i$有边），$S_2$是所有独立的构成的。那么$\Pr[B_i \mid F_S]$现在写作$\Pr[B_i \mid F_{S_1} \cap F_{S_2}] =\dfrac{\Pr[B_i \cap F_{S_1}\cap F_{S_2}]}{\Pr[F_{S_1}\cap F_{S_2}]}$。它等价于$\dfrac{\Pr[B_i \cap F_{S_1} \cap F_{S_2}]}{\Pr[F_{S_2}]}\cdot \dfrac{\Pr[F_{S_2}]}{\Pr[F_{S_1} \cap F_{S_2}]}=\Pr[B_i \cap F_{S_1}\mid F_{S_2}] \cdot \dfrac{1}{\Pr[F_{S_1}\mid F_{S_2}]}$。我们分别放缩分子和分母，为了证明它小于$x(B_i)$，分子应当放大，分母应当放小。分子$\Pr[B_i \cap F_{S_1} \mid F_{S_2}] \leq \Pr[B_i \mid F_{S_2}]$，而根据我们的分类$B_i$与$F_{S_2}$是独立的，于是$\Pr[B_i | F_{S_2}] =\Pr[B_i] \leq x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))$。而对于分母，$\Pr[F_{S_1}\mid F_{S_2}]$，不妨设$S_1=\{1,2,\cdots,r\}$，那么它写作$\Pr[\bigcap\limits_{i=1}^r \overline B_i \mid F_{S_2}]$。它可以根据链式法则写作$\prod\limits_{i=1}^{r}\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k]$。其中$F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k$对应着某个更小的$S'$的$F_{S'}$，所以把每个$\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k]$写作$\Pr[\overline{B_i}\mid F_{S'}]=1-\Pr[B_i \mid F_{S'}]$，用归纳假设$\Pr[B_i\mid F_{S'}]\leq x(B_i)$得$\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k] \geq 1-x(B_i)$。因此综上$\Pr[F_{S_1}\mid F_{S_2}]\geq\prod\limits_{i=1}^{r}(1-x(B_i))$。在依赖图上考虑，不仅这些不独立事件会连边，独立事件也可能连边，乘上更多小于1的数以后它变得更小，因此写出$\geq \prod\limits_{j \in \text{Nei}(B_i)}(1-x(B_j))$。综上$\dfrac{\Pr[B_i \cap F_{S_1}\mid F_{S_2}] }{\Pr[F_{S_1}\mid F_{S_2}]} \leq \dfrac{x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))}{\prod\limits_{j \in \text{Nei}(B_i)}(1-x(B_j))}-x(B_i)$。证毕。
+> [!NOTE]
+> 根据链式法则，我们可以把$\Pr[\bigcap\limits_{i=1}^m \overline B_i]$写作$\prod\limits_{i=1}^m \Pr[\overline B_i\mid \bigcap\limits_{j<i} \overline B_j]$。记$F_S:= \bigcap\limits_{i\in S,S \in [n]}\overline B_i$，即坏事件集合$S$通通不发生这一事件，那么又可以把它写作$\prod\limits_{i=1}^m\left(1-\Pr[B_i\mid F_{[i-1]}]\right)$。那么要证$\Pr[\bigcap\limits_{i=1}^m \overline B_i]\geq \prod\limits_{i=1}^m (1-x(B_i))$，只需证$\Pr[B_i\mid F_{[i-1]}] \leq x(B_i	)$。为此，我们可以转而证明$\Pr[B_i \mid F_S] \leq x(B_i)$对所有$i \notin S$成立。
+>
+> 对$S$的大小归纳。当$S=\emptyset$时，$F_S=1$，那么根据$\Pr[B_i]\leq  x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))$直接得到$\Pr[B_i\mid F_S]=\Pr[B_i] \leq x(B_i)$。
+>
+> 当$S\neq \empty$时，如果$S$中的所有坏事件$B_j$都和$B_i$独立，此时也有$\Pr[B_i\mid F_S]=\Pr[B_i] \leq x(B_i)$。否则，我们把$S$划分成两部分$S_1,S_2$，其中$S_1$是所有与$B_i$不独立的坏事件构成的（在依赖图上必须与$i$有边），$S_2$是所有独立的构成的。那么$\Pr[B_i \mid F_S]$现在写作$\Pr[B_i \mid F_{S_1} \cap F_{S_2}] =\dfrac{\Pr[B_i \cap F_{S_1}\cap F_{S_2}]}{\Pr[F_{S_1}\cap F_{S_2}]}$。它等价于$\dfrac{\Pr[B_i \cap F_{S_1} \cap F_{S_2}]}{\Pr[F_{S_2}]}\cdot \dfrac{\Pr[F_{S_2}]}{\Pr[F_{S_1} \cap F_{S_2}]}=\Pr[B_i \cap F_{S_1}\mid F_{S_2}] \cdot \dfrac{1}{\Pr[F_{S_1}\mid F_{S_2}]}$。我们分别放缩分子和分母，为了证明它小于$x(B_i)$，分子应当放大，分母应当放小。分子$\Pr[B_i \cap F_{S_1} \mid F_{S_2}] \leq \Pr[B_i \mid F_{S_2}]$，而根据我们的分类$B_i$与$F_{S_2}$是独立的，于是$\Pr[B_i | F_{S_2}] =\Pr[B_i] \leq x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))$。而对于分母，$\Pr[F_{S_1}\mid F_{S_2}]$，不妨设$S_1=\{1,2,\cdots,r\}$，那么它写作$\Pr[\bigcap\limits_{i=1}^r \overline B_i \mid F_{S_2}]$。它可以根据链式法则写作$\prod\limits_{i=1}^{r}\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k]$。其中$F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k$对应着某个更小的$S'$的$F_{S'}$，所以把每个$\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k]$写作$\Pr[\overline{B_i}\mid F_{S'}]=1-\Pr[B_i \mid F_{S'}]$，用归纳假设$\Pr[B_i\mid F_{S'}]\leq x(B_i)$得$\Pr[\overline{B_i}\mid F_{S_2} \cap \bigcap\limits_{i=k}^{i-1} \overline B_k] \geq 1-x(B_i)$。因此综上$\Pr[F_{S_1}\mid F_{S_2}]\geq\prod\limits_{i=1}^{r}(1-x(B_i))$。在依赖图上考虑，不仅这些不独立事件会连边，独立事件也可能连边，乘上更多小于1的数以后它变得更小，因此写出$\geq \prod\limits_{j \in \text{Nei}(B_i)}(1-x(B_j))$。综上$\dfrac{\Pr[B_i \cap F_{S_1}\mid F_{S_2}] }{\Pr[F_{S_1}\mid F_{S_2}]} \leq \dfrac{x(B_i)\prod\limits_{\text{Nei}(B_i)}(1-x(B_i))}{\prod\limits_{j \in \text{Nei}(B_i)}(1-x(B_j))}-x(B_i)$。
 
 ### 非对称Ramsey数
 

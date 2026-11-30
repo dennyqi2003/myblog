@@ -15,9 +15,24 @@
 
 首先，如果$X,Y$有joint density，那么可以直接仿照离散情形写出$\mathbb{E}[Y\mid X=x]=\displaystyle\int_\R y \cdot f_{Y\mid X}(y\mid x)dy$，它就是一个随机变量。
 
-而如果joint density不存在，问题就变得复杂。本质上，我们要对于一个$\sigma$-algebra $G$定义$\mathbb{E}[Y \mid G]$。对于固定的$G$，我们观察到对于离散的随机变量会满足两个性质：第一点是，对于两个$G$-可测的随机变量$X,X'$，如果$\forall C \in G$都满足$\mathbb{E}[X\cdot\mathbb{1}_C]=\mathbb{E}[X'\cdot\mathbb{1}_C]$，那么almost surely成立$X=X'$。也即所有可能的$C$上随机变量的期望唯一确定随机变量本身；第二点是，对于well-defined的$\mathbb{E}[Y\mid X]$，$\forall C \in \sigma(X)$成立$\mathbb{E}[\mathbb{E}[Y\mid X]\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$（$C$上$Y$的平均值等于在不同$X$的前提下$Y$的平均值的平均值）。现在一个重要的定理告诉我们，在概率空间$(\Omega,\mathcal{F},P)$上如果$G \subseteq \mathcal{F}$，那么对于任何随机变量$Y$，总存在一个$G$-可测的随机变量$Z$成立$\forall C \in G,\mathbb{E}[Z\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$。那么根据第二点观察，$Z$有着离散情形下$\mathbb{E}[Y\mid G]$拥有的性质，根据第一点观察$Z$是唯一的。<u>于是我们就定义$Z$为$\mathbb{E}[Y \mid G]$</u>，对于随机变量$X,Y$，$\mathbb{E}[Y \mid X]$就定义为$\mathbb{E}[Y \mid \sigma(X)]$。也就是如果我们能验证一个随机变量满足$\forall C \in G,\mathbb{E}[Z\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$这条性质，它就是我们要的条件期望。
+而如果joint density不存在，问题就变得复杂。本质上，我们要对于一个$\sigma$-algebra $G$定义$\mathbb{E}[Y \mid G]$。对于固定的$G$，我们观察到对于离散的随机变量会满足两个性质：
 
-下面列举一些条件期望满足的重要性质：$\mathbb{E}[\mathbb{E}[Y\mid G]]=\mathbb{E}[Y]$（这就是上面的第二点观察中取$C$为全集的特殊情况。）；$G=\varnothing$或$G=\Omega$时，$\mathbb{E}[Y\mid G]=\mathbb{E}[Y]$；如果$Y$是$G$可测的，那么$\mathbb{E}[Y\mid G]=Y$（因为$G$比$Y$更细，条件期望时$Y$取常数）；$\mathbb{E}[aX+bY\mid G]=a\mathbb{E}[X\mid G]+b\mathbb{E}[Y\mid G]$（线性性）；若$Y$是$G$可测的，则$\mathbb{E}[XY\mid G]=Y\cdot \mathbb{E}[X\mid G]$；若$X \bot \sigma(G)$，则$\mathbb{E}[X\mid G]=\mathbb{E}[X]$；条件期望版本的Monotone Converge Theorem；若$G_1\subseteq G_2$，则$\mathbb{E}[\mathbb{E}[X_1|G_1]|G_2]=\mathbb{E}[\mathbb{E}[X_1|G_2]|G_1]=\mathbb{E}[X|G_1]$（Tower Rule：“粗人和细人打架，粗人获胜”——chihao）；条件期望的Jensen不等式，对于凸函数$f$满足$\mathbb{E}[f(X)\mid G]\geq f(\mathbb{E}[X\mid G])$。
+- 第一点是，对于两个$G$-可测的随机变量$X,X'$，如果$\forall C \in G$都满足$\mathbb{E}[X\cdot\mathbb{1}_C]=\mathbb{E}[X'\cdot\mathbb{1}_C]$，那么almost surely成立$X=X'$。也即所有可能的$C$上随机变量的期望唯一确定随机变量本身；
+- 第二点是，对于well-defined的$\mathbb{E}[Y\mid X]$，$\forall C \in \sigma(X)$成立$\mathbb{E}[\mathbb{E}[Y\mid X]\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$（$C$上$Y$的平均值等于在不同$X$的前提下$Y$的平均值的平均值）。
+
+现在一个重要的定理告诉我们，在概率空间$(\Omega,\mathcal{F},P)$上如果$G \subseteq \mathcal{F}$，那么对于任何随机变量$Y$，总存在一个$G$-可测的随机变量$Z$成立$\forall C \in G,\mathbb{E}[Z\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$。那么根据第二点观察，$Z$有着离散情形下$\mathbb{E}[Y\mid G]$拥有的性质，根据第一点观察$Z$是唯一的。<u>于是我们就定义$Z$为$\mathbb{E}[Y \mid G]$</u>，对于随机变量$X,Y$，$\mathbb{E}[Y \mid X]$就定义为$\mathbb{E}[Y \mid \sigma(X)]$。也就是如果我们能验证一个随机变量满足$\forall C \in G,\mathbb{E}[Z\cdot \mathbb{1}_C]=\mathbb{E}[Y\cdot \mathbb{1}_C]$这条性质，它就是我们要的条件期望。
+
+下面列举一些条件期望满足的重要性质：
+
+- $\mathbb{E}[\mathbb{E}[Y\mid G]]=\mathbb{E}[Y]$（这就是上面的第二点观察中取$C$为全集的特殊情况。）；
+- $G=\varnothing$或$G=\Omega$时，$\mathbb{E}[Y\mid G]=\mathbb{E}[Y]$；
+- 如果$Y$是$G$可测的，那么$\mathbb{E}[Y\mid G]=Y$（因为$G$比$Y$更细，条件期望时$Y$取常数）；
+- $\mathbb{E}[aX+bY\mid G]=a\mathbb{E}[X\mid G]+b\mathbb{E}[Y\mid G]$（线性性）；
+- 若$Y$是$G$可测的，则$\mathbb{E}[XY\mid G]=Y\cdot \mathbb{E}[X\mid G]$；
+- 若$X \bot \sigma(G)$，则$\mathbb{E}[X\mid G]=\mathbb{E}[X]$；
+- 条件期望版本的Monotone Converge Theorem；
+- 若$G_1\subseteq G_2$，则$\mathbb{E}[\mathbb{E}[X_1|G_1]|G_2]=\mathbb{E}[\mathbb{E}[X_1|G_2]|G_1]=\mathbb{E}[X|G_1]$（Tower Rule：“粗人和细人打架，粗人获胜”——chihao）；
+- 条件期望的Jensen不等式，对于凸函数$f$满足$\mathbb{E}[f(X)\mid G]\geq f(\mathbb{E}[X\mid G])$。
 
 ## Martingale(鞅)的定义
 
@@ -29,13 +44,21 @@
 
 从Martingale的定义可以看出，我们手上的钱在期望意义下每一轮是不变的。我们决定在第一轮赌一块钱，最终就一定还是剩下一块钱。 换言之我们一定有$\mathbb{E}[X_n]=\mathbb{E}[X_0]$。这只需要在$\mathbb{E}[X_{n+1}\mid \mathcal{F_n}]=X_n$两边同时取期望得到$\mathbb{E}[X_{n+1}]=\mathbb{E}[X_n]$，然后归纳即可。
 
-我们举出几个另外的Martingale的例子：令$X_{n+1}=X_n\cdot Y_{n+1}$，如果$\mathbb{E}[Y_{n+1}\mid X_0,\cdots,X_n]=1$，则$X_n$也是Martingale；对于凸函数$\phi$，如果$X_n$是Martingale，那么$\phi(X_n)$是Submartingale；对于随机变量列$\{X_n\}$，记$\mathcal{F}_n=\sigma(X_1,\cdots,X_n)$，令$X=f(X_1,\cdots,X_n)$，则$\mathbb{E}[X\mid \mathcal{F}_n]$（这是一个随机变量，记为$Y_n$）总是关于$\mathcal{F}_n$的Martingale。（Pf：$\mathbb{E}[Y_{n+1}\mid\mathcal{F}_n]=\mathbb{E}[\mathbb{E}[X\mid \mathcal{F}_{n+1}]\mid \mathcal{F}_n]=\mathbb{E}[X\mid \mathcal{F}_n]=Y_n$。）也就是由已知信息的增长形成的条件期望列一定会形成一个Martingale，这称为Doob Martingale。
+我们举出几个另外的Martingale的例子：
+
+- 令$X_{n+1}=X_n\cdot Y_{n+1}$，如果$\mathbb{E}[Y_{n+1}\mid X_0,\cdots,X_n]=1$，则$X_n$也是Martingale；
+- 对于凸函数$\phi$，如果$X_n$是Martingale，那么$\phi(X_n)$是Submartingale；
+- 对于随机变量列$\{X_n\}$，记$\mathcal{F}_n=\sigma(X_1,\cdots,X_n)$，令$X=f(X_1,\cdots,X_n)$，则$\mathbb{E}[X\mid \mathcal{F}_n]$（这是一个随机变量，记为$Y_n$）总是关于$\mathcal{F}_n$的Martingale。（Pf：$\mathbb{E}[Y_{n+1}\mid\mathcal{F}_n]=\mathbb{E}[\mathbb{E}[X\mid \mathcal{F}_{n+1}]\mid \mathcal{F}_n]=\mathbb{E}[X\mid \mathcal{F}_n]=Y_n$。）也就是由已知信息的增长形成的条件期望列一定会形成一个Martingale，这称为Doob Martingale。
 
 ## Optional Stopping Theorem(OST，选择停时定理)
 
 我们已经看到对于$\mathcal{F}_n$上的martingale $X_n$，对于任何$n\in\N$满足$\mathbb{E}[X_n]=\mathbb{E}[X_0]$。现在我们想知道如果把下标$n$换做一个随机变量，这一事实还是否成立。特别地，我们把$n$换成一个称为stopping time(停时)的随机变量$\tau$。stopping time随机变量满足对于任意的$n \in \N$，可以由$n$轮以前的信息决定$\tau$是否大于$n$。例如，玩游戏时如果玩$\tau$把之后停下，那么把stopping time设定为“连赢5把就不玩了”就是一个停时，因为在任何一轮游戏结束后有没有连赢五把都是这之前的游戏结果决定的。严格地，我们定义$\tau$是随机变量$\Omega\to \N$，满足$\forall n>0$，$\mathbb{1}[\tau > n]$都是$\mathcal{F}_n$可测的。容易发现，$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$此时不总是成立的了，在最初的martingale的例子中，每次停下来时都恰好赢了一块钱，因此$\mathbb{E}[X_\tau]=1$，而$\mathbb{E}[X_0]=0$。
 
-所以我们想要探究使得$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$的stopping time $\tau$应当满足的条件。我们有以下Optional Stopping Theorem，它指出满足下列三个条件之一就一定成立$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$：① $\tau$ a.s. 有界（也即$\exists M>0,\Pr[\tau\leq M]=1$）；② $\Pr[\tau < \infty]=1$且$\exists M$使得$|X_i|\leq M$对任意$i \leq \tau$成立；③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \N$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。
+所以我们想要探究使得$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$的stopping time $\tau$应当满足的条件。我们有以下Optional Stopping Theorem，它指出满足下列三个条件之一就一定成立$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$：
+
+- ① $\tau$ a.s. 有界（也即$\exists M>0,\Pr[\tau\leq M]=1$）；
+- ② $\Pr[\tau < \infty]=1$且$\exists M$使得$|X_i|\leq M$对任意$i \leq \tau$成立；
+- ③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \N$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。
 
 我们先来看看OST的强大作用，之后再证明它的正确性。
 
@@ -73,7 +96,10 @@
 
 ### Upcrossing Theorem and Convergence Theorem
 
-对于一个Martingale，当样本选定时它就是一个数列$X_0(\omega),X_1(\omega),\cdots$。当我们把它在平面坐标系上标出来并把它们连接成折线图时，对于任意的值域区间$[a,b]$，我们可以讨论这个数列从下往上穿过$[a,b]$的次数(Upcrossing)。严格地，一个数列穿过$[a,b]$的次数可以这样定义：找到第一个$\leq a$的点$X_{\alpha_1}$，在这之后找到第一个$\geq b$的点$X_{\beta_1}$，这就是第一次upcrossing；接着找到接下来的第一个$\leq a$的点$X_{\alpha_2}$，再找下一个$\geq b$的点$X_{\beta_2}$，这就是第二次upcrossing……
+对于一个Martingale，当样本选定时它就是一个数列$X_0(\omega),X_1(\omega),\cdots$。当我们把它在平面坐标系上标出来并把它们连接成折线图时，对于任意的值域区间$[a,b]$，我们可以讨论这个数列从下往上穿过$[a,b]$的次数(Upcrossing)。严格地，一个数列穿过$[a,b]$的次数可以这样定义：
+
+- 找到第一个$\leq a$的点$X_{\alpha_1}$，在这之后找到第一个$\geq b$的点$X_{\beta_1}$，这就是第一次upcrossing；
+- 接着找到接下来的第一个$\leq a$的点$X_{\alpha_2}$，再找下一个$\geq b$的点$X_{\beta_2}$，这就是第二次upcrossing……
 
 记$X_0$到$X_N$中的upcrossing次数为$\nu_N(a,b)$。我们发现所有的$\alpha_i,\beta_i$都是stopping time，因为它们完全由前$n$次$X_i$的信息决定，所以对于任意的$i$都有$\mathbb{E}[X_{\alpha_i}]=\mathbb{E}[X_{\beta_i}]=\mathbb{E}[X_0]$。（用OST的①，因为所有的stopping time都是有界的）于是我们可以用类似裂项的构造得到这样一个结论，称为Upcrossing Theorem：$\mathbb{E}[\nu_N(a,b)]\leq\dfrac{\mathbb{E}[\max\{X_N-a,0\}]}{b-a}$。
 

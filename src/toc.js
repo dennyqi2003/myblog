@@ -5,6 +5,7 @@
 // same ids and the same sidebar markup.
 
 import { bodyOf } from './content.js'
+import { renderCallouts } from './callouts.js'
 
 const HEADING = /<h([2-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi
 const ID_ATTR = /\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/i
@@ -129,7 +130,8 @@ export function buildOutline(html) {
 export function outlineOf(hash) {
   if (cache.has(hash)) return cache.get(hash)
   const html = bodyOf(hash)
-  const outline = buildOutline(html)
+  // Alert quotes ([!NOTE] etc.) become styled callouts before anything else.
+  const outline = buildOutline(renderCallouts(html))
   if (html) cache.set(hash, outline)
   return outline
 }

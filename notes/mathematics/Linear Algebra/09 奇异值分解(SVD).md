@@ -76,7 +76,12 @@ AV=\left[\begin{array}{llllll}
 & & & & & 0
 \end{array}\right]
 $$
-这是容易验证的，因为只需验证$Av_i=\sqrt{\lambda_i}u_i$。对于$i \leq r$，$\sqrt{\lambda_i}u_i=Av_i$，对于$i>r$，$Av_i=\lambda_i v_i=0$。这样我们就证明了$(1)$式！
+这是容易验证的，因为只需验证$Av_i=\sqrt{\lambda_i}u_i$。
+
+- 对于$i \leq r$，$\sqrt{\lambda_i}u_i=Av_i$，
+- 对于$i>r$，$Av_i=\lambda_i v_i=0$。
+
+这样我们就证明了$(1)$式！
 
 ## SVD中的矩阵与基
 
@@ -98,10 +103,11 @@ $$
 
 神奇的是，$\|Aw\|$的最大值恰好是$A$的最大的奇异值$\sigma_1$。我们知道$\sigma_1=\sqrt{\lambda_1}$，如果我们把$v_1$乘在奇异值分解的表达式上就会得到$Av_1=\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}v_1+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}v_1+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}v_1=\sigma_{1} \boldsymbol{u}_{1}$，因此$(Av_1)^2=\sigma_1^2u_1^2=\sigma_1^2$，即取$w=v_1$时刚好取到最大值。那么下面我们只需证明对于任意的$w$都有$(Aw)^2 \leq \sigma_1^2$
 
-我们考虑这样一个事实：假如$q_i$是一组标准正交基，那么对于任意的向量$v$我们可以写出$v=c_1q_1+\cdots+c_nq_n$，把它乘开一定得到$v^2=\sum\limits_{i \in [n]}c_i^2$，即标准正交基下向量的长度和其坐标向量的长度是相等的。
-
-我们取出奇异值分解式中的$v_1, \cdots,v_n$，那么有$w=c_1v_1+\cdots+c_nv_n$。由于$v_i$是标准正交基，因此$\sum\limits_{i \in [n]}c_i^2=\|w\|^2=1$。我们把$w$乘在奇异值分解式上，得到$A \boldsymbol{w}  =\left(\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}\right)\left(c_{1} \boldsymbol{v}_{1}+\cdots+c_{n} \boldsymbol{v}_{n}\right) =\sum\limits_{i \in[r], j \in[n]} \sigma_{i} c_{j} \boldsymbol{u}_{i} \boldsymbol{v}_{i}^{\top} \boldsymbol{v}_{j}=\sum\limits_{i \in[r]} \sigma_{i} c_{i} \boldsymbol{u}_{i}
-$，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cdots,\sigma_rc_r,0,\cdots,0)$。因为$u_i$是标准正交基，因此$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2$。可以这样放缩：$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2 \leq \sum\limits_{i \in [r]}\sigma_1^2c_i^2=\sigma_1^2\sum\limits_{i \in [r]}c_i^2=\sigma_1^2$，证毕。
+> [!NOTE]
+> 我们考虑这样一个事实：假如$q_i$是一组标准正交基，那么对于任意的向量$v$我们可以写出$v=c_1q_1+\cdots+c_nq_n$，把它乘开一定得到$v^2=\sum\limits_{i \in [n]}c_i^2$，即标准正交基下向量的长度和其坐标向量的长度是相等的。
+>
+> 我们取出奇异值分解式中的$v_1, \cdots,v_n$，那么有$w=c_1v_1+\cdots+c_nv_n$。由于$v_i$是标准正交基，因此$\sum\limits_{i \in [n]}c_i^2=\|w\|^2=1$。我们把$w$乘在奇异值分解式上，得到$A \boldsymbol{w}  =\left(\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}\right)\left(c_{1} \boldsymbol{v}_{1}+\cdots+c_{n} \boldsymbol{v}_{n}\right) =\sum\limits_{i \in[r], j \in[n]} \sigma_{i} c_{j} \boldsymbol{u}_{i} \boldsymbol{v}_{i}^{\top} \boldsymbol{v}_{j}=\sum\limits_{i \in[r]} \sigma_{i} c_{i} \boldsymbol{u}_{i}
+> $，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cdots,\sigma_rc_r,0,\cdots,0)$。因为$u_i$是标准正交基，因此$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2$。可以这样放缩：$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2 \leq \sum\limits_{i \in [r]}\sigma_1^2c_i^2=\sigma_1^2\sum\limits_{i \in [r]}c_i^2=\sigma_1^2$。
 
 ### 子空间拟合
 
@@ -111,7 +117,10 @@ $，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cd
 
 所以我们要最大化$\sum\limits_{i \in [m]}\sum\limits_{j \in [k]}(w_j^\top a_i)^2$。交换下标，得到$\sum\limits_{j \in [k]}\sum\limits_{i \in [m]}(w_j^\top a_i)^2$。再次构造矩阵$A=\begin{bmatrix}a_1^\top \\ \vdots \\ a_m^\top \end{bmatrix}$，那么$\sum\limits_{i \in [m]}(w_j^\top a_i)^2=\sum\limits_{i \in [m]}(a_i^\top w_j)^2=(Aw_j)^2$。问题转化为最大化$\sum\limits_{j \in [k]}(Aw_j)^2$。
 
-这个问题其实与“直线拟合”的问题是类似的，直线拟合中我们只要选出一个$w$来使得$(Aw)^2$最大，现在我们本质上就是要选出$k$个两两正交的单位向量，使得所有的$(Aw_i)^2$之和最大。我们发现，我们是可以“贪心”地来选$w_i$，因为我们将会看到这种最大化是“无后效性”的。我们从$w_1$依次选到$w_k$，当我们选$w_1$时，我们证明过$(Aw_1)^2$最大不可能超过奇异值中最大的那个的平方，并且最大值恰好在$w_1=v_1$时取到，我们就这么选；而当我们选$w_2$时，对可选的向量有了要求，我们不能再次选$v_1$或与$v_1$共线的向量了，因此“很有可能”不能再次取到最大值$\sigma_1^2$了，我们只能选取和$v_1$正交的向量，即$w_2$必须落在$\text{span}\{v_1\}$的正交补空间里。
+这个问题其实与“直线拟合”的问题是类似的，直线拟合中我们只要选出一个$w$来使得$(Aw)^2$最大，现在我们本质上就是要选出$k$个两两正交的单位向量，使得所有的$(Aw_i)^2$之和最大。我们发现，我们是可以“贪心”地来选$w_i$，因为我们将会看到这种最大化是“无后效性”的。我们从$w_1$依次选到$w_k$，
+
+- 当我们选$w_1$时，我们证明过$(Aw_1)^2$最大不可能超过奇异值中最大的那个的平方，并且最大值恰好在$w_1=v_1$时取到，我们就这么选；
+- 而当我们选$w_2$时，对可选的向量有了要求，我们不能再次选$v_1$或与$v_1$共线的向量了，因此“很有可能”不能再次取到最大值$\sigma_1^2$了，我们只能选取和$v_1$正交的向量，即$w_2$必须落在$\text{span}\{v_1\}$的正交补空间里。
 
 我们可以归纳地看这个问题，$w_k$只能在$\text{span}\{v_1,\cdots,v_{k-1}\}$的正交补空间里选，而这个正交补空间地一组基就是$\{v_k,\cdots,v_n\}$。那么$w_k$一定能写成线性组合$w_k=c_kv_{k}+\cdots+c_nv_n$。那么根据SVD的表达式（假设$\sigma_i$已经从大到小排序）
 

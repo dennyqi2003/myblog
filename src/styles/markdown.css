@@ -147,6 +147,84 @@
   margin-bottom: 0;
 }
 
+/* A plain quote is set in 楷体. Alert quotes (callouts) keep the body font. */
+.markdown-body blockquote:not(.callout) {
+  font-family: 'Kaiti SC', STKaiti, KaiTi, 'Kaiti', serif;
+}
+
+/* --- callouts: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] -
+   Recognised in src/callouts.js. NOTE is a proof block and TIP a proof sketch;
+   the other three keep GitHub's (and Typora's) look for now: a coloured rule
+   and a title. */
+
+.markdown-body {
+  /* Width of a proof block as a share of the text column. */
+  --proof-width: 80%;
+  --proof-bg: #f4f4f4;
+}
+
+:root[data-theme='dark'] .markdown-body {
+  --proof-bg: rgba(255, 255, 255, 0.06);
+}
+
+.markdown-body blockquote.callout {
+  color: var(--text-body);
+}
+
+.markdown-body blockquote.callout::before {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 700;
+  margin-bottom: 0.3em;
+}
+
+.markdown-body blockquote.callout-important { border-left-color: #8250df; }
+.markdown-body blockquote.callout-important::before { color: #8250df; content: 'Important'; }
+.markdown-body blockquote.callout-warning { border-left-color: #9a6700; }
+.markdown-body blockquote.callout-warning::before { color: #9a6700; content: 'Warning'; }
+.markdown-body blockquote.callout-caution { border-left-color: #cf222e; }
+.markdown-body blockquote.callout-caution::before { color: #cf222e; content: 'Caution'; }
+
+/* Proof (NOTE) and proof sketch (TIP): one grey block, narrower than the
+   text and centred, titled in italics on a line of its own. A proof also
+   closes with "Qed."; a sketch does not. */
+.markdown-body blockquote.callout-note,
+.markdown-body blockquote.callout-tip {
+  background: var(--proof-bg);
+  border-left: 0;
+  margin: 1.2em auto;
+  padding: 0.8em 1.2em;
+  width: var(--proof-width);
+}
+
+.markdown-body blockquote.callout-note::before,
+.markdown-body blockquote.callout-tip::before,
+.markdown-body blockquote.callout-note::after {
+  color: var(--text);
+  display: block;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.markdown-body blockquote.callout-note::before,
+.markdown-body blockquote.callout-tip::before {
+  margin-bottom: 0.4em;
+}
+
+.markdown-body blockquote.callout-note::before {
+  content: 'Proof.';
+}
+
+.markdown-body blockquote.callout-tip::before {
+  content: 'Proof Sketch.';
+}
+
+.markdown-body blockquote.callout-note::after {
+  content: 'Qed.';
+  margin-top: 0.4em;
+}
+
 .markdown-body img {
   display: block;
   margin: 1.2em auto;

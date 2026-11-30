@@ -19,7 +19,11 @@
 - ③ Stationary increments: $\forall s,t>0,W(s+t)-W(s)\sim \mathcal{N}(0,t)$；
 - ④ $W(0)=0$；
 
-Wiener过程也称为“标准布朗运动”过程。此时，通常会把$W(t)$记为$B_t$。条件一保证了布朗运动的轨迹是连续的曲线；条件二保证了布朗运动在时序上的独立性；条件三保证了布朗运动在时序上的同分布性，并且其分布与我们之前所作的推导相吻合。
+Wiener过程也称为“标准布朗运动”过程。此时，通常会把$W(t)$记为$B_t$。
+
+- 条件一保证了布朗运动的轨迹是连续的曲线；
+- 条件二保证了布朗运动在时序上的独立性；
+- 条件三保证了布朗运动在时序上的同分布性，并且其分布与我们之前所作的推导相吻合。
 
 ### The Hitting Time
 
@@ -79,7 +83,7 @@ $$
 $$
 我们将要定义的这一积分称为Itô Integral，其结果是一个随机变量。直觉上，我们希望此处的$\lim$是关于样本点$\omega$逐点收敛的。但数学上我们发现这样定义并不好。Itô Calculus理论在这里将其定义为随机变量的$L^2$收敛（这要求$W$的性质足够好）。我们不严格介绍这套理论，而是以一个特殊的例子来理解为什么要这样做：
 
-考虑$\displaystyle\int_{0}^{T}B_t\text{ d} B_t$，根据我们想做的定义，它等于$\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}B_{t_i}[[推荐信草稿_cao_english]](B_{t_{i+1}}-B_{t_i})$。其中，$B_{t_i}(B_{t_{i+1}}-B_{t_i})=\dfrac{1}{2}\left(-(B_{t_{i+1}}-B_{t_i})^2+B_{t_{i+1}}^2-B_{t_i}^2\right)$，所以等于$-\dfrac{1}{2}\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2+\dfrac{1}{2}\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}^2-B_{t_i}^2)$，其中后者等于$\dfrac{1}{2}(B_T^2-B_0^2)=\dfrac{1}{2}B_T^2$。如果实分析中的积分理论对于随机变量也成立，那么就应当有$\displaystyle\int_{0}^{T}B_t\text{ d} B_t=\dfrac{1}{2}B_T^2$，也就要求$\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2=0$。真的是这样吗？让我们来计算$Q_n:=\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2$这一项的期望和方差：
+考虑$\displaystyle\int_{0}^{T}B_t\text{ d} B_t$，根据我们想做的定义，它等于$\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}B_{t_i}(B_{t_{i+1}}-B_{t_i})$。其中，$B_{t_i}(B_{t_{i+1}}-B_{t_i})=\dfrac{1}{2}\left(-(B_{t_{i+1}}-B_{t_i})^2+B_{t_{i+1}}^2-B_{t_i}^2\right)$，所以等于$-\dfrac{1}{2}\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2+\dfrac{1}{2}\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}^2-B_{t_i}^2)$，其中后者等于$\dfrac{1}{2}(B_T^2-B_0^2)=\dfrac{1}{2}B_T^2$。如果实分析中的积分理论对于随机变量也成立，那么就应当有$\displaystyle\int_{0}^{T}B_t\text{ d} B_t=\dfrac{1}{2}B_T^2$，也就要求$\lim\limits_{\Delta\to 0}\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2=0$。真的是这样吗？让我们来计算$Q_n:=\sum\limits_{i=0}^{n-1}(B_{t_{i+1}}-B_{t_i})^2$这一项的期望和方差：
 
 $\mathbb{E}[Q_n]=\sum\limits_{i=0}^{n-1}\mathbb{E}[(B_{t_{i+1}}-B_{t_i})^2]$，因为$B_{t_{i+1}}-B_{t_i}\sim\mathcal{N}(0,t_{i+1}-t_i)$，所以$\mathbb{E}[(B_{t_{i+1}}-B_{t_i})^2]=t_{i+1}-t_i$，因此$\mathbb{E}[Q_n]=T$；
 

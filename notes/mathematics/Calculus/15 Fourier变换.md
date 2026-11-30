@@ -21,7 +21,12 @@
 
 ③伸缩性质：$F[f(ax)](\omega)=\dfrac{1}{|a|}F[f(x)]\left(\dfrac{\omega}{a}\right)$；$F\left[\dfrac{1}{a}f\left(\dfrac{x}{a}\right)\right](\omega)=F[f(x)]\left(a\omega\right)$。这本质上也是积分的换元法。
 
-④微分性质：若$\lim\limits_{x\to\infty}f(x)=0$且$f,f'$绝对可积，则$F[f'](\omega)=i\omega \cdot F[f](\omega)$；若$f,xf$绝对可积，则$F[-ix \cdot f](\omega)=[F[f]]'(\omega)$。这本质上是分部积分法。
+④微分性质：
+
+- 若$\lim\limits_{x\to\infty}f(x)=0$且$f,f'$绝对可积，则$F[f'](\omega)=i\omega \cdot F[f](\omega)$；
+- 若$f,xf$绝对可积，则$F[-ix \cdot f](\omega)=[F[f]]'(\omega)$。
+
+这本质上是分部积分法。
 
 ⑤卷积的Fourier变换：$f,g$的卷积定义为$(f*g)(x)=\displaystyle\int_{-\infty}^{+\infty}f(t)g(x-t)dt$。若$f,g$绝对可积，则$F[f*g]=F[f]\cdot F[g]$。也就是说：卷积的Fourier变换等于各自Fourier变换的乘积。
 
