@@ -25,7 +25,7 @@
 
 ⑤卷积的Fourier变换：$f,g$的卷积定义为$(f*g)(x)=\displaystyle\int_{-\infty}^{+\infty}f(t)g(x-t)dt$。若$f,g$绝对可积，则$F[f*g]=F[f]\cdot F[g]$。也就是说：卷积的Fourier变换等于各自Fourier变换的乘积。
 
-⑥Parseval等式：$\displaystyle\int_{-\infty}^{+\infty}[f(x)]^2dx=\dfrac{1}{2\pi}\int_{-\infty}^{+\infty}|\hat f(\omega)|^2d\omega$
+⑥Parseval等式：$\displaystyle\int_{-\infty}^{+\infty}[f(x)]^2dx=\dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty}|\hat f(\omega)|^2d\omega$
 
 ## 离散Fourier变换
 
