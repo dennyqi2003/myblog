@@ -6,6 +6,7 @@
 
 import { bodyOf } from './content.js'
 import { renderCallouts } from './callouts.js'
+import { renderEmphasis } from './emphasis.js'
 
 const HEADING = /<h([2-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi
 const ID_ATTR = /\sid\s*=\s*(?:"([^"]*)"|'([^']*)')/i
@@ -130,8 +131,9 @@ export function buildOutline(html) {
 export function outlineOf(hash) {
   if (cache.has(hash)) return cache.get(hash)
   const html = bodyOf(hash)
-  // Alert quotes ([!NOTE] etc.) become styled callouts before anything else.
-  const outline = buildOutline(renderCallouts(html))
+  // Alert quotes ([!NOTE] etc.) become styled callouts, and underlines get
+  // their emphasis-dot runs, before anything else.
+  const outline = buildOutline(renderEmphasis(renderCallouts(html)))
   if (html) cache.set(hash, outline)
   return outline
 }

@@ -99,19 +99,23 @@
 }
 
 /* <u> in a note is emphasis: Chinese emphasis dots (着重号) under each
-   character instead of a line. A formula inside gets neither dots nor a
-   line. */
+   character instead of a line. The dots are a background on each run of text
+   (src/emphasis.js wraps the runs), so they take no room and the line height
+   stays as it is; text-emphasis would make the line taller. One dot per 1em
+   tile: under each Chinese character, which is 1em wide. Formulas inside get
+   neither dots nor a line. */
 .markdown-body u {
   text-decoration: none;
-  -webkit-text-emphasis: filled dot;
-  text-emphasis: filled dot;
-  -webkit-text-emphasis-position: under;
-  text-emphasis-position: under right;
 }
 
-.markdown-body u .katex {
-  -webkit-text-emphasis: none;
-  text-emphasis: none;
+.markdown-body u .em-dots {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: radial-gradient(circle, currentColor 0.07em, transparent 0.085em);
+  background-position: 0 100%;
+  background-repeat: repeat-x;
+  background-size: 1em 0.3em;
+  padding-bottom: 0.3em;
 }
 
 .markdown-body del {
