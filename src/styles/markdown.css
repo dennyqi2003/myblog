@@ -210,14 +210,19 @@
   padding: 0.8em calc((100% - var(--proof-width)) / 2);
 }
 
+/* Titles in LaTeX's own face: Computer Modern bold, which KaTeX already
+   loads as KaTeX_Main; they stand two characters out from the text. */
 .markdown-body blockquote.callout-note::before,
 .markdown-body blockquote.callout-tip::before,
 .markdown-body blockquote.callout-note::after {
   color: var(--text);
   display: block;
-  font-size: 1em;
+  font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
+  font-size: 1.05em;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
+  /* Hangs two characters to the left of the proof's text. */
+  margin-left: -2em;
 }
 
 .markdown-body blockquote.callout-note::before,
