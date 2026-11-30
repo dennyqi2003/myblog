@@ -88,7 +88,11 @@ export function buildOutline(html) {
       // shows as 0 (h2 followed straight by h4 gives 1.0.1).
       counts[level]++
       for (let l = level + 1; l < counts.length; l++) counts[l] = 0
-      number = counts.slice(top, level + 1).join('.')
+      // Headings before the first top-level one (a `##` ahead of the first
+      // `#`) would start with 0; leading zeros are dropped, so they read 1, 2.
+      const parts = counts.slice(top, level + 1)
+      while (parts.length > 1 && parts[0] === 0) parts.shift()
+      number = parts.join('.')
     }
 
     const existing = attrs.match(ID_ATTR)

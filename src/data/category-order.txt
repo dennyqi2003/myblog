@@ -20,18 +20,17 @@ Physics
 Mathematics
   Mathematical Logic
   Set Theory
-  Real Analysis
-    Real Number System
-    Measure Theory
-    Calculus of Single-Variable
-    Calculus of Multi-variable
+  Calculus
   Linear Algebra
-  Topology
-  Probability Theory
+  Measure Theory
   Abstract Algebra
-  Category Theory
-  Optimization
+  Probability Theory
+  Topology
   Combinatorics
+  Optimization
+  Category Theory
+  Geometry
+  Dynamical Systems
 Informatics
   Information Theory
   Computation Theory
@@ -39,20 +38,25 @@ Informatics
     Lambda Calculus
     Complexity Theory
     Automaton Theory
+  Programming Language Theory
+    Syntax
+    Semantics
+    Type Theory
+    Program Verification
   Algorithms
     Classical Algorithms
     Modern Algorithms
-      Approximation Algorithms
-      Beyond-the-worst-case Analysis
-      Online Algorithms
-  Programming Language Theory
+    Approximation Algorithms
+    Online Algorithms
+    Beyond-the-worst-case Analysis
+    Cryptography
+    Data Structures
+    Game Theory
+    Quantum Computing
   Computer Systems
     Computer Architecture
     Operating Systems
     Computer Networks
-  Cryptography
-  Game Theory
-  Quantum Computing
   AI
     Machine Learning Foundations
     Deep Learning
