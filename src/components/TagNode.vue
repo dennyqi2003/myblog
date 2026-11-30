@@ -13,6 +13,8 @@ const props = defineProps({
   depth: { type: Number, default: 0 },
   /** Path of the deepest open category; everything above it is open too. */
   openPath: { type: String, default: '' },
+  /** Set of open category paths, each toggled on its own. Overrides openPath. */
+  openSet: { type: Set, default: null },
   /** Tag path -> notes whose tags end exactly there, in display order. */
   direct: { type: Map, required: true },
   /** Indent per level, in px (narrower in the post sidebar). */
@@ -21,8 +23,10 @@ const props = defineProps({
 
 const emit = defineEmits(['toggle'])
 
-const open = computed(
-  () => props.openPath === props.node.path || props.openPath.startsWith(`${props.node.path}/`),
+const open = computed(() =>
+  props.openSet
+    ? props.openSet.has(props.node.path)
+    : props.openPath === props.node.path || props.openPath.startsWith(`${props.node.path}/`),
 )
 const notes = computed(() => props.direct.get(props.node.path) ?? [])
 
@@ -80,6 +84,7 @@ function onAfterLeave(el) {
             :node="child"
             :depth="depth + 1"
             :open-path="openPath"
+            :open-set="openSet"
             :direct="direct"
             :indent="indent"
             @toggle="emit('toggle', $event)"
