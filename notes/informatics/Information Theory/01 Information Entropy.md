@@ -1,5 +1,5 @@
 [^Date]: 2024.02.26
-[^Title]: Information Entropy
+[^Title]: 信息熵
 [^Tag]: Informatics, Information Theory
 [^Order]: 1
 

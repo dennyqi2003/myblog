@@ -1,5 +1,5 @@
 [^Date]: 2024.03.15
-[^Title]: Entropy Rate
+[^Title]: 随机过程的熵率
 [^Tag]: Informatics, Information Theory
 [^Order]: 3
 

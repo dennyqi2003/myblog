@@ -1,5 +1,5 @@
 [^Date]: 2024.04.09
-[^Title]: Channel Capacity
+[^Title]: 信道容量
 [^Tag]: Informatics, Information Theory
 [^Order]: 5
 

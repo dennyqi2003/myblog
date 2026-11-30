@@ -1,5 +1,5 @@
 [^Date]: 2023.02.23
-[^Title]: Algorithms with Numbers
+[^Title]: 数的算法
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 1
 

@@ -1,5 +1,5 @@
 [^Date]: 2023.04.23
-[^Title]: Dynamic Programming
+[^Title]: 动态规划
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 6
 

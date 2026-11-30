@@ -1,5 +1,5 @@
 [^Date]: 2024.03.18
-[^Title]: Information Compression
+[^Title]: 数据的压缩编码
 [^Tag]: Informatics, Information Theory
 [^Order]: 4
 

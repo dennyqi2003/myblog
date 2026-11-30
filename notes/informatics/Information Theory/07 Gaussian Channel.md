@@ -1,5 +1,5 @@
 [^Date]: 2024.04.19
-[^Title]: Gaussian Channel
+[^Title]: 高斯信道
 [^Tag]: Informatics, Information Theory
 [^Order]: 7
 

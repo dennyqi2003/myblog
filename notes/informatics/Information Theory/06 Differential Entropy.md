@@ -1,5 +1,5 @@
 [^Date]: 2024.04.16
-[^Title]: Differential Entropy
+[^Title]: 微分熵
 [^Tag]: Informatics, Information Theory
 [^Order]: 6
 

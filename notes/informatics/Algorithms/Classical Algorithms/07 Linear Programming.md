@@ -1,5 +1,5 @@
 [^Date]: 2023.04.30
-[^Title]: Linear Programming
+[^Title]: 线性规划
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 7
 

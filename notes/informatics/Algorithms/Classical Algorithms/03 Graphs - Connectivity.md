@@ -1,5 +1,5 @@
 [^Date]: 2023.03.25
-[^Title]: Graphs - Connectivity
+[^Title]: 图的连通性
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 3
 

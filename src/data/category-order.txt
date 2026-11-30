@@ -45,11 +45,11 @@ Informatics
     Program Verification
   Algorithms
     Classical Algorithms
-    Modern Algorithms
-    Approximation Algorithms
     Online Algorithms
-    Beyond-the-worst-case Analysis
+    Approximation Algorithms
+    Modern Algorithms
     Cryptography
+    Beyond-the-worst-case Analysis
     Data Structures
     Game Theory
     Quantum Computing

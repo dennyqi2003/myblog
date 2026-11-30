@@ -1,5 +1,5 @@
 [^Date]: 2023.03.31
-[^Title]: Graphs - Shortest Paths
+[^Title]: 图的最短路
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 4
 

@@ -1,5 +1,5 @@
 [^Date]: 2023.04.08
-[^Title]: Greedy
+[^Title]: 贪心算法
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 5
 

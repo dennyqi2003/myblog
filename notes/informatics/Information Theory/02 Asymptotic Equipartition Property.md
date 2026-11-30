@@ -1,5 +1,5 @@
 [^Date]: 2024.03.12
-[^Title]: Asymptotic Equipartition Property
+[^Title]: 渐进均分性
 [^Tag]: Informatics, Information Theory
 [^Order]: 2
 

@@ -1,5 +1,5 @@
 [^Date]: 2023.03.11
-[^Title]: Divide-and-Conquer
+[^Title]: 分治
 [^Tag]: Informatics, Algorithms, Classical Algorithms
 [^Order]: 2
 
