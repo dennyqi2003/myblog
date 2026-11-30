@@ -1,4 +1,4 @@
-[^Date]: 2026.11.25
+[^Date]: 2025.02.03
 [^Title]: λ-calculus的语法
 [^Tag]: Informatics, Computation Theory, Lambda Calculus
 [^Order]: 1
