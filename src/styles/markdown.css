@@ -98,6 +98,13 @@
   font-style: italic;
 }
 
+/* <ins> is the plain underline, styled as <u> used to be: <u> now means
+   emphasis dots (below). */
+.markdown-body ins {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* <u> in a note is emphasis: Chinese emphasis dots (着重号) under each
    Chinese character instead of a line. The dots are a background on each run
    of Han characters (src/emphasis.js wraps the runs), so they take no room and
