@@ -86,9 +86,15 @@
   /* Card padding follows lilianweng.github.io's post entries. */
   --card-padding: 24px;
 
+  /* Apple devices use their system fonts (San Francisco + PingFang). Everyone
+     else gets the closest open fonts, self-hosted: Inter for Latin and Noto
+     Sans SC for Chinese (imported in main.js, split by unicode-range so only
+     the characters on the page are downloaded). PingFang comes before them so
+     Macs never fetch either font. */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif;
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Inter Variable',
+    'Noto Sans SC Variable', 'Segoe UI', Roboto, 'Microsoft YaHei', 'Noto Sans CJK SC',
+    'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif;
   --font-mono: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
 
   --radius: 3px;
