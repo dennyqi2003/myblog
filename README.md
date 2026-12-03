@@ -204,7 +204,7 @@ The site has two looks, chosen by `data-skin` on `<html>`:
   the middle; on the right the outline ("Contents"), every level unfolded,
   current section darkened. The only corner button is day/night.
   Headings are numbered 1, 1.1, 1.1.1 (references headings excepted); a note
-  containing `<div class="no-number"></div>` is not numbered at all, and the
+  containing `<div title="no-number"></div>` is not numbered at all, and the
   Typora theme `qxz-idx.css` honours the same marker.
 - **Classic** (no `data-skin`) — the earlier hexo-theme-next (Pisces/Gemini)
   look: grey page, cards, a brand + menu card and overview card on the left,

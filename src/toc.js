@@ -16,10 +16,11 @@ const cache = new Map()
 /** Headings that close a note with its sources get no section number. */
 const UNNUMBERED = /^(参考资料|参考文献|references?|bibliography)$/i
 
-/** A note that contains `<div class="no-number"></div>` (anywhere, usually at
+/** A note that contains `<div title="no-number"></div>` (anywhere, usually at
  *  the top) gets no section numbers at all. The Typora theme (qxz-idx.css)
- *  reads the same marker. */
-const NO_NUMBER = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bno-number\b/i
+ *  reads the same marker; it is a title rather than a class because Typora's
+ *  editor strips class, id and data-* from HTML blocks. */
+const NO_NUMBER = /<div\b[^>]*\btitle\s*=\s*["']no-number["']/i
 
 function decodeEntities(text) {
   return text
