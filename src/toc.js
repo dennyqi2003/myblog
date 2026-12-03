@@ -16,6 +16,11 @@ const cache = new Map()
 /** Headings that close a note with its sources get no section number. */
 const UNNUMBERED = /^(参考资料|参考文献|references?|bibliography)$/i
 
+/** A note that contains `<div class="no-number"></div>` (anywhere, usually at
+ *  the top) gets no section numbers at all. The Typora theme (qxz-idx.css)
+ *  reads the same marker. */
+const NO_NUMBER = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bno-number\b/i
+
 function decodeEntities(text) {
   return text
     .replace(/&nbsp;/g, ' ')
@@ -74,6 +79,7 @@ export function buildOutline(html) {
     if (text && !UNNUMBERED.test(text)) top = Math.min(top, levelOf(tag, attrs))
   }
   const counts = [0, 0, 0, 0, 0, 0, 0]
+  const numbering = !NO_NUMBER.test(html)
 
   const flat = []
   const out = html.replace(HEADING, (whole, tag, attrs = '', inner) => {
@@ -85,7 +91,7 @@ export function buildOutline(html) {
     const unnumbered = UNNUMBERED.test(text)
     const level = unnumbered ? Math.min(top, levelOf(tag, attrs)) : levelOf(tag, attrs)
     let number = ''
-    if (!unnumbered) {
+    if (numbering && !unnumbered) {
       // Same rule as the CSS counters in the Typora theme: a skipped level
       // shows as 0 (h2 followed straight by h4 gives 1.0.1).
       counts[level]++
