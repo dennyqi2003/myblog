@@ -11,6 +11,8 @@
 
 Philosophy = 哲学
 Physics = 物理
+  Classical Physics = 经典物理
+  Relativity = 相对论
   Quantum Mechanics = 量子力学
 Mathematics = 数学
   Mathematical Logic = 数理逻辑

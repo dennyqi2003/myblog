@@ -16,6 +16,8 @@
 
 Philosophy
 Physics
+  Classical Physics
+  Relativity
   Quantum Mechanics
 Mathematics
   Mathematical Logic
