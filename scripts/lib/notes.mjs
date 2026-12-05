@@ -184,7 +184,7 @@ export function escapeBrackets(text) {
  * Some references arrive percent-encoded (Typora encodes the Windows path into
  * the href), so they are decoded before the basename is taken.
  */
-function rewriteImageSrc(src) {
+function rewriteImageSrc(src, dir = 'image') {
   if (!src) return src
   if (/^(https?:)?\/\//i.test(src) || src.startsWith('data:')) return src
 
@@ -197,7 +197,21 @@ function rewriteImageSrc(src) {
     }
   }
   const base = decoded.replace(/\\/g, '/').split('/').pop()
-  return base ? `/image/${base}` : src
+  return base ? `/${dir}/${base}` : src
+}
+
+/** Points local <audio>/<source> files at /audio/<basename> (kept in notes/audio/). */
+function rehypeAudio() {
+  return (tree) => {
+    visit(tree, 'element', (node, _i, parent) => {
+      const isAudio = node.tagName === 'audio'
+      const isSource = node.tagName === 'source' && parent?.tagName === 'audio'
+      if (!isAudio && !isSource) return
+      const props = node.properties ?? (node.properties = {})
+      if (props.src) props.src = rewriteImageSrc(props.src, 'audio')
+      if (isAudio) props.preload = props.preload ?? 'metadata'
+    })
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -301,6 +315,7 @@ const processor = unified()
   .use(rehypeHighlight, { detect: false, ignoreMissing: true })
   .use(rehypeDemoteHeadings)
   .use(rehypeImages)
+  .use(rehypeAudio)
   .use(rehypeCodeBlocks)
   .use(rehypeStringify, { allowDangerousHtml: true })
 

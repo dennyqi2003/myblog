@@ -3,6 +3,7 @@ dist/
 dist-ssr/
 src/generated/
 public/image/
+public/audio/
 .probe/
 .tmp_ref/
 *.local

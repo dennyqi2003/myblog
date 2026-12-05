@@ -260,6 +260,14 @@
   margin: 1.2em auto;
 }
 
+/* Audio for a score excerpt (<audio controls> under the image): centred like
+   the images, matching the Typora theme. */
+.markdown-body audio {
+  display: block;
+  margin: 0.5em auto 1.2em;
+  max-width: 100%;
+}
+
 .markdown-body code {
   background: var(--code-inline-bg);
   border-radius: 3px;

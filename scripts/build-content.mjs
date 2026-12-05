@@ -22,6 +22,8 @@ const IMAGES = path.join(NOTES, 'image')
 const GENERATED = path.join(root, 'src', 'generated')
 const CONTENT = path.join(GENERATED, 'content')
 const PUBLIC_IMAGE = path.join(root, 'public', 'image')
+const AUDIO = path.join(NOTES, 'audio')
+const PUBLIC_AUDIO = path.join(root, 'public', 'audio')
 const CATEGORY_ORDER = path.join(root, 'src', 'data', 'category-order.txt')
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`
@@ -29,8 +31,10 @@ const mb = (n) => `${(n / 1024 / 1024).toFixed(2)} MB`
 
 fs.rmSync(GENERATED, { recursive: true, force: true })
 fs.rmSync(PUBLIC_IMAGE, { recursive: true, force: true })
+fs.rmSync(PUBLIC_AUDIO, { recursive: true, force: true })
 fs.mkdirSync(CONTENT, { recursive: true })
 fs.mkdirSync(PUBLIC_IMAGE, { recursive: true })
+fs.mkdirSync(PUBLIC_AUDIO, { recursive: true })
 
 // ---------------------------------------------------------------------------
 // 1. Find every .md file, at any depth
@@ -141,6 +145,7 @@ posts.sort((a, b) => (a.date === b.date ? a.title.localeCompare(b.title, 'zh') :
 // ---------------------------------------------------------------------------
 
 const referencedImages = new Set()
+const referencedAudio = new Set()
 const searchDocs = []
 const manifest = []
 
@@ -149,6 +154,7 @@ for (const post of posts) {
   fs.writeFileSync(path.join(CONTENT, `${post.hash}.html`), html, 'utf8')
 
   for (const m of html.matchAll(/<img[^>]*\ssrc="\/image\/([^"]+)"/g)) referencedImages.add(m[1])
+  for (const m of html.matchAll(/<(?:audio|source)[^>]*\ssrc="\/audio\/([^"]+)"/g)) referencedAudio.add(m[1])
 
   const text = toPlainText(post.body)
   searchDocs.push({ h: post.hash, t: post.title, g: post.tags, d: post.date, x: text })
@@ -270,6 +276,18 @@ for (const base of referencedImages) {
   copiedBytes += fs.statSync(from).size
 }
 
+// Audio clips (score excerpts) work the same way, from notes/audio/.
+let audioCopied = 0
+for (const base of referencedAudio) {
+  const from = path.join(AUDIO, base)
+  if (!fs.existsSync(from)) {
+    missing.push(`audio/${base}`)
+    continue
+  }
+  fs.copyFileSync(from, path.join(PUBLIC_AUDIO, base))
+  audioCopied++
+}
+
 // ---------------------------------------------------------------------------
 // 5. FAQ
 // ---------------------------------------------------------------------------
@@ -307,12 +325,13 @@ console.log(
 console.log(`  tag tree roots    ${roots.length}  (${byPath.size} nodes)`)
 console.log(`  list pages        ${Math.max(1, Math.ceil(manifest.length / perPage))}`)
 console.log(`  images copied     ${copied} → public/image/  (${mb(copiedBytes)})`)
+console.log(`  audio copied      ${audioCopied} → public/audio/`)
 console.log(`  search index      ${mb(fs.statSync(searchPath).size)}`)
 let contentBytes = 0
 for (const f of fs.readdirSync(CONTENT)) contentBytes += fs.statSync(path.join(CONTENT, f)).size
 console.log(`  rendered bodies   ${mb(contentBytes)} across ${fs.readdirSync(CONTENT).length} files`)
 if (missing.length) {
-  console.log(`  ! ${missing.length} image reference(s) point at files not in notes/image/:`)
+  console.log(`  ! ${missing.length} image/audio reference(s) point at files not in notes/image/ or notes/audio/:`)
   for (const m of missing.slice(0, 8)) console.log(`      ${m}`)
   if (missing.length > 8) console.log(`      … and ${missing.length - 8} more`)
 }
