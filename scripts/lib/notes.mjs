@@ -230,15 +230,20 @@ function rehypeImages() {
       props.decoding = props.decoding ?? 'async'
 
       const style = typeof props.style === 'string' ? props.style : ''
-      const zoom = style.match(/zoom\s*:\s*([\d.]+)\s*%/i)
+      // A hand-typed `zoom:80` (no %) is CSS for 80× and would blow the image
+      // up into a page of blank space, so a bare number is read as a percent
+      // too (`zoom:0.8` as 80%). The zoom itself is always dropped.
+      const zoom = style.match(/zoom\s*:\s*([\d.]+)\s*(%?)/i)
       if (zoom) {
+        const value = Number(zoom[1])
+        const pct = zoom[2] || value > 1 ? value : value * 100
         const rest = style
           .split(';')
           .map((d) => d.trim())
           .filter((d) => d && !/^zoom\s*:/i.test(d))
         // max() keeps the author's shrink intent but stops a 25% screenshot
         // from collapsing into an unreadable sliver.
-        rest.push(`max-width:max(${zoom[1]}%,200px)`)
+        rest.push(`max-width:max(${pct}%,200px)`)
         props.style = rest.join(';')
       }
     })
