@@ -62,7 +62,7 @@ Informatics
     Machine Learning Foundations
     Deep Learning
     Reinforcement Learning
-    Large Language Models
+    Language Models
     Harness Engineering
 Music
   Tonal Music
