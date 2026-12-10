@@ -1,6 +1,6 @@
 [^Date]: 2026.12.07
 [^Title]: Transformer
-[^Tag]: Informatics, AI, Language Models
+[^Tag]: Informatics, Machine Learning, Language Models
 [^Order]: 2
 
 ## Embedding

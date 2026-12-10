@@ -58,8 +58,8 @@ Informatics
     Computer Architecture
     Operating Systems
     Computer Networks
-  AI
-    Machine Learning Foundations
+  Machine Learning
+    Machine Learning Basics
     Deep Learning
     Reinforcement Learning
     Language Models

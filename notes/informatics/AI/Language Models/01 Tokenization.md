@@ -1,6 +1,6 @@
 [^Date]: 2026.12.07
 [^Title]: Tokenization
-[^Tag]: Informatics, AI, Language Models
+[^Tag]: Informatics, Machine Learning, Language Models
 [^Order]: 1
 
 Tokenization就是把文本划分成token。Tokenization需要设计专门的算法，而不是简单地按照空格或字符来划分，这是因为tokenization需要在“词表大小”和“token数”之间达到一个最优点的平衡：词表越大，分词所需要的token就越少，模型在输入输出embedding的时候就需要更多的参数，训练模型就需要更多算力；词表越小，embedding需要的参数就少，但是token就变得更多，而attention是平方复杂度的，token越多上下文拉得越长，效率就越低。
