@@ -295,9 +295,14 @@ html[data-skin='minimal'] .post-toc .nav .active-current > a:hover {
     top: var(--mn-top);
   }
 
+  /* The outline may run on into the empty margin right of the sheet, up to
+     32px from the window edge, so long headings wrap less. The margin is half
+     of what the window has beyond the layout width. */
   html[data-skin='minimal'] .toc-column {
+    justify-self: start;
     max-height: calc(100vh - var(--mn-top) - 20px);
     top: var(--mn-top);
+    width: calc(var(--mn-side) + max(0px, (100vw - var(--layout-width)) / 2 - 32px));
   }
 
   html[data-skin='minimal'] .site-footer {
