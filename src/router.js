@@ -1,6 +1,5 @@
 import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router'
 import { site } from './site.js'
-import { byHash } from './data.js'
 import { prefetchRoute } from './content.js'
 
 const routes = [
@@ -28,30 +27,10 @@ const routes = [
   },
 ]
 
-/** Title comes from the manifest, not from the rendered view, so the
- *  prerenderer and the client always agree. */
-export function titleFor(route) {
-  const base = site.title
-  switch (route.name) {
-    case 'post': {
-      const post = byHash.get(route.params.hash)
-      return post ? `${post.title} · ${base}` : `Not found · ${base}`
-    }
-    case 'archive':
-      return `Archive · ${base}`
-    case 'categories':
-      return `Categories · ${base}`
-    case 'search':
-      return `Search · ${base}`
-    case 'about':
-      return `About · ${base}`
-    case 'page':
-      return `Posts — page ${route.params.n} · ${base}`
-    case 'not-found':
-      return `Not found · ${base}`
-    default:
-      return base
-  }
+/** Every page carries the site title, so the browser tab reads the same
+ *  whether the page was loaded directly or reached by navigating. */
+export function titleFor() {
+  return site.title
 }
 
 export function createAppRouter(ssr = false) {
