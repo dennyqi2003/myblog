@@ -63,7 +63,7 @@ function outlineHtml(inner) {
  * @param {string} html rendered post body
  * @returns {{ html: string, items: Array, flat: Array }}
  *   `html` — the body with an id on every h2–h6;
- *   `items` — nested outline, each node `{ id, level, number, html, children }`;
+ *   `items` — nested outline, each node `{ id, level, number, text, html, children }`;
  *   `flat` — the same nodes in document order (what the scroll spy indexes).
  */
 export function buildOutline(html) {
@@ -113,7 +113,7 @@ export function buildOutline(html) {
       taken.add(id)
     }
 
-    flat.push({ id, level, number, html: outlineHtml(inner), children: [] })
+    flat.push({ id, level, number, text: text.replace(/[\u200b\u200c\u200d\ufeff]/g, ''), html: outlineHtml(inner), children: [] })
     const numbered = number ? `<span class="heading-number">${number}</span>${inner}` : inner
     const open = existing ? `<h${tag}${attrs}>` : `<h${tag} id="${id}"${attrs}>`
     return `${open}${numbered}</h${tag}>`

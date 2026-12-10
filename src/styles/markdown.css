@@ -77,16 +77,24 @@
   font-size: 16px;
 }
 
+/* Links in an article: the red of inline code, a shade darker, with a faint
+   rule of the same red that turns solid on hover. */
+:root {
+  --md-link: color-mix(in srgb, var(--code-inline-color) 78%, #000);
+}
+
+:root[data-theme='dark'] {
+  --md-link: color-mix(in srgb, var(--code-inline-color) 88%, #000);
+}
+
 .markdown-body a {
-  border-bottom: 1px solid var(--link-rule);
-  color: var(--link-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-link) 35%, transparent);
+  color: var(--md-link);
   text-decoration: none;
 }
 
-/* NexT: link and rule both darken on hover. */
 .markdown-body a:hover {
-  border-bottom-color: var(--link-hover-color);
-  color: var(--link-hover-color);
+  border-bottom-color: var(--md-link);
 }
 
 .markdown-body strong {
@@ -414,4 +422,30 @@
 .markdown-body div[align='center'] img {
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Link preview: the path of a linked post or section, shown on hover
+   (src/composables/useLinkPreview.js). It lives on <body>, outside any
+   .markdown-body, and follows the light/dark colours. */
+.link-preview {
+  background: var(--card-solid);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  color: var(--text-body);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: min(560px, calc(100vw - 16px));
+  opacity: 0;
+  padding: 5px 10px;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.12s ease;
+  visibility: hidden;
+  z-index: 100;
+}
+
+.link-preview.visible {
+  opacity: 1;
+  visibility: visible;
 }

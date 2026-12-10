@@ -1,6 +1,7 @@
 <script setup>
 import { ref, toRef } from 'vue'
 import { useContentEnhance } from '../composables/useContentEnhance.js'
+import { useLinkPreview } from '../composables/useLinkPreview.js'
 
 const props = defineProps({
   html: { type: String, default: '' },
@@ -8,6 +9,7 @@ const props = defineProps({
 
 const root = ref(null)
 useContentEnhance(root, toRef(props, 'html'))
+useLinkPreview(root)
 </script>
 
 <template>
