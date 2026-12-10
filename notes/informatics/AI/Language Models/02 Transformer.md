@@ -19,7 +19,7 @@ Attention所要实现的基本目标是使每个token以不同的权重为上下
 
 为了实现这一点，每个attention layer引入三个待学习的矩阵：一个query matrix $W_Q$，大小为$d_q \times d_{\text{model}}$；一个key matrix $W_K$，大小为$d_k \times d_{\text{model}}$）；一个value matrix $W_V$（$d_v \times d_{\text{model}}$）。对于$x=\{\vec x_i\}_{i=1}^{n}$中的每个$\vec x_i$，计算$\vec q_i = W_Q \vec x_i$；$\vec k_i=W_K\vec x_i$；$\vec v_i=W_V\vec x_i$。在最简单的场景里，$d_q=d_k=d_v=d_{\text{model}}$。那么$\vec q_i,\vec k_i$都是$d_k$维向量。$n$个$\vec q_i$和$n$个$\vec k_i$可以两两做内积，得到一张表格，其中第$i$列第$j$行是$\vec q_i\cdot \vec k_j$。这个表格称为“注意力分数矩阵(attention score matrix)”。
 
-根据注意力分数矩阵，$\vec x_i$会根据$\vec q_i\cdot \vec k_j$这么多的程度来把注意力分配给$\vec x_j$。通常，我们会通过为这些分数做softmax来得到一个概率权重。我们在多分类问题（超链接TODO）中讨论过softmax函数，它能保证所有分数都被控制在$[0,1]$之间且和为$1$，并且使函数变得光滑方便求导。Softmax还为我们提供了一个方便的数学机制来控制注意力的“尖锐程度(sharpness)”：通过引入一个常数$T$（称为“温度(temperature)”），利用指数爆炸原理，$\dfrac{e^{s_w/T}}{\sum e^{s_i/T}}$在$T$很小时极大地放大了注意力分数高的对象上，使得分布接近于one-hot；在$T$很大时，注意力分数的差距被磨平。
+根据注意力分数矩阵，$\vec x_i$会根据$\vec q_i\cdot \vec k_j$这么多的程度来把注意力分配给$\vec x_j$。通常，我们会通过为这些分数做softmax来得到一个概率权重。我们在多分类问题（超链接TODO）中讨论过softmax函数，它能保证所有分数都被控制在$[0,1]$之间且和为$1$，并且使函数变得光滑方便求导。Softmax还为我们提供了一个方便的数学机制来控制注意力的“尖锐程度(sharpness)”：通过引入一个常数$T$（称为“温度(temperature)”），利用指数爆炸原理，$\dfrac{e^{s_w/T}}{\sum e^{s_i/T}}$在$T$很小时极大地放大了注意力分数高的对象，使得分布接近于one-hot；在$T$很大时，注意力分数的差距被磨平。
 
 位置$i$得到概率权重向量$\vec p=\text{softmax}\left(\dfrac{\vec q_i \cdot \vec k_j}{T}\right)$以后，对于每个位置$j$，用$p_j\vec v_j$累加到$\vec x_i$上。也即，对于每个$\vec x_i$，attention layer计算$\sum\limits_{j\in [n]}p_j\vec v_j$累加到$\vec x_i$上。
 
