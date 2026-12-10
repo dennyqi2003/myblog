@@ -69,7 +69,9 @@ function place(anchor) {
   el.style.top = '0px'
   const { width, height } = el.getBoundingClientRect()
   const maxLeft = document.documentElement.clientWidth - width - margin
-  const left = Math.max(margin, Math.min(box.left, maxLeft))
+  // Centred on the link, but kept inside the window.
+  const centred = box.left + box.width / 2 - width / 2
+  const left = Math.max(margin, Math.min(centred, maxLeft))
   let top = box.top - height - 6
   if (top < margin) top = box.bottom + 6
   el.style.left = `${left}px`
