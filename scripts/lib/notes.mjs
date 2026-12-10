@@ -241,9 +241,7 @@ function rehypeImages() {
           .split(';')
           .map((d) => d.trim())
           .filter((d) => d && !/^zoom\s*:/i.test(d))
-        // max() keeps the author's shrink intent but stops a 25% screenshot
-        // from collapsing into an unreadable sliver.
-        rest.push(`max-width:max(${pct}%,200px)`)
+        rest.push(`max-width:${pct}%`)
         props.style = rest.join(';')
       }
     })
