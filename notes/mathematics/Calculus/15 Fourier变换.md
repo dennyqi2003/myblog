@@ -1,5 +1,5 @@
 [^Date]: 2024.01.30
-[^Title]: Fourier变换
+[^Title]: 傅里叶变换
 [^Tag]: Mathematics, Calculus
 [^Order]: 15
 
