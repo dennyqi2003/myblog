@@ -1,5 +1,5 @@
 [^Date]: 2025.08.03
-[^Title]: Bellman Equation
+[^Title]: 贝尔曼方程
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 1
 

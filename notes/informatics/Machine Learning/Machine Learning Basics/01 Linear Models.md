@@ -1,5 +1,5 @@
 [^Date]: 2024.05.07
-[^Title]: Linear Models
+[^Title]: 线性模型
 [^Tag]: Informatics, Machine Learning, Machine Learning Basics
 [^Order]: 1
 

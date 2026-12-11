@@ -1,5 +1,5 @@
 [^Date]: 2025.08.05
-[^Title]: Monte-Carlo Learning
+[^Title]: 蒙特卡洛方法
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 2
 

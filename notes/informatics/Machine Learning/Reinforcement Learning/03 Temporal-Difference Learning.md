@@ -1,5 +1,5 @@
 [^Date]: 2025.08.16
-[^Title]: Temporal-Difference Learning
+[^Title]: 时序差分方法
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 3
 
