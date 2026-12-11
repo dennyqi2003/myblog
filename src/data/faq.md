@@ -1,42 +1,6 @@
 <!--
-  This file is the About page. Edit it freely — anything you put here is rendered
-  with the same markdown pipeline as your notes (GFM tables, LaTeX, syntax
-  highlighted code, raw HTML).
-
-  It is re-read on every `npm run build`, so you can update it straight from the
-  server without touching any Vue code.
+  This file is the About page. It is rendered with the same markdown pipeline
+  as the notes and re-read on every `npm run build`.
 -->
 
-### What is this site?
-
-A personal notebook. Everything under [Posts](/), [Archive](/archive/) and
-[Categories](/categories/) is generated from a folder of markdown files — one file per note.
-Publishing is nothing more than adding a `.md` file and rebuilding.
-
-### How do I search?
-
-Open [Search](/search/) and type. The index covers the full text of every note
-and is fetched the first time you search, then kept in memory. Maths is excluded
-from the index, so search for prose rather than for symbols.
-
-### How are notes organised?
-
-Each note opens with a few metadata lines, then a blank line, then the writing
-itself:
-
-```
-[^Date]: 2025.12.16
-[^Modified]: 2026.10.04
-[^Title]: 01 Representing and Manipulating Information
-[^Tag]: Informatics, Computer Systems, Computer Architecture
-```
-
-The tags are ordered and drive the [Categories](/categories/) tree — `A, B, C` files a note
-under `A/B/C`. The file name and the folder it sits in are just a way to find
-the file; they carry no meaning to the site.
-
-### Why do some notes look different from the others?
-
-Older notes were written in different tools and carry their own inline styling.
-Raw HTML is preserved rather than thrown away, so a centred figure or an
-underline looks the way it did when it was written.
+Notes on knowledge, diaries, papers, the music I compose — each of them is a projection of everything I have experienced onto some form of language. A projection is a compression of experience. I try to make these compressions as elegant as I can, not only because an elegant compression is gratifying, but because they will go on existing independently of me, as proof that I once existed.
