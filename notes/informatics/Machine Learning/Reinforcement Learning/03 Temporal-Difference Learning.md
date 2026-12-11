@@ -1,4 +1,4 @@
-[^Date]: 2026.12.10
+[^Date]: 2025.08.16
 [^Title]: Temporal-Difference Learning
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 3

@@ -1,4 +1,4 @@
-[^Date]: 2026.12.10
+[^Date]: 2025.08.05
 [^Title]: Monte-Carlo Learning
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 2

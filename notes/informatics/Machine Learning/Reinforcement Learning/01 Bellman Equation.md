@@ -1,4 +1,4 @@
-[^Date]: 2026.12.10
+[^Date]: 2025.08.03
 [^Title]: Bellman Equation
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 1

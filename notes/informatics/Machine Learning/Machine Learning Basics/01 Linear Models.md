@@ -1,4 +1,4 @@
-[^Date]: 2026.12.10
+[^Date]: 2024.05.07
 [^Title]: Linear Models
 [^Tag]: Informatics, Machine Learning, Machine Learning Basics
 [^Order]: 1
