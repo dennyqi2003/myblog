@@ -17,7 +17,6 @@ const nav = [
   { to: '/categories/', label: 'Categories', icon: 'th' },
   { to: '/archive/', label: 'Archive', icon: 'archive' },
   { to: '/search/', label: 'Search', icon: 'search' },
-  { to: '/about/', label: 'About', icon: 'user' },
 ]
 
 const current = computed(() => {

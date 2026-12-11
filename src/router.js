@@ -18,7 +18,6 @@ const routes = [
   },
   { path: '/archive/', name: 'archive', component: () => import('./views/ArchiveView.vue') },
   { path: '/search/', name: 'search', component: () => import('./views/SearchView.vue') },
-  { path: '/about/', name: 'about', component: () => import('./views/AboutView.vue') },
   { path: '/post/:hash/', name: 'post', component: () => import('./views/PostView.vue') },
   {
     path: '/:pathMatch(.*)*',
