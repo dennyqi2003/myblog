@@ -25,8 +25,8 @@ Mathematics
   Calculus
   Linear Algebra
   Measure Theory
-  Abstract Algebra
   Probability Theory
+  Abstract Algebra
   Topology
   Combinatorics
   Optimization
