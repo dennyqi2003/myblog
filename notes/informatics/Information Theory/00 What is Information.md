@@ -1,4 +1,4 @@
-[^Date]: 2024.02.26
+[^Date]: 2025.02.01
 [^Title]: 什么是信息
 [^Tag]: Informatics, Information Theory
 [^Order]: 0
