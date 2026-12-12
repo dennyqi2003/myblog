@@ -221,8 +221,11 @@
 .markdown-body blockquote.callout-tip {
   background: none;
   border-left: 0;
-  margin: 1.2em 0;
-  padding: 0.8em calc((100% - var(--proof-width)) / 2);
+  /* Half the old spacing above and below (was 1.2em margin + 0.8em padding).
+     A paragraph's 1.25em bottom margin collapses with this block's top margin,
+     so a small negative top margin is what brings the gap above down to half. */
+  margin: -0.225em 0 1em;
+  padding: 0 calc((100% - var(--proof-width)) / 2);
 }
 
 /* Titles in LaTeX's own face: Computer Modern (regular), which KaTeX already
