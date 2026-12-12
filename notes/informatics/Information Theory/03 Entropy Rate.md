@@ -3,7 +3,7 @@
 [^Tag]: Informatics, Information Theory
 [^Order]: 3
 
-## 随机过程(Stochastic Process)
+## 随机过程
 
 在渐进均分性中，我们讨论的是一列独立同分布的随机变量。现在我们要讨论一列并不独立同分布的随机变量，这样的一列随机变量通常被称为一个“随机过程”，记为$X_1,X_2,\cdots,X_t,\cdots$。随机变量$X_i$的下标$i$通常称为时间（必须是整数，但可以是负数），这样我们就能把这列随机变量看作一个随时间变化的状态。例如一维数轴上的随机游走就是一个随机过程。在这里，我们认为$X_i$的取值个数是可数的，这样的随机过程称为离散的随机过程。
 
@@ -11,9 +11,9 @@
 
 对于stationary的有限马尔可夫链，如果存在一个分布$\pi$满足$\pi^\top P=\pi^\top$，也即状态转移后分布不变，那么称$\pi$为一个稳态分布(Stationary Distribution)。我们可以证明，stationary的马尔可夫链一定存在一个稳态分布（证明：即证方程$P^\top \pi=\pi$有界，这等价于$P^\top$有特征值1。[chihao的随机过程](https://notes.sjtu.edu.cn/s/MrxpBF2DI#The-Existence-of-Stationary-Distribution)中给出了具体证明）。
 
-## 熵率(Entropy Rate)
+## 熵率
 
-一个随机过程的熵率定义为$H(\mathcal{X})=\lim\limits_{n\to\infty}\dfrac{1}{n}H(X_1,X_2,\cdots,X_n)$，它描述前$n$个随机变量的联合熵取平均值随$n$趋向无穷后的取值。
+一个随机过程的熵率(entropy rate)定义为$H(\mathcal{X})=\lim\limits_{n\to\infty}\dfrac{1}{n}H(X_1,X_2,\cdots,X_n)$，它描述前$n$个随机变量的联合熵取平均值随$n$趋向无穷后的取值。
 
 对于一个stationary的随机过程，熵率是well-defined的，因为我们可以证明这一极限始终存在。根据链式法则，$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_1,\cdots,X_{i-1})$，于是$\lim\limits_{n\to\infty} \dfrac{1}{n}\sum\limits_{i=1}^{n}H(X_i\mid X_1,\cdots,X_{i-1})$。现在对于stationary的随机过程，我们注意到$H(X_n\mid X_1,\cdots,X_{n-1})$一定是收敛的：根据条件熵的性质，始终成立$H(X_{n+1}\mid X_1,\cdots, X_n)\leq H(X_{n+1}\mid X_2,\cdots,X_n)$，而根据stationary这就等于$H(X_{n}\mid X_1,\cdots,X_{n-1})$。也即$H(X_n\mid X_1,\cdots,X_{n-1})$一定是随$n$递减的，而由于熵是非负的，它有下界$0$。那么根据单调有界必收敛，$H(X_n\mid X_1,\cdots,X_{n-1})$一定收敛，我们把这个极限记为$H'(\mathcal{X})$。根据Cauchy命题，熵率$H(\mathcal{X})$恰好等于这个极限$H'(\mathcal{X})$。因此对于stationary的随机过程，也可以定义熵率为$\lim\limits_{n\to\infty}H(X_n\mid X_1,\cdots,X_{n-1})$。这通常是更容易计算的，它描述了前$n$个随机变量对随后的随机变量贡献的信息的极限情况。换言之，它描述了随着时间增长时熵的<u>增长率</u>。
 

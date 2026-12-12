@@ -3,11 +3,11 @@
 [^Tag]: Informatics, Information Theory
 [^Order]: 2
 
-## 渐进均分性(Asymptotic Equipartition Property, AEP)
+## 渐进均分性
 
 在概率论中，我们有（弱）大数定理：对于一列独立同分布的随机变量$X_1,X_2,\cdots$。设$X_i\sim X$。前$n$个随机变量的平均值$\dfrac{1}{n}\sum\limits_{i=1}^{n}X_i$（依然是一个随机变量）当$n\to\infty$时会<u>依概率</u>收敛到$\mathbb{E} [X]$。$\forall\varepsilon>0,\lim\limits_{n\to\infty}\Pr\left[\left|\dfrac{1}{n}\sum\limits_{i=1}^{n}X_i-\mathbb{E}[X]\right|>\varepsilon\right]=0$。
 
-从信息论的角度如何理解大数定律呢？对于独立同分布的随机变量$X_1,X_2,\cdots$，我们只关注它们的分布，并对每个取值的概率取对数，得到的一列随机变量$\log p(X_1),\log p(X_2),\cdots$显然也是独立同分布的。那么根据大数定理，$\dfrac{1}{n}\sum\limits_{i=1}^{n}\log p(X_i)$将会依概率收敛到$\mathbb{E}[\log p(X)]$，这恰好是熵$H(X)$（的相反数）！我们试着理解左边那一项有什么含义：$\sum\limits_{i=1}^{n}\log p(X_i)$可以写成$\log \left(p(X_1)p(X_2)\cdots p(X_n)\right)$，由于$p(X_i)$是互相独立的，这等价于$\log p(X_1,X_2,\cdots,X_n)$。这是一个随机变量，表示每种<u>序列</u>出现的概率（的对数）。现在大数定律告诉我们，当$n$充分大时，$\log p(X_1,X_2,\cdots,X_n)$有极大的概率取值为$-H(X)$，也就是说$p(X_1,X_2,\cdots,X_n)$有极大的概率取值为$2^{-nH(X_1)}$。这说明，大多数的序列出现的概率实际上是相等的，它们在渐进意义下均分了总概率。在信息论中，我们把这样的性质称为“渐进均分性(AEP)”。
+从信息论的角度如何理解大数定律呢？对于独立同分布的随机变量$X_1,X_2,\cdots$，我们只关注它们的分布，并对每个取值的概率取对数，得到的一列随机变量$\log p(X_1),\log p(X_2),\cdots$显然也是独立同分布的。那么根据大数定理，$\dfrac{1}{n}\sum\limits_{i=1}^{n}\log p(X_i)$将会依概率收敛到$\mathbb{E}[\log p(X)]$，这恰好是熵$H(X)$（的相反数）！我们试着理解左边那一项有什么含义：$\sum\limits_{i=1}^{n}\log p(X_i)$可以写成$\log \left(p(X_1)p(X_2)\cdots p(X_n)\right)$，由于$p(X_i)$是互相独立的，这等价于$\log p(X_1,X_2,\cdots,X_n)$。这是一个随机变量，表示每种<u>序列</u>出现的概率（的对数）。现在大数定律告诉我们，当$n$充分大时，$\log p(X_1,X_2,\cdots,X_n)$有极大的概率取值为$-H(X)$，也就是说$p(X_1,X_2,\cdots,X_n)$有极大的概率取值为$2^{-nH(X_1)}$。这说明，大多数的序列出现的概率实际上是相等的，它们在渐进意义下均分了总概率。在信息论中，我们把这样的性质称为“渐进均分性(Asymptotic Equipartition Property, AEP)”。
 
 为了更精确的讨论这种“充分接近”，我们把概率分布在$[2^{-n(H(X_1)+\epsilon)},2^{-n(H(X_1)-\epsilon)}]$的序列收集进集合$A_\epsilon^{(n)}$，把这个集合称为$\epsilon$-典型集(Typical Set)。典型集本质上是一个事件（因为它是样本的一个集合），根据弱大数定理的依概率收敛，典型集的概率满足$\Pr[A_\epsilon^{(n)}]>1-\epsilon$。$n\to\infty$时，典型集的概率趋向1。同时，我们对典型集中的序列个数也有一个估计。由于典型集中序列的概率有下界$2^{-n(H(X_1)+\epsilon)}$，因此其中的序列个数满足$1\geq \sum\limits_{x\in A_\epsilon^{(n)}}p(x)\geq |A_\epsilon^{(n)}|2^{-n(H(X_1)+\epsilon)}$，因此序列个数有上界$2^{n(H(X_1)+\epsilon)}$；同理，典型集中序列的概率有上界$2^{-n(H(X_1)-\epsilon)}$，因此$1-\epsilon<\Pr[A_\epsilon^{(n)}]= \sum\limits_{x\in A_\epsilon^{(n)}}p(x)\leq |A_\epsilon^{(n)}|2^{-n(H(X_1)-\epsilon)}$，因此序列个数有下界$(1-\epsilon)2^{n(H(X_1)-\epsilon)}$。这说明，$(1-\epsilon)2^{n(H(X_1)-\epsilon)}\leq|A_\epsilon^{(n)}|\leq2^{n(H(X_1)+\epsilon)}$，也即有极大的概率典型集中的序列个数就分布在$2^{nH(X_1)}$附近。这样我们就精确验证了这种均分性。
 
@@ -21,9 +21,9 @@
 
 在之后的讨论中，我们还会证明熵也是一个最优编码的下界。
 
-## 联合渐进均分性(Joint AEP)
+## 联合渐进均分性
 
-对于两列随机变量，$\{X_1,\cdots,X_n,\cdots\}$，简记为$\{X^n\}$；$\{Y_1,\cdots,Y_n,\cdots\}$，简记为$\{Y^n\}$。假设$\{X^n\}$和$\{Y^n\}$都是独立同分布的。那么$p(x^n,y^n)=\prod\limits_{i=1}^{n}p(x_i,y_i)$。单变量的AEP告诉我们，当$n$充分大时，$X^n$依概率收敛于$2^{-nH(X)}$，$Y^n$依概率收敛于$2^{-nH(Y)}$。那么，每个$(x^n,y^n)$的概率渐近均分意义下是多少呢？这就是联合AEP问题。如果把每一对$(X,Y)$看作一个向量值的随机变量（我们就是这么理解联合熵的），那么我们期待我们可以直接应用一元时的结论，也即$p(x^n,y^n)$渐近均分意义下取$2^{-nH(X,Y)}$。换言之，我们可以把多元当作一元来看待。这也是容易验证的：根据弱大数定理，$-\dfrac{1}{n}\log p(X^n,Y^n)=-\dfrac{1}{n}\sum\limits_{i=1}^{n} \log p(X_i,Y_i)$。当$n\to\infty$时，它依概率收敛于$-\mathbb{E}[\log p(X,Y)]=H(X,Y)$。因此$p(X^n,Y^n)$依概率收敛于$2^{-nH(X,Y)}$。
+对于两列随机变量，$\{X_1,\cdots,X_n,\cdots\}$，简记为$\{X^n\}$；$\{Y_1,\cdots,Y_n,\cdots\}$，简记为$\{Y^n\}$。假设$\{X^n\}$和$\{Y^n\}$都是独立同分布的。那么$p(x^n,y^n)=\prod\limits_{i=1}^{n}p(x_i,y_i)$。单变量的AEP告诉我们，当$n$充分大时，$X^n$依概率收敛于$2^{-nH(X)}$，$Y^n$依概率收敛于$2^{-nH(Y)}$。那么，每个$(x^n,y^n)$的概率渐近均分意义下是多少呢？这就是“联合渐进均分性(Joint AEP)”问题。如果把每一对$(X,Y)$看作一个向量值的随机变量（我们就是这么理解联合熵的），那么我们期待我们可以直接应用一元时的结论，也即$p(x^n,y^n)$渐近均分意义下取$2^{-nH(X,Y)}$。换言之，我们可以把多元当作一元来看待。这也是容易验证的：根据弱大数定理，$-\dfrac{1}{n}\log p(X^n,Y^n)=-\dfrac{1}{n}\sum\limits_{i=1}^{n} \log p(X_i,Y_i)$。当$n\to\infty$时，它依概率收敛于$-\mathbb{E}[\log p(X,Y)]=H(X,Y)$。因此$p(X^n,Y^n)$依概率收敛于$2^{-nH(X,Y)}$。
 
 此时，我们的典型集$A_\epsilon^{(n)}$不仅可以包括概率分布在$[2^{-n(H(X,Y)+\epsilon)},2^{-n(H(X,Y)-\epsilon)}]$内的所有$(x^n,y^n)$，我们可以证明在此基础上增加限制条件，要求$x^n$也要分布在$[2^{-n(H(X)+\epsilon)},2^{-n(H(X)-\epsilon)}]$，$y^n$也要分布在$[2^{-n(H(Y)+\epsilon)},2^{-n(H(Y)-\epsilon)}]$，依然构成一个典型集（也即在$n\to\infty$时$\Pr[A_\epsilon^{(n)}]\to 1$）。也就是说，典型集现在定义为$A_\epsilon^{(n)}=\{(x^n,y^n)\mid \left|-\dfrac{1}{n}\log p(x^n)-H(X)\right|<\epsilon, \left|-\dfrac{1}{n}\log p(y^n)-H(Y)\right|<\epsilon, \left|-\dfrac{1}{n}\log p(x^n,y^n)-H(X,Y)\right|<\epsilon\}$。证明是容易的，因为这三者都是依概率收敛的，对于任意给定的$\epsilon$，我们总是可以找到对应的$n_1,n_2,n_3$使它们分别小于$\epsilon/3$，那么只需取$\max\{n_1,n_2,n_3\}$即可。和一元时一样，我们可以给出典型集大小的上下界：$(1-\epsilon)2^{n(H(X,Y)-\epsilon)}\leq|A_\epsilon^{(n)}|\leq 2^{n(H(X,Y)+\epsilon)}$。
 

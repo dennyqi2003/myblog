@@ -23,9 +23,9 @@
 
 我们用相对熵的非负性来证明这一点。对任意满足要求的$X$，取$X_G\sim N(\mu,\sigma^2)$。那么成立$D(f_X||f_{X_g})\geq 0$，也即$\displaystyle\int_{\R}f_X(x)\ln \dfrac{f_X(x)}{f_{X_g}(x)}\text{ d} x\geq 0$。那么$\displaystyle\int_{\R}f_X(x)\ln f_X(x)\text{ d} x\geq \displaystyle\int_{\R}f_X(x)\ln f_{X_g}(x)$，代入得到$-h(f)\geq \displaystyle\int_{\R}f_X(x)\ln \left(\dfrac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\right)\text{ d} x =\ln\dfrac{1}{\sqrt{2\pi\sigma^2}}-\displaystyle\int_{\R}f_X(x)\cdot \frac{(x-\mu)^2}{2\sigma^2}\text{ d} x =-\dfrac{1}{2}\ln(2\pi\sigma^2)-\dfrac{1}{2}$。整理得$h(f)\leq \dfrac{1}{2}\ln(2\pi e\sigma^2)$。注意到$f_X=f_{X_g}$时取到等号，也即$X\sim N(\mu,\sigma^2)$。
 
-## 高斯信道(Gaussian Channel)
+## 高斯信道
 
-应用最广泛的连续信道是高斯信道。在这里，输入信息允许被编码成连续的随机变量$X$。在这个模型下，我们假定$X$以“叠加”的方式受到一个噪声$Z$，$Z$满足正态分布$\mathcal{N}(0,N)$，输出$Y=X+Z$。其中，$X$与$Z$独立。
+应用最广泛的连续信道是“高斯信道(Gaussian Channel)”。在这里，输入信息允许被编码成连续的随机变量$X$。在这个模型下，我们假定$X$以“叠加”的方式受到一个噪声$Z$，$Z$满足正态分布$\mathcal{N}(0,N)$，输出$Y=X+Z$。其中，$X$与$Z$独立。
 
 由于$Z$的分布随指数递减，大部分的density都集中在$0$附近。所以如果我们能够任意选择$X$的编码方式，我们完全可以把所有信息都编码在原理$0$的位置，这样噪声就几乎不能对信源造成影响。但在实际中$X$的编码是有代价的，$X$的编码越偏离$0$点所需的代价越高。因此在信息论中，我们定义高斯信道的能量限制(Energy Constraint)：我们规定$X$的二阶矩不能超过常数$P$，也即添加额外限制$\mathbb{E}[X^2]\leq P$。那么高斯信道的容量写作$C=\max\limits_{f(x):\mathbb{E}[X^2]\leq P}I(X;Y)$。
 

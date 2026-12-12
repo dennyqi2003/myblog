@@ -3,9 +3,9 @@
 [^Tag]: Informatics, Information Theory
 [^Order]: 6
 
-## 微分熵(Differential Entropy)
+## 微分熵
 
-对于连续的随机变量$X$，假如它有概率密度函数$f(x)$，那么我们仿照离散熵的表达式，定义$X$的微分熵为$h(X)=-\displaystyle\int_S f(x)\log f(x)\text{ d} x$。其中，$S=\{x\mid f(x)>0\}$。根据定义，连续随机变量的微分熵只与$f$有关而与具体的取值无关，因此$h(X)$也可以记为$h(f)$。
+对于连续的随机变量$X$，假如它有概率密度函数$f(x)$，那么我们仿照离散熵的表达式，定义$X$的“微分熵(differential entropy)”为$h(X)=-\displaystyle\int_S f(x)\log f(x)\text{ d} x$。其中，$S=\{x\mid f(x)>0\}$。根据定义，连续随机变量的微分熵只与$f$有关而与具体的取值无关，因此$h(X)$也可以记为$h(f)$。
 
 当$X$是$[0,a]$上的均匀分布时，$f(x)=\dfrac{1}{a}$，$S=[0,a]$。于是$h(X)=-\displaystyle\int_0^a \dfrac 1 a \log \dfrac 1 a\text{ d} x=-\dfrac 1 a \log \dfrac 1 a\displaystyle\int_0^a \text{ d} x=\log a$。由此可见，当$a\in (0,1)$时，$h(X)<0$。可见微分熵可以取负数值，这与离散熵很不同。这意味着，微分熵的“含义”本身就已经与离散熵完全不同，离散熵可以理解为平均意义下表示一个随机变量需要多少个bit，而这不可能是一个负数。
 
@@ -35,9 +35,9 @@
 
 基于$D(f||g)\geq 0$，我们证明定义在闭区间上连续随机变量在满足均匀分布时微分熵最大：不妨设$S=[0,a]$，取$g(x)=\mathbb{1}[x\in [0,a]]\cdot \dfrac{1}{a}$，则$\forall f(x)$，$D(f||g)=\displaystyle\int_{0}^{a}f(x)\log \dfrac{f(x)}{g(x)}\text{ d} x\geq 0$，因此$h(f)\leq-\displaystyle\int_0^a f(x)\log g(x)\text{ d} x=\log a$，在$f(x)=g(x)$时取到等号。（在离散时，我们也可以用这种方法来证明均匀分布最大化离散熵）
 
-### 平衡信息不等式(Balanced Information Inequality)
+### 平衡信息不等式
 
-而对于一般的微分熵的不等式，如何判断它是否恒成立呢？我们可以证明，一个微分熵的恒等式要能成立，首先要保证它在被改写为离散熵时是恒等式。除此之外，它还要满足一个称为“平衡”的条件：一切微分熵的不等式都可以改写为联合熵求和的形式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}h(X_{\alpha})\geq 0$，其中$X_{\alpha}:=\{x_i\mid i\in\alpha\}$。例如，$h(X_{1,3,4})=h(X_1,X_3,X_4)$。对于任意的$X_i$，定义$X_i$在不等式中的权重为$\sum\limits_{\alpha}\mathbb{1}[i\in \alpha]\cdot w_{\alpha}$。如果任何$X_i$的权重都为0，则称这不等式是平衡的。一个微分熵不等式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}h(X_{\alpha})\geq 0$恒成立当且仅当它是平衡的且离散形式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}H(X_{\alpha})\geq 0$恒成立。这是由于微分熵可以取正值也可以取赋值，只有在平衡点处才会形成恒等式，证明略。
+而对于一般的微分熵的不等式，如何判断它是否恒成立呢？我们可以证明，一个微分熵的恒等式要能成立，首先要保证它在被改写为离散熵时是恒等式。除此之外，它还要满足一个称为“平衡”的条件：一切微分熵的不等式都可以改写为联合熵求和的形式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}h(X_{\alpha})\geq 0$，其中$X_{\alpha}:=\{x_i\mid i\in\alpha\}$。例如，$h(X_{1,3,4})=h(X_1,X_3,X_4)$。对于任意的$X_i$，定义$X_i$在不等式中的权重为$\sum\limits_{\alpha}\mathbb{1}[i\in \alpha]\cdot w_{\alpha}$。如果任何$X_i$的权重都为0，则称这不等式是平衡的(Balanced Information Inequality)。一个微分熵不等式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}h(X_{\alpha})\geq 0$恒成立当且仅当它是平衡的且离散形式$\sum\limits_{\alpha\subseteq [n]}w_{\alpha}H(X_{\alpha})\geq 0$恒成立。这是由于微分熵可以取正值也可以取赋值，只有在平衡点处才会形成恒等式，证明略。
 
 ## 再论互信息
 

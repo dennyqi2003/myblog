@@ -7,30 +7,29 @@
 
 首先我们要严格地定义编码。在这里，我们默认用二进制进行编码。事实上，我们将要证明的所有结论对于一般的$\mathcal{D}$进制而言都是成立的。（我们的证明并不是依赖于熵中对数的底数的。在信息论中底数并不重要。）我们定义对随机变量$X$的编码就是$\mathcal{X}\to \{0,1\}^*$的映射$C$，$X$的每个取值对应着一个有限01串。进一步，如果$C$是一个单射，也即如果任意不同的取值对应不同的01串，我们就称$C$是一个nonsingular(非奇异的)的编码方式。对于nonsingular的编码方式，只需要在相邻字符间加上逗号或其它分隔符，就能够通过编码后的串唯一解码出原始的字符串。但在实际应用中，使用分隔符并不是一种高效的做法。如果一种编码方式无需分隔符就可以唯一解码，那么我们称这种编码方式是自带标点(Self-punctuating)的或唯一可解(Uniquely Decodable)的。
 
-## Kraft Inequality
+## Kraft不等式
 
-### 前缀码(Prefix Code)
+### 前缀码
 
-一种常见的唯一可解码称为前缀码(Prefix Code)或即时码(Instantaneous Code)，其中所有编码后的字符不存在其中一个串是另一个串的前缀的情况，那么我们无需分隔符就可以唯一的解码——前缀码是唯一可解码。
+一种常见的唯一可解码称为前缀码(prefix code)或即时码(instantaneous code)，其中所有编码后的字符不存在其中一个串是另一个串的前缀的情况，那么我们无需分隔符就可以唯一的解码——前缀码是唯一可解码。
 
 当我们要求编码方式必须是前缀码时，我们就不能总是采用最短的可用字符串了。例如如果同时采用$0$和$1$作为编码，那就不可能使用任何其它串了。也就是说，对于$|\mathcal{X}|=n$，如果把需要编码的字符编码后的长度排成一列$\ell_1,\ell_2,\cdots,\ell_n$，这些长度肯定要满足某些约束。例如当$|\mathcal{X}|=3$时，$\{1,1,2\}$肯定不是一个可行的前缀码编码方式，而$\{1,2,2\}$却是可行的。
 
-思考编码问题的一个常见方法是把编码放到前缀树上去思考。在二进制下，编码的前缀树是一棵二叉树。记$\ell_{\max}$是编码最长的字符，那么这一定是一棵深度不超过$\ell_{\max}$的树。对于前缀树而言，只有叶节点能够作为编码的终点。前缀树可以看作去除了某些子树后的满二叉树。一棵深度为$\ell_{\max}$的满二叉树，那么第$k$层恰好有$2^k$个节点，在第$\ell_{\max}$层有$2^{\ell_{\max}}$个节点。对于长度为$\ell_i$的编码，由于它一定没有后代，所以相较于满二叉树在第$\ell_{\max}$层会损失共$2^{\ell_{\max}-\ell_i}$个节点。而每个$\ell_i$的后代都是互不重叠的，因此在最后一层上总的损失节点数就是$\sum\limits_{i=1}^{n}2^{\ell_{\max}-\ell_i}$，它一定不超过$2^{\ell_{\max}}$。这样我们就得到了不等式$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$。这称为Kraft Inequality。
+思考编码问题的一个常见方法是把编码放到前缀树上去思考。在二进制下，编码的前缀树是一棵二叉树。记$\ell_{\max}$是编码最长的字符，那么这一定是一棵深度不超过$\ell_{\max}$的树。对于前缀树而言，只有叶节点能够作为编码的终点。前缀树可以看作去除了某些子树后的满二叉树。一棵深度为$\ell_{\max}$的满二叉树，那么第$k$层恰好有$2^k$个节点，在第$\ell_{\max}$层有$2^{\ell_{\max}}$个节点。对于长度为$\ell_i$的编码，由于它一定没有后代，所以相较于满二叉树在第$\ell_{\max}$层会损失共$2^{\ell_{\max}-\ell_i}$个节点。而每个$\ell_i$的后代都是互不重叠的，因此在最后一层上总的损失节点数就是$\sum\limits_{i=1}^{n}2^{\ell_{\max}-\ell_i}$，它一定不超过$2^{\ell_{\max}}$。这样我们就得到了不等式$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$。这称为Kraft不等式。
 
-而一旦我们得到了一个满足Kraft Inequality的序列$\ell_1,\cdots,\ell_n$，那么我们可以直接在01前缀树上构造出一个合法的前缀编码。把$\ell_1,\cdots,\ell_n$从小到大排序，从满二叉树出发，依次找到字典序最小的深度为$\ell_i$的节点，移除它的后代，不断重复如上操作即可。这说明Kraft Inequality是紧的！它恰好刻画了前缀码长度需要满足的充要条件。
+而一旦我们得到了一个满足Kraft不等式的序列$\ell_1,\cdots,\ell_n$，那么我们可以直接在01前缀树上构造出一个合法的前缀编码。把$\ell_1,\cdots,\ell_n$从小到大排序，从满二叉树出发，依次找到字典序最小的深度为$\ell_i$的节点，移除它的后代，不断重复如上操作即可。这说明Kraft不等式是紧的！它恰好刻画了前缀码长度需要满足的充要条件。
 
-另一种理解Kraft Inequality的方法是二进制小数。假设第$i$个二进制编码记为$y_1y_2\cdots y_{\ell_i}$，我们可以把它与二进制小数$0.y_1y_2\cdots y_{\ell_i}$对应。由于不存在与它有相同前缀的编码，我们可以视为这个小数独占了区间$[0.y_1y_2\cdots y_{\ell_i},0.y_1y_2\cdots y_{\ell_i}+2^{-\ell_i})$。这恰好是一个长度为$2^{-\ell_i}$的区间。由于所有编码对应的区间互不重叠，一定有$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$。这样我们就再一次得到了Kraft Inequality。而在这种证明中，即便编码数量是无穷（但是可数）的，这个不等式依然成立。因此，我们得到了更广义的在可数意义下的Kraft Inequality。
+另一种理解Kraft不等式的方法是二进制小数。假设第$i$个二进制编码记为$y_1y_2\cdots y_{\ell_i}$，我们可以把它与二进制小数$0.y_1y_2\cdots y_{\ell_i}$对应。由于不存在与它有相同前缀的编码，我们可以视为这个小数独占了区间$[0.y_1y_2\cdots y_{\ell_i},0.y_1y_2\cdots y_{\ell_i}+2^{-\ell_i})$。这恰好是一个长度为$2^{-\ell_i}$的区间。由于所有编码对应的区间互不重叠，一定有$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$。这样我们就再一次得到了Kraft不等式。而在这种证明中，即便编码数量是无穷（但是可数）的，这个不等式依然成立。因此，我们得到了更广义的在可数意义下的Kraft不等式。
 
 ### 一般情形的唯一可解码
 
-事实上，我们即将证明Kraft Inequality对于任何唯一可解码都是成立的。并且显然，任何前缀码都是唯一可解的，所以我们得到了以下基于Kraft Inequality的定理：任何唯一可解码的编码长度序列$\ell_1,\cdots,\ell_n$都要满足$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$，并且只要满足就能被构造出来。
+事实上，我们即将证明Kraft不等式对于任何唯一可解码都是成立的。并且显然，任何前缀码都是唯一可解的，所以我们得到了以下基于Kraft不等式的定理：任何唯一可解码的编码长度序列$\ell_1,\cdots,\ell_n$都要满足$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$，并且只要满足就能被构造出来。
 
-> [!NOTE]
-> 对这个定理的证明需要用到巧妙的技巧。要证$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$，我们任取一个正整数$k$，对左式做$k$次方，得到$\left(\sum\limits_{i=1}^{n}2^{-\ell_i}\right)^k$，展开后逐项相乘得到$\sum\limits_{x_1 \in \mathcal{X}}\cdots \sum\limits_{x_k\in \mathcal{X}}2^{-\ell(x_1)}\cdots 2^{-\ell(x_k)}=\sum\limits_{x_1 \in \mathcal{X}}\cdots \sum\limits_{x_k\in \mathcal{X}}2^{-\sum \limits_{j=1}^{k}\ell(x_j)}$。这等价于，我们对$k$个随机变量$X$可能形成的随机串$x^k$编码，每个$x^k$对应着长度$\ell(x^k)=\sum\limits_{j=1}^{l}\ell(x_j)$，也即$\sum\limits_{x^k\in \mathcal{X}^k}2^{-\ell(x^k)}$。设$\ell_1,\cdots,\ell_n$中最大值为$\ell_{\max}$，显然最长的随机串的长度也不超过$k\cdot \ell_m$。按长度枚举所有的随机串，设长度为$m$的随机串共有$a(m)$个，<u>因为所有这些随机串都是唯一可解的</u>，因此$a(m)\leq 2^m$。则$\sum\limits_{x^k\in \mathcal{X}^k}2^{-\ell(x^k)}=\sum\limits_{m=1}^{k\cdot \ell_{\max}}a(m)2^{-m}\leq \sum\limits_{m=1}^{k\cdot \ell_{\max}}2^m2^{-m}=k\cdot \ell_{\max}$。于是我们得到了$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq (k\cdot \ell_{\max})^\frac{1}{k}$。这对于任何正整数$k$都成立，因此在$k\to+\infty$时也成立，而$\lim\limits_{k\to\infty}(k\ell_{\max})^\frac{1}{k}=\lim\limits_{k\to\infty}k^\frac{1}{k}\cdot \lim\limits_{k\to\infty}\ell_{\max}^\frac{1}{k}=1\cdot 1=1$。
+◀ 对这个定理的证明需要用到巧妙的技巧。要证$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq 1$，我们任取一个正整数$k$，对左式做$k$次方，得到$\left(\sum\limits_{i=1}^{n}2^{-\ell_i}\right)^k$，展开后逐项相乘得到$\sum\limits_{x_1 \in \mathcal{X}}\cdots \sum\limits_{x_k\in \mathcal{X}}2^{-\ell(x_1)}\cdots 2^{-\ell(x_k)}=\sum\limits_{x_1 \in \mathcal{X}}\cdots \sum\limits_{x_k\in \mathcal{X}}2^{-\sum \limits_{j=1}^{k}\ell(x_j)}$。这等价于，我们对$k$个随机变量$X$可能形成的随机串$x^k$编码，每个$x^k$对应着长度$\ell(x^k)=\sum\limits_{j=1}^{l}\ell(x_j)$，也即$\sum\limits_{x^k\in \mathcal{X}^k}2^{-\ell(x^k)}$。设$\ell_1,\cdots,\ell_n$中最大值为$\ell_{\max}$，显然最长的随机串的长度也不超过$k\cdot \ell_m$。按长度枚举所有的随机串，设长度为$m$的随机串共有$a(m)$个，<u>因为所有这些随机串都是唯一可解的</u>，因此$a(m)\leq 2^m$。则$\sum\limits_{x^k\in \mathcal{X}^k}2^{-\ell(x^k)}=\sum\limits_{m=1}^{k\cdot \ell_{\max}}a(m)2^{-m}\leq \sum\limits_{m=1}^{k\cdot \ell_{\max}}2^m2^{-m}=k\cdot \ell_{\max}$。于是我们得到了$\sum\limits_{i=1}^{n}2^{-\ell_i}\leq (k\cdot \ell_{\max})^\frac{1}{k}$。这对于任何正整数$k$都成立，因此在$k\to+\infty$时也成立，而$\lim\limits_{k\to\infty}(k\ell_{\max})^\frac{1}{k}=\lim\limits_{k\to\infty}k^\frac{1}{k}\cdot \lim\limits_{k\to\infty}\ell_{\max}^\frac{1}{k}=1\cdot 1=1$。 ▶
 
-如果我们允许$\mathcal{X}$的大小是可数无穷的，那么我们的证明在最后一步就出错了，因为我们假设了$\ell_{\max}$是有限的。但是我们只需直接利用有限的结论与紧性，就能证明Kraft Inequality对于无限样本空间的随机变量也是依然成立的：假设$|\mathcal{X}|=\infty$，那么$\mathcal{X}$的每个有限子集$\mathcal{X}_n$都应当满足Kraft Inequality（紧性），那么取一列数列$a_n=\sum\limits_{x\in \mathcal{X}_n} 2^{-\ell_i}$，则$a_n\leq 1$恒成立。于是$\lim\limits_{n\to\infty}a_n=\sum\limits_{x\in \mathcal{X}} 2^{-\ell_i}\leq 1$也成立。
+如果我们允许$\mathcal{X}$的大小是可数无穷的，那么我们的证明在最后一步就出错了，因为我们假设了$\ell_{\max}$是有限的。但是我们只需直接利用有限的结论与紧性，就能证明Kraft Inequality对于无限样本空间的随机变量也是依然成立的：假设$|\mathcal{X}|=\infty$，那么$\mathcal{X}$的每个有限子集$\mathcal{X}_n$都应当满足Kraft不等式（紧性），那么取一列数列$a_n=\sum\limits_{x\in \mathcal{X}_n} 2^{-\ell_i}$，则$a_n\leq 1$恒成立。于是$\lim\limits_{n\to\infty}a_n=\sum\limits_{x\in \mathcal{X}} 2^{-\ell_i}\leq 1$也成立。
 
-既然唯一可解码和前缀码一样也必须服从Kraft Inequality，所有能够成为唯一可解码的长度序列都可以作为前缀码的长度序列。由此可见把条件从前缀码放松到唯一可解码并没有给我们带来什么便利，或者我们说这两者差不多就是一回事。我们可以认为唯一可解码<u>几乎就是</u>指前缀码。
+既然唯一可解码和前缀码一样也必须服从Kraft不等式，所有能够成为唯一可解码的长度序列都可以作为前缀码的长度序列。由此可见把条件从前缀码放松到唯一可解码并没有给我们带来什么便利，或者我们说这两者差不多就是一回事。我们可以认为唯一可解码<u>几乎就是</u>指前缀码。
 
 ## 最优编码问题
 
@@ -49,9 +48,9 @@
 
 根据最优编码，我们还可以给出相对熵$D(p||q)$的直观意义。如果随机变量$X$的分布为$p(x)$，却被按照分布$q(x)$来编码得到$\ell_i=\left\lceil-\log q_i\right\rceil$，此时编码长度$\mathbb{E}[\ell(X)]=\sum\limits_{x\in\mathcal{X}}p(x)\left\lceil-\log q_i\right\rceil< \sum\limits_{x\in\mathcal{X}}p(x)(-\log q_i+1) =\sum\limits_{x\in\mathcal{X}}p(x)\log \left(\dfrac{p_i}{q_i}\cdot \dfrac{1}{p_i}\right)+\sum\limits_{x\in\mathcal{X}}p(x) =\sum\limits_{x\in\mathcal{X}}p(x)\log \dfrac{p_i}{q_i}+\sum\limits_{x\in\mathcal{X}}p(x)\log\dfrac{1}{p_i}+1 =D(p||q)+H(X)+1$。可见如果我们按照一个错误的分布$q$来编码分布为$p$的随机变量，平均长度会增长一个误差$D(p||q)$。这正是我们之前所说的相对熵描述两个分布之间熵的“相对距离”的一个具体体现。
 
-## 哈夫曼编码(Huffman Code)
+## 哈夫曼编码
 
-我们已经能够构造满足Kraft Inequality的编码了，但这不一定是最优编码。Shannon编码$\ell_i=\left\lceil-\log p_i\right\rceil$满足$L\leq H(X)+1$，但也不一定是最优的。现在我们要来实际构造一个唯一可解的最优编码，称为“哈夫曼编码”，并证明任何其它编码方式都不可能在期望长度上做到比它更优。
+我们已经能够构造满足Kraft Inequality的编码了，但这不一定是最优编码。Shannon编码$\ell_i=\left\lceil-\log p_i\right\rceil$满足$L\leq H(X)+1$，但也不一定是最优的。现在我们要来实际构造一个唯一可解的最优编码，称为“哈夫曼编码(Huffman Code)”，并证明任何其它编码方式都不可能在期望长度上做到比它更优。
 
 我们在前缀树上思考这个问题。我们现在要构造一棵$n$个叶节点的二叉树，期望编码长度就等于每个叶节点的权值(概率)乘以该叶节点的深度求和，我们要让这个和尽量小。这样一棵二叉树有什么性质呢？首先我们观察到，深度最大的节点一定不止一个，不然我们可以删除这个节点用它的父节点代替它，结果一定会更优。同时，深度最大的节点的兄弟节点必然存在，不然我们也可以删掉它用父节点顶替。我们还发现，深度更大的叶节点的概率权值一定更小，因为如果存在一对违反这一性质的节点，仅仅通过交换这两个叶节点的权值我们就能让总和更小了。既然这样，那么我们总是能让概率最小的那个叶节点的兄弟是概率第二小的，如果不是，我们可以把它的兄弟节点和概率第二小的交换一下而不影响结果，因为概率第二小的一定和第一小的有相同的深度。
 
@@ -65,17 +64,17 @@
 
 哈夫曼编码是需要依据概率分布的排序的，在编码过程中我们需要一个支持给出最小值和合并（插入、删除）的数据结构，这样的数据结构（堆、平衡树等）是$O(n\log n)$的。下面我们给出一种基于累积分布函数的编码方式，称为Shannon–Fano–Elias编码，由于累积分布函数的计算是$O(n)$的，我们能够在线性时间内完成编码。
 
-不失一般性，设样本空间为$\mathcal{X}=\{1,\cdots,n\}$。于是有累积分布函数$F(x)=\sum\limits_{i\leq x}p(i)$。由于在所有样本点$i$上$F$的值都互不相同，且这个值一定是一个$[0,1]$间的小数，我们可以用这个小数来做编码。但由于这个小数可能是无限的，我们必须对其进行truncate。假设我们规定了第$i$个样本的编码长度$\ell_i$，那么我们就截取$F(i)$二进制小数点后的前$\ell_i$位作为我们的编码。在这里，我们就取类似Shannon编码中的$\ell_i=\left\lceil-\log p_i\right\rceil+1$（显然符合Kraft Inequality）。我们要保证我们的编码是前缀码，为此我们要用$[0,1]$上小数区间覆盖的方式证明所有编码对应的区间是互不重叠的。对于样本点$i$，由于它被截断到$\ell_i$位，它会占据长度位$2^{-\ell_i}$的区间。而$2^{-\ell_i}=2^{-(\left\lceil-\log p_i\right\rceil+1)} \leq\dfrac{2^{\log p_i}}{2}=\dfrac{p(i)}{2}$。为了使区间互不重叠，我们需要做一些调整，在$F$的每个样本点$i$处减掉$p(i)$的一半，对新的函数$\bar F(x)=\dfrac{p(x)}{2}+\sum\limits_{i<x}p(i)$进行上述编码。这样得到的所有区间确实是互不重叠的了。这就是Shannon–Fano–Elias编码。
+不失一般性，设样本空间为$\mathcal{X}=\{1,\cdots,n\}$。于是有累积分布函数$F(x)=\sum\limits_{i\leq x}p(i)$。由于在所有样本点$i$上$F$的值都互不相同，且这个值一定是一个$[0,1]$间的小数，我们可以用这个小数来做编码。但由于这个小数可能是无限的，我们必须对其进行truncate。假设我们规定了第$i$个样本的编码长度$\ell_i$，那么我们就截取$F(i)$二进制小数点后的前$\ell_i$位作为我们的编码。在这里，我们就取类似Shannon编码中的$\ell_i=\left\lceil-\log p_i\right\rceil+1$（显然符合Kraft不等式）。我们要保证我们的编码是前缀码，为此我们要用$[0,1]$上小数区间覆盖的方式证明所有编码对应的区间是互不重叠的。对于样本点$i$，由于它被截断到$\ell_i$位，它会占据长度位$2^{-\ell_i}$的区间。而$2^{-\ell_i}=2^{-(\left\lceil-\log p_i\right\rceil+1)} \leq\dfrac{2^{\log p_i}}{2}=\dfrac{p(i)}{2}$。为了使区间互不重叠，我们需要做一些调整，在$F$的每个样本点$i$处减掉$p(i)$的一半，对新的函数$\bar F(x)=\dfrac{p(x)}{2}+\sum\limits_{i<x}p(i)$进行上述编码。这样得到的所有区间确实是互不重叠的了。这就是Shannon–Fano–Elias编码。
 
 Shannon–Fano–Elias编码的期望长度$L=\sum\limits_{i=1}^{n}p_i(\left\lceil-\log p_i\right\rceil+1) =1+\sum\limits_{i=1}^{n}p_i\left\lceil-\log p_i\right\rceil$，而$\sum\limits_{i=1}^{n}p_i\left\lceil-\log p_i\right\rceil$就是Shannon编码的期望长度，我们证明过它有上界$H(X)+1$。因此Shannon–Fano–Elias编码的期望长度有上界$H(X)+2$。
 
-## Competitive Optimality
+## 竞争最优性
 
-到目前位置，当我们讨论编码的最优性时，我们讨论的是编码的期望意义下的长度。现在我们想要从别的角度来看这个问题。一种比较编码最优性的方式称为竞争最优性(Competitive Optimality)，每次我们随机从样本空间中抽取一个样本，然后分别用两种方式编码，编码较短的一方获胜。通过获胜的概率来衡量编码的优劣。与哈夫曼编码相比，Shannon编码或Shannon–Fano–Elias编码的一个优势在于它对于编码长度有显式的表达式$\ell_i=\left\lceil-\log p_i\right\rceil$或$\ell_i=\left\lceil-\log p_i\right\rceil+1$，这对于我们分析算法的最优性提供了很大的数学上的便利。接下来我们就讨论Shannon编码的竞争最优性。
+到目前位置，当我们讨论编码的最优性时，我们讨论的是编码的期望意义下的长度。现在我们想要从别的角度来看这个问题。一种比较编码最优性的方式称为“竞争最优性(Competitive Optimality)”，每次我们随机从样本空间中抽取一个样本，然后分别用两种方式编码，编码较短的一方获胜。通过获胜的概率来衡量编码的优劣。与哈夫曼编码相比，Shannon编码或Shannon–Fano–Elias编码的一个优势在于它对于编码长度有显式的表达式$\ell_i=\left\lceil-\log p_i\right\rceil$或$\ell_i=\left\lceil-\log p_i\right\rceil+1$，这对于我们分析算法的最优性提供了很大的数学上的便利。接下来我们就讨论Shannon编码的竞争最优性。
 
-设对于字符$x$，Shannon编码的长度为$l(x)$。我们任意选定另一种唯一可解的编码方式，记它对$x$的编码长度为$l'(x)$。下面我们来计算Shannon编码战败的概率，更精确的，计算Shannon编码比给定编码方式长$c$位的概率$\Pr[l(X)\geq l'(X)+c]$，其中$c$是正整数。代入$l(X)=\left\lceil\log \dfrac{1}{p(X)}\right\rceil$，由于$l(X)\leq\log \dfrac{1}{p(X)}+1$，$\Pr[l(X)\geq l'(X)+c] \leq \Pr\left[\log \dfrac{1}{p(X)}\geq l'(X)+c-1\right] =\Pr\left[\dfrac{1}{p(X)}\geq 2^{l'(X)+c-1}\right] =\sum\limits_{p(x)\leq 2^{-(l'(x)+c-1)}}p(x)\leq \sum\limits_{p(x)\leq 2^{-(l'(x)+c-1)}}2^{-(l'(x)+c-1)} \leq \sum\limits_{x\in\mathcal{X}}2^{-(l'(x)+c-1)}=\dfrac{1}{2^{c-1}}\sum\limits_{x\in\mathcal{X}}2^{-l'(x)}$。而$l'(x)$满足Kraft Inequality，因此$\dfrac{1}{2^{c-1}}\sum\limits_{x\in\mathcal{X}}2^{-l'(x)}\leq \dfrac{1}{2^{c-1}}$。综上，我们得到$\Pr[l(X)\geq l'(X)+c]\leq \dfrac{1}{2^{c-1}}$。可见Shannon编码比其它编码在单个字符上长2位的概率小于$1/2$，长3位的概率小于$1/4$……别的编码方式只有很小概率能战胜Shannon编码。
+设对于字符$x$，Shannon编码的长度为$l(x)$。我们任意选定另一种唯一可解的编码方式，记它对$x$的编码长度为$l'(x)$。下面我们来计算Shannon编码战败的概率，更精确的，计算Shannon编码比给定编码方式长$c$位的概率$\Pr[l(X)\geq l'(X)+c]$，其中$c$是正整数。代入$l(X)=\left\lceil\log \dfrac{1}{p(X)}\right\rceil$，由于$l(X)\leq\log \dfrac{1}{p(X)}+1$，$\Pr[l(X)\geq l'(X)+c] \leq \Pr\left[\log \dfrac{1}{p(X)}\geq l'(X)+c-1\right] =\Pr\left[\dfrac{1}{p(X)}\geq 2^{l'(X)+c-1}\right] =\sum\limits_{p(x)\leq 2^{-(l'(x)+c-1)}}p(x)\leq \sum\limits_{p(x)\leq 2^{-(l'(x)+c-1)}}2^{-(l'(x)+c-1)} \leq \sum\limits_{x\in\mathcal{X}}2^{-(l'(x)+c-1)}=\dfrac{1}{2^{c-1}}\sum\limits_{x\in\mathcal{X}}2^{-l'(x)}$。而$l'(x)$满足Kraft不等式，因此$\dfrac{1}{2^{c-1}}\sum\limits_{x\in\mathcal{X}}2^{-l'(x)}\leq \dfrac{1}{2^{c-1}}$。综上，我们得到$\Pr[l(X)\geq l'(X)+c]\leq \dfrac{1}{2^{c-1}}$。可见Shannon编码比其它编码在单个字符上长2位的概率小于$1/2$，长3位的概率小于$1/4$……别的编码方式只有很小概率能战胜Shannon编码。
 
-上述不等式在$c=1$时并没有良好的刻画。我们想进一步讨论$\Pr[l(X)>l'(X)]$。为此，我们假设$l(X)$都是2的幂次（也即$l(x)=-\log p(x)$），来证明$\Pr[l(X)>l'(X)]\leq\dfrac{1}{2}$。这等价于证明$\Pr[l(X)<l'(X)]\geq\Pr[l(X)>l'(X)]$。$\Pr[l(X)>l'(X)]-\Pr[l(X)<l'(X)] =\sum\limits_{x:l(x)>l'(x)}p(x)-\sum\limits_{x:l(x)<l'(x)}p(x) =\sum\limits_{x}p(x)\text{sgn}(l(x)-l'(x))$。由于当$t\in \N$时总是成立$\text{sgn}(t)\leq 2^t-1$，$\sum\limits_{x}p(x)\text{sgn}(l(x)-l'(x))\leq \sum\limits_{x}p(x)(2^{l(x)-l'(x)}-1)= \sum\limits_{x}2^{-l(x)}(2^{l(x)-l'(x)}-1) =\sum\limits_{x}2^{-l'(x)}-\sum\limits_{x}2^{-l(x)} =\sum\limits_{x}2^{-l'(x)}-\sum\limits_{x}p(x)=\sum\limits_{x}2^{-l'(x)}-1$，根据Kraft Inequality，$\sum\limits_{x}2^{-l'(x)}-1\leq 0$。综上，$\Pr[l(X)>l'(X)]-\Pr[l(X)<l'(X)]\leq 0$。特别地，我们来观察取等条件。这要求$l(x)-l'(x)$只能等于0或1，也即$l'$比$l$在每一个字符都要更短，并且最后的Kraft Inequality取紧，而$l$也要满足Kraft Inequality，说明只能$l(x)=l'(x)$处处成立。
+上述不等式在$c=1$时并没有良好的刻画。我们想进一步讨论$\Pr[l(X)>l'(X)]$。为此，我们假设$l(X)$都是2的幂次（也即$l(x)=-\log p(x)$），来证明$\Pr[l(X)>l'(X)]\leq\dfrac{1}{2}$。这等价于证明$\Pr[l(X)<l'(X)]\geq\Pr[l(X)>l'(X)]$。$\Pr[l(X)>l'(X)]-\Pr[l(X)<l'(X)] =\sum\limits_{x:l(x)>l'(x)}p(x)-\sum\limits_{x:l(x)<l'(x)}p(x) =\sum\limits_{x}p(x)\text{sgn}(l(x)-l'(x))$。由于当$t\in \N$时总是成立$\text{sgn}(t)\leq 2^t-1$，$\sum\limits_{x}p(x)\text{sgn}(l(x)-l'(x))\leq \sum\limits_{x}p(x)(2^{l(x)-l'(x)}-1)= \sum\limits_{x}2^{-l(x)}(2^{l(x)-l'(x)}-1) =\sum\limits_{x}2^{-l'(x)}-\sum\limits_{x}2^{-l(x)} =\sum\limits_{x}2^{-l'(x)}-\sum\limits_{x}p(x)=\sum\limits_{x}2^{-l'(x)}-1$，根据Kraft不等式，$\sum\limits_{x}2^{-l'(x)}-1\leq 0$。综上，$\Pr[l(X)>l'(X)]-\Pr[l(X)<l'(X)]\leq 0$。特别地，我们来观察取等条件。这要求$l(x)-l'(x)$只能等于0或1，也即$l'$比$l$在每一个字符都要更短，并且最后的Kraft不等式取紧，而$l$也要满足Kraft不等式，说明只能$l(x)=l'(x)$处处成立。
 
 在我们的证明中，依赖于$l(X)$都是2的幂次得到了一个简洁的结论。如果这个条件不满足，我们需要在$p(x)$的放缩中加一个1，最终用类似的方法证明$\sum\limits_{x}p(x)\text{sgn}(l(x)-l'(x)-1)\leq 0$。在上述过程中，我们选择了$2^t-1$这个函数来放缩$\text{sgn}(t)$。选取任意别的更小的函数$f$都可以完成证明，也即$\mathbb{E}[f(l(x)-l'(x)-1)]\leq 0$。
 
