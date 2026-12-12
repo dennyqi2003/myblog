@@ -47,8 +47,7 @@
 
 容易理解，一个$\beta$-redex会被$\beta$-reduction“化简”，而$\beta$-normal form不能再继续化简。一个$\beta$-nf已经是“最简式”了：如果$M$是$\beta$-nf，那么对任意$N$，如果$M\twoheadrightarrow_\beta N$，则$M\equiv N$。
 
-> [!NOTE]
-> 每一个单步$M\to_\beta N$都是在$M$的某个subterm上收缩一个$\beta$-redex（对$\to_\beta$的定义归纳），而$\beta$-nf不含$\beta$-redex，所以不存在$N$使$M\to_\beta N$。于是$M\twoheadrightarrow_\beta N$只能是0步，即$M\equiv N$。（严格地说，对$\twoheadrightarrow_\beta$的定义归纳：0步的情况显然；单步的情况不可能发生；若$M\twoheadrightarrow_\beta N'$且$N'\twoheadrightarrow_\beta N$，由归纳假设$N'\equiv M$仍是$\beta$-nf，再由归纳假设$N\equiv N'\equiv M$。）
+◀ 每一个单步$M\to_\beta N$都是在$M$的某个subterm上收缩一个$\beta$-redex（对$\to_\beta$的定义归纳），而$\beta$-nf不含$\beta$-redex，所以不存在$N$使$M\to_\beta N$。于是$M\twoheadrightarrow_\beta N$只能是0步，即$M\equiv N$。（严格地说，对$\twoheadrightarrow_\beta$的定义归纳：0步的情况显然；单步的情况不可能发生；若$M\twoheadrightarrow_\beta N'$且$N'\twoheadrightarrow_\beta N$，由归纳假设$N'\equiv M$仍是$\beta$-nf，再由归纳假设$N\equiv N'\equiv M$。） ▶
 
 每一步$\beta$-reduction会消去一个$\beta$-redex，但同时可能产生新的$\beta$-redex（例如$N$被复制进$M$中多个位置时），所以$\beta$-reduction不一定会在有限步内结束。自然的问题是：在$\lambda$-calculus这个形式系统中，对于一个term，$\beta$-reduction是否会在有限步内结束？如果采取不同的顺序做$\beta$-reduction，得到的“化简结果”是否唯一？也就是我们要研究$\beta$-reduction的性质。
 
@@ -83,48 +82,45 @@ $$
 
 **引理2.** $\to_\beta\ \subseteq\ \twoheadrightarrow_1\ \subseteq\ \twoheadrightarrow_\beta$。因此$M\twoheadrightarrow_\beta N$当且仅当存在有限序列$M\equiv M_0\twoheadrightarrow_1 M_1\twoheadrightarrow_1\cdots\twoheadrightarrow_1 M_k\equiv N$，也即$\twoheadrightarrow_\beta$是$\twoheadrightarrow_1$的传递闭包。
 
-> [!NOTE]
-> 先证$\to_\beta\subseteq\twoheadrightarrow_1$，对$\to_\beta$的定义归纳。
->
-> - 若$(\lambda x.M)N\to_\beta M[x:=N]$，由引理1，$M\twoheadrightarrow_1M$，$N\twoheadrightarrow_1N$，再由(P4)得$(\lambda x.M)N\twoheadrightarrow_1M[x:=N]$；
-> - 若$ZM\to_\beta ZN$是因为$M\to_\beta N$，由归纳假设$M\twoheadrightarrow_1N$，又$Z\twoheadrightarrow_1Z$，由(P3)得$ZM\twoheadrightarrow_1ZN$；
-> - 其余两条相容性规则同理。
->
-> 再证$\twoheadrightarrow_1\subseteq\twoheadrightarrow_\beta$，对$\twoheadrightarrow_1$的定义归纳。
->
-> - (P1)显然；
-> - (P2)(P3)由$\twoheadrightarrow_\beta$的相容性得到；
-> - (P4)：由归纳假设和$\twoheadrightarrow_\beta$的相容性，$(\lambda x.M)N\twoheadrightarrow_\beta(\lambda x.M')N'\to_\beta M'[x:=N']$。
->
-> 最后，由于每个$\to_\beta$都是$\twoheadrightarrow_1$，且$\twoheadrightarrow_1$自反，所以一条$\twoheadrightarrow_\beta$可以写成一列$\twoheadrightarrow_1$；反过来由$\twoheadrightarrow_\beta$的传递性，一列$\twoheadrightarrow_1$是一条$\twoheadrightarrow_\beta$。
+◀ 先证$\to_\beta\subseteq\twoheadrightarrow_1$，对$\to_\beta$的定义归纳。
+
+- 若$(\lambda x.M)N\to_\beta M[x:=N]$，由引理1，$M\twoheadrightarrow_1M$，$N\twoheadrightarrow_1N$，再由(P4)得$(\lambda x.M)N\twoheadrightarrow_1M[x:=N]$；
+- 若$ZM\to_\beta ZN$是因为$M\to_\beta N$，由归纳假设$M\twoheadrightarrow_1N$，又$Z\twoheadrightarrow_1Z$，由(P3)得$ZM\twoheadrightarrow_1ZN$；
+- 其余两条相容性规则同理。
+
+再证$\twoheadrightarrow_1\subseteq\twoheadrightarrow_\beta$，对$\twoheadrightarrow_1$的定义归纳。
+
+- (P1)显然；
+- (P2)(P3)由$\twoheadrightarrow_\beta$的相容性得到；
+- (P4)：由归纳假设和$\twoheadrightarrow_\beta$的相容性，$(\lambda x.M)N\twoheadrightarrow_\beta(\lambda x.M')N'\to_\beta M'[x:=N']$。
+
+最后，由于每个$\to_\beta$都是$\twoheadrightarrow_1$，且$\twoheadrightarrow_1$自反，所以一条$\twoheadrightarrow_\beta$可以写成一列$\twoheadrightarrow_1$；反过来由$\twoheadrightarrow_\beta$的传递性，一列$\twoheadrightarrow_1$是一条$\twoheadrightarrow_\beta$。 ▶
 
 **引理3（代换引理）.** 若$y\neq x$且$y\not\in\text{FV}(N)$，则
 $$
 P[y:=Q][x:=N]\equiv P[x:=N][y:=Q[x:=N]]
 $$
 
-> [!NOTE]
-> 对$P$的结构归纳。
->
-> - 若$P\equiv x$，左边$\equiv N$，右边$\equiv N[y:=Q[x:=N]]\equiv N$（因为$y\not\in\text{FV}(N)$，对$N$中没有自由出现的变量做代换不改变$N$）；
-> - 若$P\equiv y$，两边都$\equiv Q[x:=N]$；
-> - 若$P$是其他变量$z$，两边都$\equiv z$；
-> - 若$P$是应用，由归纳假设即得；
-> - 若$P\equiv\lambda z.P_1$，由变量约定$z$不是$x,y$且不在$N,Q$中自由出现，由归纳假设即得。
+◀ 对$P$的结构归纳。
+
+- 若$P\equiv x$，左边$\equiv N$，右边$\equiv N[y:=Q[x:=N]]\equiv N$（因为$y\not\in\text{FV}(N)$，对$N$中没有自由出现的变量做代换不改变$N$）；
+- 若$P\equiv y$，两边都$\equiv Q[x:=N]$；
+- 若$P$是其他变量$z$，两边都$\equiv z$；
+- 若$P$是应用，由归纳假设即得；
+- 若$P\equiv\lambda z.P_1$，由变量约定$z$不是$x,y$且不在$N,Q$中自由出现，由归纳假设即得。 ▶
 
 **引理4.** 若$M\twoheadrightarrow_1M'$，$N\twoheadrightarrow_1N'$，则$M[x:=N]\twoheadrightarrow_1M'[x:=N']$。
 
-> [!NOTE]
-> 对$M\twoheadrightarrow_1M'$的推导归纳。由变量约定，下面出现的受限变量$y$都不是$x$，且不在$N,N'$中自由出现。
->
-> - (P1)：$M\equiv M'\equiv z$。若$z\equiv x$，结论就是$N\twoheadrightarrow_1N'$；否则结论是$z\twoheadrightarrow_1z$。
-> - (P2)：$M\equiv\lambda y.P$，$M'\equiv\lambda y.P'$，$P\twoheadrightarrow_1P'$。由归纳假设$P[x:=N]\twoheadrightarrow_1P'[x:=N']$，再由(P2)得$\lambda y.P[x:=N]\twoheadrightarrow_1\lambda y.P'[x:=N']$。
-> - (P3)：由归纳假设和(P3)即得。
-> - (P4)：$M\equiv(\lambda y.P)Q$，$M'\equiv P'[y:=Q']$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P[x:=N]\twoheadrightarrow_1P'[x:=N']$，$Q[x:=N]\twoheadrightarrow_1Q'[x:=N']$，再由(P4)，
-> $$
-> M[x:=N]\equiv(\lambda y.P[x:=N])(Q[x:=N])\twoheadrightarrow_1 P'[x:=N'][y:=Q'[x:=N']]\equiv P'[y:=Q'][x:=N']\equiv M'[x:=N']
-> $$
-> 其中倒数第二步用了引理3。
+◀ 对$M\twoheadrightarrow_1M'$的推导归纳。由变量约定，下面出现的受限变量$y$都不是$x$，且不在$N,N'$中自由出现。
+
+- (P1)：$M\equiv M'\equiv z$。若$z\equiv x$，结论就是$N\twoheadrightarrow_1N'$；否则结论是$z\twoheadrightarrow_1z$。
+- (P2)：$M\equiv\lambda y.P$，$M'\equiv\lambda y.P'$，$P\twoheadrightarrow_1P'$。由归纳假设$P[x:=N]\twoheadrightarrow_1P'[x:=N']$，再由(P2)得$\lambda y.P[x:=N]\twoheadrightarrow_1\lambda y.P'[x:=N']$。
+- (P3)：由归纳假设和(P3)即得。
+- (P4)：$M\equiv(\lambda y.P)Q$，$M'\equiv P'[y:=Q']$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P[x:=N]\twoheadrightarrow_1P'[x:=N']$，$Q[x:=N]\twoheadrightarrow_1Q'[x:=N']$，再由(P4)，
+$$
+M[x:=N]\equiv(\lambda y.P[x:=N])(Q[x:=N])\twoheadrightarrow_1 P'[x:=N'][y:=Q'[x:=N']]\equiv P'[y:=Q'][x:=N']\equiv M'[x:=N']
+$$
+其中倒数第二步用了引理3。 ▶
 
 **完全展开(complete development)。** 对$M$的结构归纳地定义$M^\ast$，它表示把$M$中所有已经存在的redex同时收缩的结果：
 
@@ -135,22 +131,20 @@ $$
 
 **引理5.** 若$M\twoheadrightarrow_1N$，则$N\twoheadrightarrow_1M^\ast$。
 
-> [!NOTE]
-> 对$M\twoheadrightarrow_1N$的推导归纳。
->
-> - (P1)：$M\equiv N\equiv x$，而$x^\ast\equiv x$，由(P1)即得。
-> - (P2)：$M\equiv\lambda x.P$，$N\equiv\lambda x.P'$，$P\twoheadrightarrow_1P'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，由(P2)得$N\twoheadrightarrow_1\lambda x.P^\ast\equiv M^\ast$。
-> - (P3)：$M\equiv PQ$，$N\equiv P'Q'$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，$Q'\twoheadrightarrow_1Q^\ast$。若$P$不是abstraction，$M^\ast\equiv P^\ast Q^\ast$，由(P3)即得。若$P\equiv\lambda x.P_0$，由反演性质$P'\equiv\lambda x.P_0'$，又$P^\ast\equiv\lambda x.P_0^\ast$，再对$P'\twoheadrightarrow_1P^\ast$用反演性质得$P_0'\twoheadrightarrow_1P_0^\ast$。于是由(P4)，$N\equiv(\lambda x.P_0')Q'\twoheadrightarrow_1P_0^\ast[x:=Q^\ast]\equiv M^\ast$。
-> - (P4)：$M\equiv(\lambda x.P)Q$，$N\equiv P'[x:=Q']$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，$Q'\twoheadrightarrow_1Q^\ast$，由引理4得$N\equiv P'[x:=Q']\twoheadrightarrow_1P^\ast[x:=Q^\ast]\equiv M^\ast$。
+◀ 对$M\twoheadrightarrow_1N$的推导归纳。
+
+- (P1)：$M\equiv N\equiv x$，而$x^\ast\equiv x$，由(P1)即得。
+- (P2)：$M\equiv\lambda x.P$，$N\equiv\lambda x.P'$，$P\twoheadrightarrow_1P'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，由(P2)得$N\twoheadrightarrow_1\lambda x.P^\ast\equiv M^\ast$。
+- (P3)：$M\equiv PQ$，$N\equiv P'Q'$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，$Q'\twoheadrightarrow_1Q^\ast$。若$P$不是abstraction，$M^\ast\equiv P^\ast Q^\ast$，由(P3)即得。若$P\equiv\lambda x.P_0$，由反演性质$P'\equiv\lambda x.P_0'$，又$P^\ast\equiv\lambda x.P_0^\ast$，再对$P'\twoheadrightarrow_1P^\ast$用反演性质得$P_0'\twoheadrightarrow_1P_0^\ast$。于是由(P4)，$N\equiv(\lambda x.P_0')Q'\twoheadrightarrow_1P_0^\ast[x:=Q^\ast]\equiv M^\ast$。
+- (P4)：$M\equiv(\lambda x.P)Q$，$N\equiv P'[x:=Q']$，$P\twoheadrightarrow_1P'$，$Q\twoheadrightarrow_1Q'$。由归纳假设$P'\twoheadrightarrow_1P^\ast$，$Q'\twoheadrightarrow_1Q^\ast$，由引理4得$N\equiv P'[x:=Q']\twoheadrightarrow_1P^\ast[x:=Q^\ast]\equiv M^\ast$。 ▶
 
 由引理5立即得到：$\twoheadrightarrow_1$具有菱形性质。因为若$M\twoheadrightarrow_1N_1$，$M\twoheadrightarrow_1N_2$，取$L\equiv M^\ast$即有$N_1\twoheadrightarrow_1L$，$N_2\twoheadrightarrow_1L$。与$\to_\beta$不同，这里的$L$不依赖于$N_1,N_2$：$M^\ast$是$M$的任何一次平行归约都能追上的“公共目标”。
 
 **引理6（铺瓷砖）.** 若二元关系$\rhd$具有菱形性质，那么它的传递闭包$\rhd^+$也具有菱形性质。
 
-> [!NOTE]
-> 记$\rhd^n$为连续走$n$步$\rhd$。先对$n$归纳证明：若$M\rhd N_1$，$M\rhd^nN_2$，则存在$L$使得$N_1\rhd^nL$，$N_2\rhd L$。$n=1$就是菱形性质。设$M\rhd^nN_2'\rhd N_2$，由归纳假设存在$L'$使得$N_1\rhd^nL'$，$N_2'\rhd L'$；再对$N_2'\rhd L'$，$N_2'\rhd N_2$用菱形性质，得到$L$使得$L'\rhd L$，$N_2\rhd L$。于是$N_1\rhd^{n+1}L$。
->
-> 再对$m$归纳证明：若$M\rhd^mN_1$，$M\rhd^nN_2$，则存在$L$使得$N_1\rhd^nL$，$N_2\rhd^mL$。$m=1$就是上一段的结论。设$M\rhd N_1'\rhd^{m}N_1$，由上一段，存在$L'$使得$N_1'\rhd^nL'$，$N_2\rhd L'$；再对$N_1'\rhd^mN_1$，$N_1'\rhd^nL'$用归纳假设，得到$L$使得$N_1\rhd^nL$，$L'\rhd^mL$。于是$N_2\rhd^{m+1}L$。
+◀ 记$\rhd^n$为连续走$n$步$\rhd$。先对$n$归纳证明：若$M\rhd N_1$，$M\rhd^nN_2$，则存在$L$使得$N_1\rhd^nL$，$N_2\rhd L$。$n=1$就是菱形性质。设$M\rhd^nN_2'\rhd N_2$，由归纳假设存在$L'$使得$N_1\rhd^nL'$，$N_2'\rhd L'$；再对$N_2'\rhd L'$，$N_2'\rhd N_2$用菱形性质，得到$L$使得$L'\rhd L$，$N_2\rhd L$。于是$N_1\rhd^{n+1}L$。
+
+再对$m$归纳证明：若$M\rhd^mN_1$，$M\rhd^nN_2$，则存在$L$使得$N_1\rhd^nL$，$N_2\rhd^mL$。$m=1$就是上一段的结论。设$M\rhd N_1'\rhd^{m}N_1$，由上一段，存在$L'$使得$N_1'\rhd^nL'$，$N_2\rhd L'$；再对$N_1'\rhd^mN_1$，$N_1'\rhd^nL'$用归纳假设，得到$L$使得$N_1\rhd^nL$，$L'\rhd^mL$。于是$N_2\rhd^{m+1}L$。 ▶
 
 这个证明就是把一个个小菱形拼成一张$m\times n$的网格，如同铺瓷砖。
 
@@ -160,12 +154,11 @@ $$
 
 根据Church-Rosser定理我们可以得到以下结论：如果$M=_\beta N$，那么存在$L$满足$M\twoheadrightarrow_\beta L,N\twoheadrightarrow_\beta L$。
 
-> [!NOTE]
-> 证明如下：依据$=_\beta$的定义归纳。
->
-> - 若$M=_\beta N$是因为$M\twoheadrightarrow_\beta N$，那么取$L\equiv N$即可；
-> - 若$M=_\beta N$是因为$N=_\beta M$，那么由归纳假设可证；
-> - 若$M=_\beta N$是因为存在$N'$使得$M=_\beta N',N'=_\beta N$，那么由归纳假设可以找到$L_1$满足$M\twoheadrightarrow_\beta L_1,N'\twoheadrightarrow_\beta L_1$，$L_2$满足$N'\twoheadrightarrow_\beta L_2,N\twoheadrightarrow_\beta L_2$。根据$N'\twoheadrightarrow_\beta L_1,N'\twoheadrightarrow_\beta L_2$，由Church-Rosser定理可知存在$L$满足$L_1\twoheadrightarrow_\beta L,L_2\twoheadrightarrow_\beta L$。因此$M\twoheadrightarrow_\beta L,N\twoheadrightarrow_\beta L$。
+◀ 证明如下：依据$=_\beta$的定义归纳。
+
+- 若$M=_\beta N$是因为$M\twoheadrightarrow_\beta N$，那么取$L\equiv N$即可；
+- 若$M=_\beta N$是因为$N=_\beta M$，那么由归纳假设可证；
+- 若$M=_\beta N$是因为存在$N'$使得$M=_\beta N',N'=_\beta N$，那么由归纳假设可以找到$L_1$满足$M\twoheadrightarrow_\beta L_1,N'\twoheadrightarrow_\beta L_1$，$L_2$满足$N'\twoheadrightarrow_\beta L_2,N\twoheadrightarrow_\beta L_2$。根据$N'\twoheadrightarrow_\beta L_1,N'\twoheadrightarrow_\beta L_2$，由Church-Rosser定理可知存在$L$满足$L_1\twoheadrightarrow_\beta L,L_2\twoheadrightarrow_\beta L$。因此$M\twoheadrightarrow_\beta L,N\twoheadrightarrow_\beta L$。 ▶
 
 该证明可以由下面的图片清晰展示：
 
@@ -173,8 +166,7 @@ $$
 
 下面我们证明，一个$\lambda$-term至多只能“化简”得到一个$\beta$-nf：如果$M=_\beta N_1,M=_\beta N_2$且$N_1,N_2$都是$\beta$-nf，那么$N_1\equiv N_2$。
 
-> [!NOTE]
-> 由$\beta$-conversion的对称性与传递性可知$N_1=_\beta N_2$，那么由上面的推论可知存在$L$使得$N_1\twoheadrightarrow_\beta L,N_2\twoheadrightarrow_\beta L$。而$N_1,N_2$是$\beta$-nf意味着它们已经是“最简式”，不能再由$\beta$-reduction到达一个与其不相同的term，因此$N_1\equiv L,N_2\equiv L$，也即$N_1\equiv N_2$。
+◀ 由$\beta$-conversion的对称性与传递性可知$N_1=_\beta N_2$，那么由上面的推论可知存在$L$使得$N_1\twoheadrightarrow_\beta L,N_2\twoheadrightarrow_\beta L$。而$N_1,N_2$是$\beta$-nf意味着它们已经是“最简式”，不能再由$\beta$-reduction到达一个与其不相同的term，因此$N_1\equiv L,N_2\equiv L$，也即$N_1\equiv N_2$。 ▶
 
 由此还可以得到：如果$M=_\beta N$且$N$是$\beta$-nf，那么$M\twoheadrightarrow_\beta N$。（由推论存在$L$使$M\twoheadrightarrow_\beta L$，$N\twoheadrightarrow_\beta L$，而$N$是$\beta$-nf，所以$L\equiv N$。）
 
@@ -239,42 +231,38 @@ $$
 
 **引理9.** 若$M\twoheadrightarrow_sM'$，$N\twoheadrightarrow_sN'$，则$M[x:=N]\twoheadrightarrow_sM'[x:=N']$。
 
-> [!NOTE]
-> 对$M\twoheadrightarrow_sM'$的推导归纳。由变量约定，下面出现的受限变量$y$都不是$x$，且不在$N,N'$中自由出现。
->
-> - (S1)：$M\twoheadrightarrow_w z$，$M'\equiv z$。由(W3)，$M[x:=N]\twoheadrightarrow_w z[x:=N]$。若$z\equiv x$，即$M[x:=N]\twoheadrightarrow_wN$，又$N\twoheadrightarrow_sN'$，由引理8得$M[x:=N]\twoheadrightarrow_sN'\equiv x[x:=N']$。若$z\not\equiv x$，即$M[x:=N]\twoheadrightarrow_wz$，由(S1)得$M[x:=N]\twoheadrightarrow_sz$。
-> - (S2)：$M\twoheadrightarrow_w\lambda y.P$，$P\twoheadrightarrow_sP'$。由(W3)，$M[x:=N]\twoheadrightarrow_w\lambda y.P[x:=N]$；由归纳假设$P[x:=N]\twoheadrightarrow_sP'[x:=N']$；由(S2)得$M[x:=N]\twoheadrightarrow_s\lambda y.P'[x:=N']\equiv M'[x:=N']$。
-> - (S3)：$M\twoheadrightarrow_wPQ$，$P\twoheadrightarrow_sP'$，$Q\twoheadrightarrow_sQ'$。由(W3)，$M[x:=N]\twoheadrightarrow_wP[x:=N]Q[x:=N]$；由归纳假设和(S3)即得。
+◀ 对$M\twoheadrightarrow_sM'$的推导归纳。由变量约定，下面出现的受限变量$y$都不是$x$，且不在$N,N'$中自由出现。
+
+- (S1)：$M\twoheadrightarrow_w z$，$M'\equiv z$。由(W3)，$M[x:=N]\twoheadrightarrow_w z[x:=N]$。若$z\equiv x$，即$M[x:=N]\twoheadrightarrow_wN$，又$N\twoheadrightarrow_sN'$，由引理8得$M[x:=N]\twoheadrightarrow_sN'\equiv x[x:=N']$。若$z\not\equiv x$，即$M[x:=N]\twoheadrightarrow_wz$，由(S1)得$M[x:=N]\twoheadrightarrow_sz$。
+- (S2)：$M\twoheadrightarrow_w\lambda y.P$，$P\twoheadrightarrow_sP'$。由(W3)，$M[x:=N]\twoheadrightarrow_w\lambda y.P[x:=N]$；由归纳假设$P[x:=N]\twoheadrightarrow_sP'[x:=N']$；由(S2)得$M[x:=N]\twoheadrightarrow_s\lambda y.P'[x:=N']\equiv M'[x:=N']$。
+- (S3)：$M\twoheadrightarrow_wPQ$，$P\twoheadrightarrow_sP'$，$Q\twoheadrightarrow_sQ'$。由(W3)，$M[x:=N]\twoheadrightarrow_wP[x:=N]Q[x:=N]$；由归纳假设和(S3)即得。 ▶
 
 **引理10.** 若$M\twoheadrightarrow_sN$且$N\to_\beta P$，则$M\twoheadrightarrow_sP$。
 
-> [!NOTE]
-> 对$M\twoheadrightarrow_sN$的推导归纳。
->
-> - (S1)：$N\equiv x$是变量，不存在$P$使$x\to_\beta P$，无需证明。
-> - (S2)：$M\twoheadrightarrow_w\lambda x.N_0$，$N_0\twoheadrightarrow_sN_0'$，$N\equiv\lambda x.N_0'$。由于$\lambda x.N_0'$不是应用，$N\to_\beta P$只能来自$\to_\beta$定义中关于abstraction的相容性规则，即$P\equiv\lambda x.P_0$且$N_0'\to_\beta P_0$。由归纳假设$N_0\twoheadrightarrow_sP_0$，由(S2)得$M\twoheadrightarrow_s\lambda x.P_0\equiv P$。
-> - (S3)：$M\twoheadrightarrow_wN_1N_2$，$N_1\twoheadrightarrow_sN_1'$，$N_2\twoheadrightarrow_sN_2'$，$N\equiv N_1'N_2'$。$N\to_\beta P$有三种可能：
->   - 收缩发生在$N_1'$中：$P\equiv P_1N_2'$，$N_1'\to_\beta P_1$。由归纳假设$N_1\twoheadrightarrow_sP_1$，由(S3)得$M\twoheadrightarrow_sP_1N_2'$。
->   - 收缩发生在$N_2'$中：同理。
->   - 收缩的是$N$本身：$N_1'\equiv\lambda x.R'$，$P\equiv R'[x:=N_2']$。由$N_1\twoheadrightarrow_s\lambda x.R'$和反演性质，存在$R$使得$N_1\twoheadrightarrow_w\lambda x.R$且$R\twoheadrightarrow_sR'$。于是由(W2)，
->   $$
->   M\twoheadrightarrow_wN_1N_2\twoheadrightarrow_w(\lambda x.R)N_2\to_w R[x:=N_2]
->   $$
->   由引理9，$R[x:=N_2]\twoheadrightarrow_sR'[x:=N_2']\equiv P$；再由引理8，$M\twoheadrightarrow_sP$。
+◀ 对$M\twoheadrightarrow_sN$的推导归纳。
+
+- (S1)：$N\equiv x$是变量，不存在$P$使$x\to_\beta P$，无需证明。
+- (S2)：$M\twoheadrightarrow_w\lambda x.N_0$，$N_0\twoheadrightarrow_sN_0'$，$N\equiv\lambda x.N_0'$。由于$\lambda x.N_0'$不是应用，$N\to_\beta P$只能来自$\to_\beta$定义中关于abstraction的相容性规则，即$P\equiv\lambda x.P_0$且$N_0'\to_\beta P_0$。由归纳假设$N_0\twoheadrightarrow_sP_0$，由(S2)得$M\twoheadrightarrow_s\lambda x.P_0\equiv P$。
+- (S3)：$M\twoheadrightarrow_wN_1N_2$，$N_1\twoheadrightarrow_sN_1'$，$N_2\twoheadrightarrow_sN_2'$，$N\equiv N_1'N_2'$。$N\to_\beta P$有三种可能：
+  - 收缩发生在$N_1'$中：$P\equiv P_1N_2'$，$N_1'\to_\beta P_1$。由归纳假设$N_1\twoheadrightarrow_sP_1$，由(S3)得$M\twoheadrightarrow_sP_1N_2'$。
+  - 收缩发生在$N_2'$中：同理。
+  - 收缩的是$N$本身：$N_1'\equiv\lambda x.R'$，$P\equiv R'[x:=N_2']$。由$N_1\twoheadrightarrow_s\lambda x.R'$和反演性质，存在$R$使得$N_1\twoheadrightarrow_w\lambda x.R$且$R\twoheadrightarrow_sR'$。于是由(W2)，
+  $$
+  M\twoheadrightarrow_wN_1N_2\twoheadrightarrow_w(\lambda x.R)N_2\to_w R[x:=N_2]
+  $$
+  由引理9，$R[x:=N_2]\twoheadrightarrow_sR'[x:=N_2']\equiv P$；再由引理8，$M\twoheadrightarrow_sP$。 ▶
 
 **标准化定理.** 若$M\twoheadrightarrow_\beta N$，则$M\twoheadrightarrow_sN$。
 
-> [!NOTE]
-> 设$M\equiv M_0\to_\beta M_1\to_\beta\cdots\to_\beta M_k\equiv N$。由引理7，$M\twoheadrightarrow_sM_0$；反复使用引理10，依次得到$M\twoheadrightarrow_sM_1,\cdots,M\twoheadrightarrow_sM_k$。
+◀ 设$M\equiv M_0\to_\beta M_1\to_\beta\cdots\to_\beta M_k\equiv N$。由引理7，$M\twoheadrightarrow_sM_0$；反复使用引理10，依次得到$M\twoheadrightarrow_sM_1,\cdots,M\twoheadrightarrow_sM_k$。 ▶
 
 **引理11.** 若$M\twoheadrightarrow_sN$且$N$是$\beta$-nf，则$M\twoheadrightarrow_lN$。
 
-> [!NOTE]
-> 对$M\twoheadrightarrow_sN$的推导归纳。
->
-> - (S1)：$M\twoheadrightarrow_wx\equiv N$，由(W1)得$M\twoheadrightarrow_lN$。
-> - (S2)：$M\twoheadrightarrow_w\lambda x.P$，$P\twoheadrightarrow_sP'$，$N\equiv\lambda x.P'$。$P'$作为$\beta$-nf的子项也是$\beta$-nf，由归纳假设$P\twoheadrightarrow_lP'$。在$\lambda x.P$中，最左redex就是$P$的最左redex，所以$\lambda x.P\twoheadrightarrow_l\lambda x.P'$。结合(W1)得$M\twoheadrightarrow_lN$。
-> - (S3)：$M\twoheadrightarrow_wN_1N_2$，$N_1\twoheadrightarrow_sN_1'$，$N_2\twoheadrightarrow_sN_2'$，$N\equiv N_1'N_2'$。$N_1',N_2'$都是$\beta$-nf，并且$N_1'$不是abstraction（否则$N$本身是redex）。由归纳假设$N_1\twoheadrightarrow_lN_1'$，$N_2\twoheadrightarrow_lN_2'$。考察$N_1\twoheadrightarrow_lN_1'$途中的每个项$N_1^{(j)}$：abstraction经过归约仍是abstraction，而终点$N_1'$不是abstraction，所以每个$N_1^{(j)}$都不是abstraction，于是$N_1^{(j)}N_2$本身不是redex，它的最左redex就是$N_1^{(j)}$的最左redex。因此$N_1N_2\twoheadrightarrow_lN_1'N_2$。此后$N_1'$是$\beta$-nf且不是abstraction，$N_1'N_2$的最左redex就是$N_2$的最左redex，因此$N_1'N_2\twoheadrightarrow_lN_1'N_2'$。结合(W1)得$M\twoheadrightarrow_lN$。
+◀ 对$M\twoheadrightarrow_sN$的推导归纳。
+
+- (S1)：$M\twoheadrightarrow_wx\equiv N$，由(W1)得$M\twoheadrightarrow_lN$。
+- (S2)：$M\twoheadrightarrow_w\lambda x.P$，$P\twoheadrightarrow_sP'$，$N\equiv\lambda x.P'$。$P'$作为$\beta$-nf的子项也是$\beta$-nf，由归纳假设$P\twoheadrightarrow_lP'$。在$\lambda x.P$中，最左redex就是$P$的最左redex，所以$\lambda x.P\twoheadrightarrow_l\lambda x.P'$。结合(W1)得$M\twoheadrightarrow_lN$。
+- (S3)：$M\twoheadrightarrow_wN_1N_2$，$N_1\twoheadrightarrow_sN_1'$，$N_2\twoheadrightarrow_sN_2'$，$N\equiv N_1'N_2'$。$N_1',N_2'$都是$\beta$-nf，并且$N_1'$不是abstraction（否则$N$本身是redex）。由归纳假设$N_1\twoheadrightarrow_lN_1'$，$N_2\twoheadrightarrow_lN_2'$。考察$N_1\twoheadrightarrow_lN_1'$途中的每个项$N_1^{(j)}$：abstraction经过归约仍是abstraction，而终点$N_1'$不是abstraction，所以每个$N_1^{(j)}$都不是abstraction，于是$N_1^{(j)}N_2$本身不是redex，它的最左redex就是$N_1^{(j)}$的最左redex。因此$N_1N_2\twoheadrightarrow_lN_1'N_2$。此后$N_1'$是$\beta$-nf且不是abstraction，$N_1'N_2$的最左redex就是$N_2$的最左redex，因此$N_1'N_2\twoheadrightarrow_lN_1'N_2'$。结合(W1)得$M\twoheadrightarrow_lN$。 ▶
 
 **Normalization Theorem的证明.** 设$M=_\beta N$且$N$是$\beta$-nf。由Church-Rosser定理的推论，$M\twoheadrightarrow_\beta N$；由标准化定理，$M\twoheadrightarrow_sN$；由引理11，$M\twoheadrightarrow_lN$。证毕。
 

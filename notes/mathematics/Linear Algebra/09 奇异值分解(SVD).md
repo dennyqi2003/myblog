@@ -103,11 +103,10 @@ $$
 
 神奇的是，$\|Aw\|$的最大值恰好是$A$的最大的奇异值$\sigma_1$。我们知道$\sigma_1=\sqrt{\lambda_1}$，如果我们把$v_1$乘在奇异值分解的表达式上就会得到$Av_1=\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}v_1+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}v_1+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}v_1=\sigma_{1} \boldsymbol{u}_{1}$，因此$(Av_1)^2=\sigma_1^2u_1^2=\sigma_1^2$，即取$w=v_1$时刚好取到最大值。那么下面我们只需证明对于任意的$w$都有$(Aw)^2 \leq \sigma_1^2$
 
-> [!NOTE]
-> 我们考虑这样一个事实：假如$q_i$是一组标准正交基，那么对于任意的向量$v$我们可以写出$v=c_1q_1+\cdots+c_nq_n$，把它乘开一定得到$v^2=\sum\limits_{i \in [n]}c_i^2$，即标准正交基下向量的长度和其坐标向量的长度是相等的。
->
-> 我们取出奇异值分解式中的$v_1, \cdots,v_n$，那么有$w=c_1v_1+\cdots+c_nv_n$。由于$v_i$是标准正交基，因此$\sum\limits_{i \in [n]}c_i^2=\|w\|^2=1$。我们把$w$乘在奇异值分解式上，得到$A \boldsymbol{w}  =\left(\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}\right)\left(c_{1} \boldsymbol{v}_{1}+\cdots+c_{n} \boldsymbol{v}_{n}\right) =\sum\limits_{i \in[r], j \in[n]} \sigma_{i} c_{j} \boldsymbol{u}_{i} \boldsymbol{v}_{i}^{\top} \boldsymbol{v}_{j}=\sum\limits_{i \in[r]} \sigma_{i} c_{i} \boldsymbol{u}_{i}
-> $，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cdots,\sigma_rc_r,0,\cdots,0)$。因为$u_i$是标准正交基，因此$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2$。可以这样放缩：$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2 \leq \sum\limits_{i \in [r]}\sigma_1^2c_i^2=\sigma_1^2\sum\limits_{i \in [r]}c_i^2=\sigma_1^2$。
+◀ 我们考虑这样一个事实：假如$q_i$是一组标准正交基，那么对于任意的向量$v$我们可以写出$v=c_1q_1+\cdots+c_nq_n$，把它乘开一定得到$v^2=\sum\limits_{i \in [n]}c_i^2$，即标准正交基下向量的长度和其坐标向量的长度是相等的。
+
+我们取出奇异值分解式中的$v_1, \cdots,v_n$，那么有$w=c_1v_1+\cdots+c_nv_n$。由于$v_i$是标准正交基，因此$\sum\limits_{i \in [n]}c_i^2=\|w\|^2=1$。我们把$w$乘在奇异值分解式上，得到$A \boldsymbol{w}  =\left(\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}+\sigma_{2} \boldsymbol{u}_{2} \boldsymbol{v}_{2}^{\top}+\cdots+\sigma_{r} \boldsymbol{u}_{r} \boldsymbol{v}_{r}^{\top}\right)\left(c_{1} \boldsymbol{v}_{1}+\cdots+c_{n} \boldsymbol{v}_{n}\right) =\sum\limits_{i \in[r], j \in[n]} \sigma_{i} c_{j} \boldsymbol{u}_{i} \boldsymbol{v}_{i}^{\top} \boldsymbol{v}_{j}=\sum\limits_{i \in[r]} \sigma_{i} c_{i} \boldsymbol{u}_{i}
+$，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cdots,\sigma_rc_r,0,\cdots,0)$。因为$u_i$是标准正交基，因此$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2$。可以这样放缩：$\|Aw\|^2=\sum\limits_{i \in [r]}\sigma_i^2c_i^2 \leq \sum\limits_{i \in [r]}\sigma_1^2c_i^2=\sigma_1^2\sum\limits_{i \in [r]}c_i^2=\sigma_1^2$。 ▶
 
 ### 子空间拟合
 

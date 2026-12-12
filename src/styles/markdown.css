@@ -184,15 +184,10 @@
 }
 
 /* --- callouts: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] -
-   Recognised in src/callouts.js. NOTE is a proof block and TIP a proof sketch;
-   the other three keep GitHub's (and Typora's) look for now: a coloured rule
-   and a title. */
-
-.markdown-body {
-  /* Width of the text inside a proof block, as a share of the column; the
-     grey block itself spans the full column. */
-  --proof-width: 80%;
-}
+   Recognised in src/callouts.js. They keep GitHub's (and Typora's) look: a
+   rule on the left, and a title for the last three. Proofs no longer use a
+   [!NOTE] block (since 2026-12-12): they are plain text that opens with ◀ and
+   closes with ▶, as in Zorich. */
 
 .markdown-body blockquote.callout {
   color: var(--text-body);
@@ -211,55 +206,6 @@
 .markdown-body blockquote.callout-warning::before { color: #9a6700; content: 'Warning'; }
 .markdown-body blockquote.callout-caution { border-left-color: #cf222e; }
 .markdown-body blockquote.callout-caution::before { color: #cf222e; content: 'Caution'; }
-
-/* Proof (NOTE) and proof sketch (TIP): a block across the column with no fill
-   or rule, its text held to --proof-width in the middle, titled on a line of
-   its own.
-   A proof also closes with "Qed."; a sketch does not. Padding in % is a share
-   of the column, so the two side paddings leave exactly --proof-width. */
-.markdown-body blockquote.callout-note,
-.markdown-body blockquote.callout-tip {
-  background: none;
-  border-left: 0;
-  /* Half the old spacing above and below (was 1.2em margin + 0.8em padding).
-     A paragraph's 1.25em bottom margin collapses with this block's top margin,
-     so a small negative top margin is what brings the gap above down to half. */
-  margin: -0.225em 0 1em;
-  padding: 0 calc((100% - var(--proof-width)) / 2);
-}
-
-/* Titles in LaTeX's own face: Computer Modern (regular), which KaTeX already
-   loads as KaTeX_Main; they stand two characters out from the text. */
-.markdown-body blockquote.callout-note::before,
-.markdown-body blockquote.callout-tip::before,
-.markdown-body blockquote.callout-note::after {
-  color: var(--text);
-  display: block;
-  font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif;
-  font-size: 1.05em;
-  font-style: normal;
-  font-weight: 400;
-  /* Hangs two characters to the left of the proof's text. */
-  margin-left: -2em;
-}
-
-.markdown-body blockquote.callout-note::before,
-.markdown-body blockquote.callout-tip::before {
-  margin-bottom: 0.4em;
-}
-
-.markdown-body blockquote.callout-note::before {
-  content: 'Proof.';
-}
-
-.markdown-body blockquote.callout-tip::before {
-  content: 'Proof Sketch.';
-}
-
-.markdown-body blockquote.callout-note::after {
-  content: 'Qed.';
-  margin-top: 0.4em;
-}
 
 .markdown-body img {
   display: block;

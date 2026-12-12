@@ -70,20 +70,19 @@
 
 每当请求树上一个点$x$时，以$x$为根，假想所有server都会朝$x$以相同的速度移动，如果某一时刻某个server成为了另一个server的后代节点，那么显然这个后代节点不应该移动，我们认为它一开始就不应该移动，称它为inactive的server，否则称为active的server。因此我们的算法设计如下：当请求$x$时，令所有active的server移动，直到第一个server碰到$x$。
 
-> [!NOTE]
-> 我们用与一维情况完全类似的均摊分析。令$\Phi=kM+S$，其中$S$定义为$\dfrac{1}{2}\sum\limits_{i,j}dist(s_i,s_j)$，$M$定义为$\min\limits_{\rho}\{\sum\limits_{i=1}^{k}dist(o_i,s_{\rho_i})\}$，其中$\rho$是所有$[k]$的permutation（这么定义是为了效仿一维的情况，但是树上没有一个先天的序关系，所以只能取dist之和最小的那个排列）。那么接下来只需证明对于每一次请求$cost(\text{ALG})+\Delta \Phi\leq k\cdot cost(\text{OPT})$。
->
-> 首先考虑$\text{OPT}$的移动。当$o_t$移动$d$时，$S$不变，$M$的变化不超过$d$，因此$\Delta \Phi$的变化不超过$k \cdot cost(\text{OPT})$。
->
-> 再考虑$\text{ALG}$。假设共有$p$个active的server将会移动，且恰好都移动$d$步。考虑$\Delta S$，
->
-> - inactive的server之间两两距离不变；
-> - 考虑每对active的和inactive的server之间的距离差之和，枚举inactive的server，在一个inactive的server到根节点的链上有且仅有一个active的server，其余$p-1$个active server都在$x$的其它子树上，因此它产生的$S$变化的贡献为$d-(p-1)d$，共有$k-p$个inactive的节点，因此贡献和为$(k-p)(2-p)d$；
-> - 对于active的和active之间，两两距离减少$2d$，因此总变化量为$-2d\dbinom{p}{2}=-p(p-1)d$。
->
-> 综上，$\Delta S = (2k-pk-p)d$。再考虑$\Delta M$，假设每个$s_i$依然匹配着上一轮的$o_i$，并让最终会到达根节点的那个$s_i$新去匹配位于根节点的那个$o_i$（我们选定了一个特殊的matching，这样会把结果放大），那么$M$至少增大$-d+(p-1)d$。
->
-> 综上，$\Delta \Phi\leq k\cdot cost(\text{OPT})+k(p-2)cost(\text{ALG})+(2k-pk-p)cost(\text{ALG}) =k\cdot cost(\text{OPT})-p\cdot cost(\text{ALG})$。因为$p\geq 1$，因此$\Delta \Phi \leq k\cdot cost(\text{OPT})-cost(\text{ALG})$。
+◀ 我们用与一维情况完全类似的均摊分析。令$\Phi=kM+S$，其中$S$定义为$\dfrac{1}{2}\sum\limits_{i,j}dist(s_i,s_j)$，$M$定义为$\min\limits_{\rho}\{\sum\limits_{i=1}^{k}dist(o_i,s_{\rho_i})\}$，其中$\rho$是所有$[k]$的permutation（这么定义是为了效仿一维的情况，但是树上没有一个先天的序关系，所以只能取dist之和最小的那个排列）。那么接下来只需证明对于每一次请求$cost(\text{ALG})+\Delta \Phi\leq k\cdot cost(\text{OPT})$。
+
+首先考虑$\text{OPT}$的移动。当$o_t$移动$d$时，$S$不变，$M$的变化不超过$d$，因此$\Delta \Phi$的变化不超过$k \cdot cost(\text{OPT})$。
+
+再考虑$\text{ALG}$。假设共有$p$个active的server将会移动，且恰好都移动$d$步。考虑$\Delta S$，
+
+- inactive的server之间两两距离不变；
+- 考虑每对active的和inactive的server之间的距离差之和，枚举inactive的server，在一个inactive的server到根节点的链上有且仅有一个active的server，其余$p-1$个active server都在$x$的其它子树上，因此它产生的$S$变化的贡献为$d-(p-1)d$，共有$k-p$个inactive的节点，因此贡献和为$(k-p)(2-p)d$；
+- 对于active的和active之间，两两距离减少$2d$，因此总变化量为$-2d\dbinom{p}{2}=-p(p-1)d$。
+
+综上，$\Delta S = (2k-pk-p)d$。再考虑$\Delta M$，假设每个$s_i$依然匹配着上一轮的$o_i$，并让最终会到达根节点的那个$s_i$新去匹配位于根节点的那个$o_i$（我们选定了一个特殊的matching，这样会把结果放大），那么$M$至少增大$-d+(p-1)d$。
+
+综上，$\Delta \Phi\leq k\cdot cost(\text{OPT})+k(p-2)cost(\text{ALG})+(2k-pk-p)cost(\text{ALG}) =k\cdot cost(\text{OPT})-p\cdot cost(\text{ALG})$。因为$p\geq 1$，因此$\Delta \Phi \leq k\cdot cost(\text{OPT})-cost(\text{ALG})$。 ▶
 
 ## Weighted Paging
 
