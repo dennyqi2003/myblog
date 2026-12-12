@@ -3,83 +3,43 @@
 [^Tag]: Informatics, Information Theory
 [^Order]: 1
 
-
-
 ## 熵
 
-对于离散分布$(p_1,\cdots,p_n)$，定义“信息熵(information entropy)”
+对于离散分布$(p_1,\cdots,p_n)$，定义这个分布的“信息熵(information entropy)”为$H(p_1,\cdots,p_n)=\sum p_i\log_2 \dfrac{1}{p_i}$。对于离散随机变量$X$，用$H(X)$表示它的概率质量函数对应的离散分布的熵，也即$H(X)=\sum\limits_{x \in \mathcal{X}}p(x)\log \dfrac{1}{p(x)}$，把这称为随机变量的熵。从期望的角度，这等价于$H(X)=\mathbb{E}\left[\log \dfrac{1}{p(x)}\right]$。
 
-$$
-H(p_1,\cdots,p_n)=\sum p_i\log_2 \dfrac{1}{p_i}
-$$
-
-对于随机变量$X$，定义
-$$
-H(X)=\sum\limits_{x \in \mathcal{X}}p(x)\log \dfrac{1}{p(x)}
-$$
-这等价于
-$$
-H(X)=\mathbb{E}\left[\log \dfrac{1}{p(x)}\right]
-$$
-对于一个随机变量$X$，当其均匀分布时，它就具有最大的熵。而只要分布稍不均匀，熵就会降低。证明：均匀分布时，$H(X)=\log |\mathcal{X}|$。对于$H(X)=\sum\limits_{x\in \mathcal{X}} p(x)\log \dfrac{1}{p(x)}$，我们把它看作在上凸函数$\log x$上分别以$p(x)$的权重选取$x_i=\dfrac{1}{p(x)}$，由Jensen不等式可得$H(X) \leq \log\left(\sum\limits_{x\in \mathcal{X}}p(x) \cdot \dfrac{1}{p(x)}\right)=\log |\mathcal{X}|$。证毕。由此可见，离散的随机变量的熵始终满足$0\leq H(X)\leq \log |\mathcal{X}|$，均匀分布时取到最大值。当$p(x)=\dfrac{1}{| \mathcal{X}|}$时取到等号。
+对于一个随机变量$X$，当其均匀分布时，它就具有最大的熵。而只要分布稍不均匀，熵就会降低。◀ 均匀分布时，$H(X)=\log |\mathcal{X}|$。对于$H(X)=\sum\limits_{x\in \mathcal{X}} p(x)\log \dfrac{1}{p(x)}$，我们把它看作在上凸函数$\log x$上分别以$p(x)$的权重选取$x_i=\dfrac{1}{p(x)}$，由Jensen不等式可得$H(X) \leq \log\left(\sum\limits_{x\in \mathcal{X}}p(x) \cdot \dfrac{1}{p(x)}\right)=\log |\mathcal{X}|$。证毕。由此可见，离散的随机变量的熵始终满足$0\leq H(X)\leq \log |\mathcal{X}|$，均匀分布时取到最大值。当$p(x)=\dfrac{1}{| \mathcal{X}|}$时取到等号。▶
 
 ## 联合熵
 
-两个随机变量的联合分布可以导出“联合熵(joint entropy)”。这是很自然的，因为熵是一个仅仅关于分布的函数，只需要一系列离散的概率密度就可以定义。设$X,Y$有联合分布的密度函数$p(x,y)$，那么定义$X,Y$的联合熵为
+两个随机变量的联合分布可以导出“联合熵(joint entropy)”。这一定义是自然的，因为熵是一个仅仅关于分布的函数，只需要一组离散的概率密度就可以定义。设$X,Y$有联合分布的密度函数$p(x,y)$，则$X,Y$的联合熵为$H(X,Y)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\dfrac{1}{\log p(x,y)}$。从期望的角度$H(X,Y)=\mathbb{E}\left[\dfrac{1}{\log p(X,Y)}\right]$。从矩阵的角度，把$(X,Y)$看作一个整体的随机向量，那么$X,Y$联合分布的概率密度实际就是这个随机向量的概率分布。
 
-$$
-H(X,Y)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\dfrac{1}{\log p(x,y)}
-$$
+$H(X,Y)=H(Y,X)$。◀ 由对称性易得。▶
 
-从期望的角度
+$H(X,X)=H(X)$。◀ 计算可得$\begin{aligned}H(X,X)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{X}}p(x,y)\log p(x,y)=-\sum\limits_{x \in \mathcal{X}}p(x,x)\log p(x,x) =-\sum\limits_{x\in\mathcal{X}}p(x)\log p(x)=H(X)\end{aligned}$。▶
 
-$$
-H(X,Y)=\mathbb{E}\left[\dfrac{1}{\log p(X,Y)}\right]
-$$
+如果$X$是$Y$的函数，那么$H(X,Y)=H(Y)$。◀ $Y$确定时$X$会被唯一确定，那么$y$确定时使得$p(x,y)>0$的只有唯一的$x$，因此$p(x,y)=p(y)$。代入定义可得$H(X,Y)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(x,y) =-\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y)=H(Y)$。▶
 
-事实上，我们可以把$(X,Y)$看作一个整体（一个随机向量），那么$X,Y$联合分布的概率密度实际就是这单个随机向量的概率分布。
+如果$X,Y$独立，$H(X,Y)=H(X)+H(Y)$。◀ 根据独立的定义，$p(x,y)=p(x)p(y)$。那么$H(X,Y)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x)p(y)[\log p(x)+\log p(y)] =-\sum\limits_{x \in \mathcal{X}}p(x)\log p(x)\sum\limits_{y \in \mathcal{Y}}p(y)-\sum\limits_{x \in \mathcal{X}}p(x)\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y) =H(X)+H(Y)$。▶
 
-由对称性易得$H(X,Y)=H(Y,X)$。
-
-容易验证$H(X,X)=H(X)$：计算可得$\begin{aligned}H(X,X)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{X}}p(x,y)\log p(x,y)=-\sum\limits_{x \in \mathcal{X}}p(x,x)\log p(x,x) =-\sum\limits_{x\in\mathcal{X}}p(x)\log p(x)=H(X)\end{aligned}$。
-
-如果$X$是$Y$的函数，那么$H(X,Y)=H(Y)$。也即，$Y$确定时$X$会被唯一确定，那么$y$确定时使得$p(x,y)>0$的只有唯一的$x$，因此$p(x,y)=p(y)$。代入定义可得$H(X,Y)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(x,y) =-\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y)=H(Y)$。
-
-如果$X,Y$独立，那么$p(x,y)=p(x)p(y)$。那么$H(X,Y)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x)p(y)[\log p(x)+\log p(y)] =-\sum\limits_{x \in \mathcal{X}}p(x)\log p(x)\sum\limits_{y \in \mathcal{Y}}p(y)-\sum\limits_{x \in \mathcal{X}}p(x)\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y) =H(X)+H(Y)$。
-
-联合熵可以推广到多元：定义$H(X_1,\cdots,X_n)=-\sum p(x_1,\cdots,x_n)\log p(x_1,\cdots,x_n) =-\mathbb{E}[\log p(X_1,\cdots,X_n)]$。
+联合熵可以推广到多元：$H(X_1,\cdots,X_n)=-\sum p(x_1,\cdots,x_n)\log p(x_1,\cdots,x_n) =-\mathbb{E}[\log p(X_1,\cdots,X_n)]$。
 
 ## 条件熵
 
-由随机变量的条件分布可以导出“条件熵(conditional entropy)”。对于两个离散随机变量$X,Y$，$p(Y\mid X=x)$依然是一个概率分布，由此定义
+给定两个离散随机变量$X,Y$，$p(Y\mid X=x)$也是一个概率分布（条件分布），由此定义$H(Y\mid X=x)=\sum\limits_{y\in \mathcal{Y}}p(y\mid X=x)\dfrac{1}{\log p(y\mid X=x)}$，称为“$X=x$时$Y$的条件熵(conditional entropy)”。从期望的角度$H(Y\mid X=x)=\mathbb{E}\left[\dfrac{1}{\log p(y\mid X=x)}\right]$。
 
-$$
-H(Y\mid X=x)=\sum\limits_{y\in \mathcal{Y}}p(y\mid X=x)\dfrac{1}{\log p(y\mid X=x)}
-$$
+基于$H(Y\mid X=x)$，定义$Y$关于$X$的条件熵$H(Y \mid X)=\sum\limits_{x \in \mathcal{X}}p(x)H(Y\mid X=x)$。展开$H(Y\mid X=x)$这一项，得到$H(Y\mid X)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x)p(y\mid x)\log p(y\mid x)$。而$p(x)p(y\mid x)=p(x,y)$，因此得到条件熵的一般定义$H(Y\mid X)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x,y)\dfrac{1}{\log p(y\mid x)} =\mathbb{E}\left[\dfrac{1}{\log p(Y\mid X)}\right]$。
 
-从期望的角度
+注意，$H(X\mid Y)$一般不等于$H(Y \mid X)$。但可以证明熵的“链式法则(chain rule)”：$H(X\mid Y)+H(Y)=H(Y\mid X)+H(X)=H(X,Y)$。◀ 根据概率的链式法则$p(x,y)=p(x\mid y)p(y)$，$H(X,Y)=-\mathbb{E}[\log p(X,Y)]=-\mathbb{E}[\log p(X\mid Y)+\log p(Y)] =H(X\mid Y)+H(Y)$。另一个等号同理。▶
 
-$$
-H(Y\mid X=x)=\mathbb{E}\left[\dfrac{1}{\log p(y\mid X=x)}\right]
-$$
+链式法则可以推广到$n$元情形：$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_{i-1},\cdots,X_1)$。◀ 同样基于概率的链式法则。▶
 
-基于$H(Y\mid X=x)$，定义$X,Y$的条件熵
+$H(X,Y\mid Z)=H(X\mid Z)+H(Y\mid X,Z)$。◀ 根据条件概率的定义$p(x,y\mid z)=p(x\mid z)\cdot p(y\mid x,z)$易证。▶
 
-$$
-H(Y \mid X)=\sum\limits_{x \in \mathcal{X}}p(x)H(Y\mid X=x)
-$$
+当$X$是$Y$的函数时，$H(X\mid Y)=0$。◀ 由联合熵的性质，$H(X,Y)=H(Y)$。由链式法则$H(X,Y)=H(Y)+H(X\mid Y)$。因此$H(X\mid Y)=0$。▶
 
-它表示已知$X$时$Y$的不确定性，而“已知$X$”是期望意义下的已知。展开$H(Y\mid X=x)$这一项，得到$H(Y\mid X)=-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x)p(y\mid x)\log p(y\mid x)$。而$p(x)p(y\mid x)=p(x,y)$，因此得到条件熵的一般定义
+反方向，如果$H(X\mid Y)=0$，则$X$是$Y$的函数。◀ $\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x,y)\log p(x\mid y)=0$，这当且仅当$p(x\mid y)$恒等于1，也即$y$确定$x$确定，也即$X$是$Y$的函数。▶
 
-$$
-H(Y\mid X)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x,y)\dfrac{1}{\log p(y\mid x)} =\mathbb{E}\left[\dfrac{1}{\log p(Y\mid X)}\right]
-$$
-
-注意，$H(X\mid Y)$一般不等于$H(Y \mid X)$。但可以证明熵的“链式法则(chain rule)”：$H(X\mid Y)+H(Y)=H(Y\mid X)+H(X)=H(X,Y)$。这可以从概率的链式法则$p(x,y)=p(x\mid y)p(y)$直接导出：从期望的角度，$H(X,Y)=-\mathbb{E}[\log p(X,Y)]=-\mathbb{E}[\log p(X\mid Y)+\log p(Y)] =H(X\mid Y)+H(Y)$。另一个是对称的。推广到$n$元情形：$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_{i-1},\cdots,X_1)$。
-
-同样的，根据条件概率的定义容易验证$p(x,y\mid z)=p(x\mid z)\cdot p(y\mid x,z)$。用同样的方法可以证明$H(X,Y\mid Z)=H(X\mid Z)+H(Y\mid X,Z)$。
-
-当$X$是$Y$的函数时，$H(X,Y)=H(Y)$。而$H(X,Y)=H(Y)+H(X\mid Y)$，可见此时$H(X\mid Y)=0$，$Y$已知时$X$没有任何不确定性。而反过来，如果$H(X\mid Y)=0$，那么$\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in\mathcal{Y}}p(x,y)\log p(x\mid y)=0$，这当且仅当$p(x\mid y)$恒等于1，也即$y$确定$x$确定，$X$是$Y$的函数。综上我们得到，$X=f(y)\iff H(X\mid Y)=0$。
+因此，$X$是$Y$的函数 $\iff H(X\mid Y)=0$。
 
 ## 交叉熵
 
