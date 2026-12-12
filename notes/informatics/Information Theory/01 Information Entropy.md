@@ -8,7 +8,7 @@
 对于离散分布$(p_1,\cdots,p_n)$，定义这个分布的“信息熵(information entropy)”为
 
 $$
-H(p_1,\cdots,p_n)=\sum p_i\log_2 \dfrac{1}{p_i}
+H(p_1,\cdots,p_n)=\sum p_i\log \dfrac{1}{p_i}
 $$
 
 对于离散随机变量$X$，用$H(X)$表示它的概率质量函数对应的离散分布的熵，也即
@@ -103,37 +103,35 @@ $X,Y$独立时，互信息$I(X;Y)=0$。◁ $X,Y$独立时$p(x,y)=p(x)p(y)$，因
 
 由定义可得$I(X;Y)=I(Y;X)$，说明互信息具有对称性。
 
-$I(X;Y)=H(Y)-H(Y\mid X)$。◁ 由$p(x,y)=p(x)p(y\mid x)$，有$\dfrac{p(x,y)}{p(x)p(y)}=\dfrac{p(y\mid x)}{p(y)}$。于是$I(X;Y)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(y\mid x)-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(y)$。第一项按条件熵的定义等于$-H(Y\mid X)$。第二项先对$x$求和，由$\sum\limits_{x \in \mathcal{X}}p(x,y)=p(y)$，它等于$-\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y)=H(Y)$。因此$I(X;Y)=H(Y)-H(Y\mid X)$。▷
+$I(X;Y)=H(Y)-H(Y\mid X)$。◁ 由$p(x,y)=p(x)p(y\mid x)$，有$\dfrac{p(x,y)}{p(x)p(y)}=\dfrac{p(y\mid x)}{p(y)}$。于是$I(X;Y)=\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(y\mid x)-\sum\limits_{x \in \mathcal{X}}\sum\limits_{y \in \mathcal{Y}}p(x,y)\log p(y)$。第一项按条件熵的定义等于$-H(Y\mid X)$。第二项先对$x$求和得$-\sum\limits_{y \in \mathcal{Y}}\log p(y)\sum\limits_{x \in \mathcal{X}}p(x,y)=-\sum\limits_{y \in \mathcal{Y}}p(y)\log p(y)=H(Y)$。得证。▷
 
-对称的，$I(X;Y)=H(X)-H(X\mid Y)$。◁ 由互信息的对称性$I(X;Y)=I(Y;X)$，把上式中$X,Y$的角色互换即得$I(Y;X)=H(X)-H(X\mid Y)$。▷
+对称的，$I(X;Y)=I(Y;X)=H(X)-H(X\mid Y)$。
+
+把条件熵展开为联合熵，有$H(Y\mid X)=H(X,Y)-H(X)$，因此$H(X,Y)=H(X)+H(Y)-I(X;Y)$。
 
 ## 信息图
 
-$X,Y$的熵、联合熵、互信息始终满足
-
-$$
-H(X,Y)=H(X)+H(Y)-I(X;Y)
-$$
-
-这意味着，我们可以用韦恩图来理解熵与互信息的关系：$H(X),H(Y)$是单个圆的面积，$H(X,Y)$是并集的面积，而$I(X;Y)$是交集的面积。$H(X\mid Y)$是$Y$去掉$X$部分的面积，$H(Y\mid X)$是$X$去掉$Y$部分的面积。这称为“信息图(The Information Diagram)”：
+我们证明了$X,Y$的熵、联合熵、互信息之间的诸多性质。注意到，这些性质呈现出一种容斥的数学结构。用韦恩图表示：
 
 <div align=center><img src="../../image/diagram1.gif" alt="image-20240304165448878" style="zoom:33%;" /></div>
+
+这称为“信息图(The Information Diagram)”。$H(X),H(Y)$是单个圆的面积；$H(X,Y)$是并集的面积；$I(X;Y)$是交集的面积；$H(X\mid Y)$是$Y$去掉$X$部分的面积，$H(Y\mid X)$是$X$去掉$Y$部分的面积。
 
 我们可以把信息图推广到以下的三元情形：
 
 <div align=center><img src="../../image/diagram2.gif" alt="image-20240304165358837" style="zoom:50%;" /></div>
 
-在熵与联合熵中，只会涉及逗号与竖线，其中逗号表示对两块面积取并，竖线表示去除对应部分的面积，逗号的优先级高于竖线。在互信息中，会出现分号，其中分号表示对两块面积取交，分号的优先级高于竖线，低于逗号。综合起来，优先级从高到低为`,` > `;` > `|`。
+我们通过逗号`,`、分号`;`和竖线`|`这三种符号的选择来表示对面积的操作。在熵与联合熵中，只会涉及逗号与竖线，逗号表示对两块面积取并，竖线表示去除对应部分的面积，逗号的优先级高于竖线。在互信息中，会出现分号，其中分号表示对两块面积取交，分号的优先级高于竖线，低于逗号。综合起来，这三种符号的优先级从高到低为`,` > `;` > `|`。
 
 其中，$I(X;Y\mid Z)=H(X\mid Z)-H(X\mid Y,Z)$称为“条件互信息(conditional mutual information)”。条件互信息也具有非负性。
 
-$I(X_1;X_2;X_3)$仅仅是一个形式上的记号，它并不是互信息，不具有非负性（它也是信息图中唯一可能取负值的一片区域。我们可以证明，当$X=Y=Z$时$I(X;Y;Z)>0$，而$Z=X+Y$时$I(X;Y;Z)<0$。）
+$I(X_1;X_2;X_3)$仅仅只是借用了互信息的记号，它<u>不是</u>互信息，也不具有非负性。它也是信息图中单块区域唯一可能取负值的地方。可以证明，当$X=Y=Z$时$I(X;Y;Z)>0$；而$Z=X+Y$时$I(X;Y;Z)<0$。
 
-信息图为我们完整描述了三元以内的所有熵与互信息之间的等式关系。而对于三元以上的信息图，我们不能找到一个把它在平面上画出来的简单方式。但是可以验证，以下基于信息图的理解经过验证在三元以上的情形也是正确的：
+信息图为我们完整描述了三元以内的所有熵与互信息之间的等式关系。而对于三元以上的信息图，我们不能找到一个把它在平面上画出来的简单方式。但是可以验证三元以上的如下性质依然成立：
 
-- 熵的链式法则：$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_1,\cdots,X_{i-1})$（一系列面积取并，等价于每次累加一个新面积去除已经计算过的所有面积）；
-- 互信息的链式法则：$I(X_1,\cdots,X_n;Y)=\sum\limits_{i=1}^{n}I(X_i;Y\mid X_{i-1},\cdots,X_1)$（一系列面积与另一个面积取交，等价于每次累加一个面积与它的交去除所有已经计算过的部分）；
-- 互信息与熵的转化：$I(X_1,\cdots,X_n;Y)=H(X_1,\cdots,X_n)-H(X_1,\cdots,X_n\mid Y)$（将$(X_1,\cdots,X_n)$看作一个随机向量）；
+- 熵的链式法则：$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_1,\cdots,X_{i-1})$；
+- 互信息的链式法则：$I(X_1,\cdots,X_n;Y)=\sum\limits_{i=1}^{n}I(X_i;Y\mid X_{i-1},\cdots,X_1)$；
+- 互信息与熵的转化：$I(X_1,\cdots,X_n;Y)=H(X_1,\cdots,X_n)-H(X_1,\cdots,X_n\mid Y)$；
 
 把$H(X\mid Y)\leq H(X)$中的$X,Y$看作随机向量推广到多元，可以验证不等式依然成立。那么基于熵的链式法则$H(X_1,\cdots,X_n)=\sum\limits_{i=1}^{n}H(X_i\mid X_1,\cdots,X_{i-1})$，可以得到以下不等式，称为The Independence Bound: 
 
@@ -141,29 +139,35 @@ $$
 H(X_1,\cdots,X_n)\leq\sum\limits_{i=1}^{n}H(X_i)
 $$
 
-这直观上表明$n$个随机变量联合熵总是不超过各自熵的和。这种系统间的相互影响（重叠的信息）而造成的。如果$n$个变量全都互相独立，那么恰好取到等号。这个不等式可以看作信息不等式的一个推论。信息图中真正本质的不等关系只有信息不等式一个（而它的本质是Jensen不等式）。
+这表明$n$个随机变量联合熵总是不超过各自熵的和。。如果$n$个变量全都互相独立，那么恰好取到等号。这可以看作信息不等式的一个推论（而它的本质是Jensen不等式）。
 
-> 同样的，基于$D(p||q)=\mathbb{E}_p\left[\log \dfrac{p(x)}{q(x)}\right]$，可以定义条件相对熵(Conditional Relative Entropy) $D(p(y\mid x)||q(y\mid x))=\mathbb{E}_{p(x,y)}\left[\log \dfrac{p(Y\mid X)}{q(Y\mid X)}\right] =\sum\limits_{x}\sum\limits_{y}p(x,y)\log \dfrac{p(y\mid x)}{q(y\mid x)}$。
->
-> 对于$D(p(x,y)||q(x,y))$，会出现$\log \dfrac{p(x,y)}{q(x,y)}$一项，根据条件概率可以展开为$\log \dfrac{p(x)p(y\mid x)}{q(x)q(y\mid x)}=\log \dfrac{p(x)}{q(x)}+\log \dfrac{p(y\mid x)}{q(y\mid x)}$。因此$D(p(x,y)||q(x,y))=D(p(x)||q(x))+D(p(y\mid x)||q(y\mid x))$。这是相对熵的链式法则。
+## 条件相对熵
 
-## 马尔科夫链
+基于$D(p||q)=\mathbb{E}_p\left[\log \dfrac{p(x)}{q(x)}\right]$，可以定义“条件相对熵(conditional relative entropy) ”$D(p(y\mid x)||q(y\mid x))=\mathbb{E}_{p(x,y)}\left[\log \dfrac{p(Y\mid X)}{q(Y\mid X)}\right] =\sum\limits_{x}\sum\limits_{y}p(x,y)\log \dfrac{p(y\mid x)}{q(y\mid x)}$。
 
-一般来说，根据链式法则，三个随机变量的分布满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid x,y)$。假如我们发现分布可以进一步满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid y)$，也即在$X,Y,Z$的联合分布中$Z$总是只依赖于$Y$而不依赖于$X$，就称这三个随机变量形成了马尔可夫链（超链接TODO，目前还没有）$X\to Y \to Z$。一个很常见的情形是，$Z=f(Y)$，此时自然有$X \to Y \to f(Y)$。
+对于$D(p(x,y)||q(x,y))$，会出现$\log \dfrac{p(x,y)}{q(x,y)}$一项，根据条件概率可以展开为$\log \dfrac{p(x)p(y\mid x)}{q(x)q(y\mid x)}=\log \dfrac{p(x)}{q(x)}+\log \dfrac{p(y\mid x)}{q(y\mid x)}$。因此$D(p(x,y)||q(x,y))=D(p(x)||q(x))+D(p(y\mid x)||q(y\mid x))$。这是相对熵的链式法则。
 
-对于$X\to Y\to Z$，根据马尔可夫链定义，由$p(x,z\mid y)=\dfrac{p(x,y,z)}{p(y)} =\dfrac{p(x)p(y\mid x)p(z\mid y)}{p(y)} =\dfrac{p(x,y)p(z\mid y)}{p(y)}=p(x\mid y)p(z\mid y)$。这说明，马尔可夫链<u>等价于</u>在中间随机变量的条件概率意义下，前后的两个事件是独立的。而这样的定义是对称的，因此$X\to Y\to Z$一定同时意味着$Z\to Y \to X$.
+## 马尔可夫链
+
+根据链式法则，三个随机变量的分布满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid x,y)$。假如我们发现分布可以进一步满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid y)$，也即在$X,Y,Z$的联合分布中$Z$总是只依赖于$Y$而不依赖于$X$，就称这三个随机变量形成了马尔可夫链（超链接TODO，目前还没有）$X\to Y \to Z$。一个常见的情形是，$Z=f(Y)$，此时自然有$X \to Y \to f(Y)$。
+
+对于$X\to Y\to Z$，根据马尔可夫链定义有$p(x,z\mid y)=\dfrac{p(x,y,z)}{p(y)} =\dfrac{p(x)p(y\mid x)p(z\mid y)}{p(y)} =\dfrac{p(x,y)p(z\mid y)}{p(y)}=p(x\mid y)p(z\mid y)$。这个等式的直观是，在“$Y$的条件概率”意义下，马尔可夫链里$X,Z$是“独立”的。这意味着，如果$X\to Y\to Z$是马尔可夫链，那么$Z\to Y \to X$也是马尔可夫链。
 
 对于马尔可夫链$X\to Y \to Z$，成立
 $$
 I(X;Y)\geq I(X;Z)
 $$
-这称为“数据处理不等式(Data-processing inequality)”。它表明，在马尔可夫链中相距更近的两个变量之间的关联一定比更远的变量更紧密。仅仅通过处理$Y$的数据来得到的变量$Z$不可能帮助我们获得更多信息。证明如下：由于$X\to Y\to Z$，因此在$Y$的条件下$X,Z$独立，那么有$I(X;Z\mid Y)=0$。根据链式法则，$I(X;Y,Z)=I(X;Z)+I(X; Y\mid Z)$，对称的也有$I(X;Y,Z)=I(X;Y)+I(X;Z\mid Y)=I(X;Y)$。因为$I(X;Y\mid Z)\geq 0$，因此$I(X;Z)\leq I(X;Y)$。
+这称为“数据处理不等式(Data-processing inequality)”。◁ 由于$X\to Y\to Z$，因此在$Y$的条件下$X,Z$独立，那么有$I(X;Z\mid Y)=0$。根据链式法则，$I(X;Y,Z)=I(X;Z)+I(X; Y\mid Z)$，对称的也有$I(X;Y,Z)=I(X;Y)+I(X;Z\mid Y)=I(X;Y)$。因为$I(X;Y\mid Z)\geq 0$，因此$I(X;Z)\leq I(X;Y)$。▷。
 
-> 根据$I(X;Y)=H(X)-H(X\mid Y)$，$I(X;Z)=H(X)-H(X\mid Z)$，数据处理不等式也可以等价地写为$H(X\mid Y)\leq H(X\mid Z)$。这说明给定一个马尔可夫链上间隔越远的已知条件，对不确定性的约束效果更弱。
+根据$I(X;Y)=H(X)-H(X\mid Y)$，$I(X;Z)=H(X)-H(X\mid Z)$，数据处理不等式也可以等价地写为$H(X\mid Y)\leq H(X\mid Z)$。
 
-在马尔可夫链中，由于$I(X;Z\mid Y)$恒为0，因此我们不需要韦恩图中$(X\cap Z)\setminus Y$那一片区域，因此可以把韦恩图画成三个山峰的形式。多元的马尔可夫链的韦恩图也是类似的（要保证$X_1$和$X_n$相交）。
+数据处理不等式的直观是，在马尔可夫链中相距更近的两个变量之间的关联一定比更远的变量更紧密，仅仅通过处理$Y$的数据来得到的变量$Z$不可能帮助我们获得更多信息。
+
+在马尔可夫链中，由于$I(X;Z\mid Y)$恒为0，因此我们不需要韦恩图中$(X\cap Z)\setminus Y$那一片区域，因此可以把韦恩图画成三个山峰的形式：
 
 <div align=center><img src="../../image/markov_chain1.gif" alt="image-20240304165319733" style="zoom:50%;" /></div>
+
+多元的马尔可夫链的韦恩图也是类似的（要保证$X_1$和$X_n$相交）：
 
 <div align=center><img src="../../image/markov_chain2.gif" alt="image-20240304165336326" style="zoom:50%;" /></div>
 
