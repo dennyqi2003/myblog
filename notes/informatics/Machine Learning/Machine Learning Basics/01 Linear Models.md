@@ -157,6 +157,8 @@ $$
 
 ### 线性二分类问题
 
+#### 感知机
+
 逻辑回归的样本集里，标签是二元的。从数据上看，它对应一个“二分类问题(binary classification problem)”：根据体检数据，把受检者分为“一年后会得病”和“一年后不会得病”两类。由sigmoid函数定义的逻辑回归模型并不天然是一个二分类的模型，但我们可以很方便的把它改造为一个二分类模型。给定$x,\theta$，只需设定固定一个阈值$t$，令
 
 $$
@@ -202,6 +204,8 @@ $$
 $$
 这称为“0-1 loss”。我们看到，这个预设下的线性分类问题由最大似然估计给出的目标函数是一个分段常数函数。这意味着，当感知机的分类面转动一个微小的角度时，目标函数的值不会有任何变化。所以，梯度下降法在这里失效了——梯度不是0就是无穷大！
 
+#### 二分类问题的逻辑回归模型
+
 回过头来，我们能不能直接借用逻辑回归里的sigmoid模型呢？比较逻辑回归的模型$f$和感知机模型$h$，把它们都看作关于$x^\top \theta$的函数，分别对应$f(s)=\dfrac{1}{1+e^{-s}}$与$h(s)=\mathbb{1}[s>0]$。它们的函数图像如下：
 
 <img src="../../../image/image-20261213200836089.png" alt="image-20261213200836089" style="zoom:50%;" />
@@ -216,7 +220,11 @@ $$
 
 基于我们关于线性二分类问题的讨论，很容易把它推广到“线性多分类问题(linear multiclass classification)”。例如，如果现在花有$A_1,\cdots,A_N$共$N$个品种，现在要对花的品种做分类，样本点标签取$y_i=\{1,\cdots,N\}$。延续我们对世界的预设，假设$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$是真实世界里各种品种的花的占比，$\beta_{A_1}(x)+\cdots+\beta_{A_N}(x)=1$。
 
+### 多分类感知机
+
 如果像上一节的感知机模型那样，关于$x$独立的要求模型预测占比最多的品种，也即“存在$\gamma_1,\cdots,\gamma_N$，使得$\arg\max\limits_{j}\beta_{A_j}(x)=\arg\max\limits_{j}x^\top\gamma_j$”，就会再次遇到目标函数不可求导的情况。令模型为$h(x;\theta^{(1)},\cdots,\theta^{(N)})=\arg\max\limits_{j}x^\top\theta^{(j)}$，这也称为“多分类感知机(multiclass perceptron)”。用相同方法做最大似然估计，得到的目标函数是$J(\theta)=\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\theta^{(1)},\cdots,\theta^{(N)})\neq y_i]$。这同样对应0-1 loss，无法做梯度下降。
+
+### Softmax回归
 
 因此，我们再次转向逻辑回归那种“光滑”的模型。从对世界的预设出发推导：假设各品种满足正态分布$\mathcal{N}(\mu_1,\Sigma),\cdots,\mathcal{N}(\mu_N,\Sigma)$，这可以推出（必要不充分条件）$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$之间的比值为$\text{Num}_{A_1}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)\right), \cdots,\text{Num}_{A_N}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_N)^\top\Sigma^{-1}(x-\mu_N)\right)$（其中$\text{Num}_{A_j}$表示$A_j$品种的花的总数，是常数），也即$\exp\left(\mu_1^\top\Sigma^{-1}x+C_1\right),\cdots,\exp\left(\mu_N^\top\Sigma^{-1}x+C_N\right)$，$C_j$是常数。也就是说，我们可以令模型含有$N$个线性系数$\theta^{(1)},\cdots,\theta^{(N)}$，使得$\{e^{x^{\top}\theta^{(j)}}\}$的比例与$\{\beta_{A_j}(x)\}$的比例吻合。也即，对于任意$j\in [N]$，$\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i=1}^{N}e^{x^{\top}\theta^{(i)}}}=\dfrac{\beta_{A_j}(x)}{\sum\limits_{i=1}^{N}\beta_{A_i}(x)}=\beta_{A_j}(x)$。换言之，在这个预设下，下面这个模型就可以用来预测占比：
 $$
