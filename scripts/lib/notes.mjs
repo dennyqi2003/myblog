@@ -301,6 +301,33 @@ function rawText(node) {
 }
 
 // ---------------------------------------------------------------------------
+// Blackboard-bold 1 (\mathbb{1})
+// ---------------------------------------------------------------------------
+
+/**
+ * KaTeX's blackboard font has capitals only, so \mathbb{1} falls back to a
+ * plain 1. Each \mathbb{1} is rewritten to U+1D7D9 (𝟙) inside a `bb-one`
+ * class; markdown.css draws that one code point from a 2 KB subset of
+ * STIX Two Math (public/fonts/blackboard-one.woff). No other formula changes.
+ */
+const BB_ONE = /\\mathbb\s*(?:\{\s*1\s*\}|1(?![0-9]))/g
+const bbOne = (tex) => tex.replace(BB_ONE, '\\htmlClass{bb-one}{\\text{\u{1D7D9}}}')
+const trustBbOne = (ctx) => ctx.command === '\\htmlClass' && ctx.class === 'bb-one'
+
+function remarkBbOne() {
+  return (tree) => {
+    visit(tree, ['math', 'inlineMath'], (node) => {
+      node.value = bbOne(node.value)
+      // remark-math also copies the TeX into data.hChildren, which is what
+      // rehype-katex actually reads.
+      visit({ type: 'root', children: node.data?.hChildren ?? [] }, 'text', (t) => {
+        t.value = bbOne(t.value)
+      })
+    })
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Rendering
 // ---------------------------------------------------------------------------
 
@@ -309,12 +336,13 @@ const processor = unified()
   .use(remarkGfm, { singleTilde: false })  // "2~7cm" is a range, not strikethrough (Typora only strikes ~~x~~)
   .use(remarkMath)
   .use(remarkBreaks)
+  .use(remarkBbOne)
   .use(remarkRehype, { allowDangerousHtml: true })
   .use(rehypeRaw)
   // A handful of notes wrap Chinese prose in $..$, which KaTeX reports as
   // "unicode text in math mode". Rendering it as text is the least surprising
   // outcome, so strict mode is off rather than the note being dropped.
-  .use(rehypeKatex, { strict: 'ignore', throwOnError: false })
+  .use(rehypeKatex, { strict: 'ignore', throwOnError: false, trust: trustBbOne })
   .use(rehypeHighlight, { detect: false, ignoreMissing: true })
   .use(rehypeDemoteHeadings)
   .use(rehypeImages)
@@ -467,10 +495,11 @@ export function openingHtml(source, limit = 300) {
       case 'inlineMath':
       case 'math':
         return push(
-          katex.renderToString(node.value, {
+          katex.renderToString(bbOne(node.value), {
             displayMode: false,
             strict: 'ignore',
             throwOnError: false,
+            trust: trustBbOne,
           }),
           node.value.length,
         )

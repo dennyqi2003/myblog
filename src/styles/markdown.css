@@ -322,6 +322,21 @@
 
 /* --- maths ---------------------------------------------------------------- */
 
+/* \mathbb{1}: KaTeX has no blackboard digits, so the build emits 𝟙 (U+1D7D9)
+   in .bb-one and this face supplies just that one glyph (STIX Two Math subset,
+   SIL OFL 1.1). unicode-range keeps it from touching any other character. */
+@font-face {
+  font-family: 'Blackboard One';
+  src: url('/fonts/blackboard-one.woff') format('woff');
+  unicode-range: U+1D7D9;
+  font-display: block;
+}
+
+.katex .bb-one,
+.katex .bb-one * {
+  font-family: 'Blackboard One', KaTeX_Main, serif !important;
+}
+
 .markdown-body .katex {
   font-size: 1.05em;
 }
