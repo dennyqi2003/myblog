@@ -76,9 +76,9 @@ x \cdot\left(x^{2}\right)^{\lfloor y / 2\rfloor} & \text { if } y \text { is odd
 
 对于方程$ax+by=d$，左边可以提取出$a,b$的最大公约数，因此$d$一定是$gcd(a,b)$的倍数。换句话说，$ax+by$构成的集合一定是“量子化”的，$gcd(a,b)$是最小的单位。如果$d$不是$gcd(a,b)$的倍数，那么方程一定是无解的。
 
-而我们要说明，$ax+by=gcd(a,b)$一定是有解的。由“欧几里得算法(GCD)”得，$gcd(a,b)=gcd(b,a \mod b)$。我们列一个新的方程$bx'+(a\mod b)y'=gcd(b,a \mod b)$。联立可得$ax+by=bx'+(a\mod b)y'$。注意到$a \mod b = a-b\lfloor a/b \rfloor$。因此有$ax+by=ay'+b(x'-\lfloor a/b \rfloor y')$。假设我们已经递归地解得了$x',y'$，就可知$x=y',y=x'-\lfloor a/b\rfloor y'$是一组可行的解。而由于$gcd(a,b)$递归的尽头$b=0$，此时$x$一定有解，因此返回去最初的$x,y$一定有解。这样求解方程的方法就成为“扩展欧几里得算法(EXGCD)”。
+而我们要说明，$ax+by=gcd(a,b)$一定是有解的。由“欧几里得算法(GCD)”得，$gcd(a,b)=gcd(b,a \mod b)$。我们列一个新的方程$bx'+(a\mod b)y'=gcd(b,a \mod b)$。联立可得$ax+by=bx'+(a\mod b)y'$。注意到$a \mod b = a-b\lfloor a/b \rfloor$。因此有$ax+by=ay'+b(x'-\lfloor a/b \rfloor y')$。假设我们已经递归地解得了$x',y'$，就可知$x=y',y=x'-\lfloor a/b\rfloor y'$是一组可行的解。而由于$gcd(a,b)$递归的尽头$b=0$，此时$x$一定有解，因此返回去最初的$x,y$一定有解。这样求解方程的方法就称为“扩展欧几里得算法(EXGCD)”。
 
-我们通过Exgcd已经求出了$(x_0,y_0)$是$ax+by=gcd(a,b)$的一组解，如何用它去找到方程的所有可行解呢？如果$a(x_0+p)+b(y_0+q)=gcd(a,b)$也是一组解，那么必须满足$ap+bq=0$（很像线性代数中的零空间的解）。反过来，所有满足$ap+bq=0$的$p,q$一定能够保证$(x+p,y+q)$还是方程的解。因此我们只需解出$ap+bq=0$的所有可行解$(p,q)$即可。设$a,b$除掉彼此的最大公约数得到$a',b'$，$ap+bq=0$当且仅当$a'p+b'q=0$。要使得$a'p$是$b'$的倍数，$a'p$必须是$lcm(a',b')$的倍数，而$gcd(a',b')=1$，所以$lcm(a',b')=a'b'$，$a'p$必须是$a'b'$的倍数，即$p$必须是$b'$的倍数，因此必须满足$p=\dfrac{kb}{gcd(a,b)}$。而容易验证所有这样的$p$都是满足的。综上，$ax+by=gcd(a,b)$的全部解就是$(x_0+\dfrac{kb}{gcd(a,b)},y_0-\dfrac{ka}{gcd(a,b)})$。
+我们通过EXGCD已经求出了$(x_0,y_0)$是$ax+by=gcd(a,b)$的一组解，如何用它去找到方程的所有可行解呢？如果$a(x_0+p)+b(y_0+q)=gcd(a,b)$也是一组解，那么必须满足$ap+bq=0$（很像线性代数中的零空间的解）。反过来，所有满足$ap+bq=0$的$p,q$一定能够保证$(x+p,y+q)$还是方程的解。因此我们只需解出$ap+bq=0$的所有可行解$(p,q)$即可。设$a,b$除掉彼此的最大公约数得到$a',b'$，$ap+bq=0$当且仅当$a'p+b'q=0$。要使得$a'p$是$b'$的倍数，$a'p$必须是$lcm(a',b')$的倍数，而$gcd(a',b')=1$，所以$lcm(a',b')=a'b'$，$a'p$必须是$a'b'$的倍数，即$p$必须是$b'$的倍数，因此必须满足$p=\dfrac{kb}{gcd(a,b)}$。而容易验证所有这样的$p$都是满足的。综上，$ax+by=gcd(a,b)$的全部解就是$(x_0+\dfrac{kb}{gcd(a,b)},y_0-\dfrac{ka}{gcd(a,b)})$。
 
 对于一般的$ax+by=d$，我们可以解出$ax+by=gcd(a,b)$，再把得到的解乘上$\dfrac{d}{gcd(a,b)}$倍，得到一组可行的解$(x_0,y_0)$。而后，完全相同的，我们依然利用$ap+bq=0$把特解拓展到通解，这个过程中只用到了关于$a,b$的性质，与等式右侧是无关的，因为我们所作的修正是完全相同的。得到的通解依然是$(x_0+\dfrac{kb}{gcd(a,b)},y_0-\dfrac{ka}{gcd(a,b)})$。
 
