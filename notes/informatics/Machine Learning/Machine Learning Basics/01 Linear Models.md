@@ -69,7 +69,7 @@ $$
 
 ### 梯度下降
 
-计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降gradient-descent)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
+计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
 $$
 \theta\ \leftarrow\ \theta-\alpha\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i
 $$

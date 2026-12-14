@@ -28,7 +28,7 @@ $$
 
 而由于$Q$是可逆的，$\text{rank}(\Lambda)=\text{rank}(S)$。而$\text{rank}(\Lambda)$就是非零特征值的个数。在谱分解的表达式中，我们可以直接抹掉特征值为0的项，如果$\text{rank}(S)$很小，那么谱分解表达式的复杂度就很小。更精确地，用矩阵表示$S$需要$n^2$个数字，而用谱分解来表示$S$只需要$(n+1) \cdot \text{rank}(S)$个数字。在$\text{rank}(S)$远小于$n$的时候复杂度减小了一个数量级。这使得谱分解在图像压缩等领域有广泛的应用
 
-## 一般矩阵的奇异值分解(SVD)
+## 一般矩阵的奇异值分解
 
 对于非对称的矩阵，也有一种类似地分解方式。此时的“对角化”不用特征值而变成了“奇异值”。对于矩阵$A_{m \times n}$，假如$\text{rank}(A)=r$，那么我们我们可以找到标准正交的矩阵$U_{m \times m},V^\top _{n \times n}$，以及矩阵$\Sigma_{n \times n}=\begin{bmatrix}D_{r \times r} & 0 \\ 0 & 0\end{bmatrix}$（其中$D=\left[\begin{array}{cccc}
 \sigma_{1} & 0 & \cdots & 0 \\
@@ -45,7 +45,7 @@ A=\sigma_{1} \boldsymbol{u}_{1} \boldsymbol{v}_{1}^{\top}+\sigma_{2} \boldsymbol
 $$
 可以发现，复杂度从$nm$降为了$(n+m+1) \cdot \text{rank}(A)$
 
-事实上我们注意到，奇异值分解是谱分解（即一般的对角化）的一种推广。因此奇异值与特征值有很密切的关系。当$A$退化为对称方阵的时候，奇异值就是特征值。
+事实上我们注意到，“奇异值分解(singular value decomposition, SVD)”是谱分解（即一般的对角化）的一种推广。因此奇异值与特征值有很密切的关系。当$A$退化为对称方阵的时候，奇异值就是特征值。
 
 我们可以证明，$A$的奇异值恰好是矩阵$A^\top A$的特征值的算术平方根！
 

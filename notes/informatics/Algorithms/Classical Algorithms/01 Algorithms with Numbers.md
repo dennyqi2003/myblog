@@ -61,7 +61,7 @@ x \cdot\left(x^{2}\right)^{\lfloor y / 2\rfloor} & \text { if } y \text { is odd
 
 递归的次数是$n$，每次乘法用去$n^2$，复杂度为$O(n^3)$.
 
-### 欧几里得算法(GCD)
+### 欧几里得算法
 
 对于$x \geq y$，有$gcd(x,y)=gcd(x\mod y,y)$。一直这样递归下去，直到$x$成为$y$的倍数为止，我们就求出了最大公约数。这称为求解最大公约数的辗转相除法。要证明这个关系，只需证明辗转相减法$gcd(x,y)=gcd(x-y,y)$，因为模运算只是减法运算的一种“捷径”。这是自然的，因为$x,y$都可以看作是由它们的公约数这个基本积木拼成的，它们的差依然是由同样的基本积木组成的。严格地，设$x,y$有一个公约数为$k$，那么有$x = s \cdot k$，$y = t \cdot k$。于是$x-y = (s-t) \cdot k$。因此$x,y$的任意一个公约数一定也是$x-y,y$的一个公约数。所以一定有$gcd(x,y) \leq gcd(x-y,y)$。反之同理，$x-y,y$的任意一个公约数一定也是$x,y$的一个公约数，所以又有$gcd(x-y,y) \leq gcd(x,y)$。联立即得$gcd(x,y)=gcd(x-y,y)$。这样我们就证明了辗转相除法。
 
@@ -72,11 +72,11 @@ x \cdot\left(x^{2}\right)^{\lfloor y / 2\rfloor} & \text { if } y \text { is odd
 
 因此我们每一次至少把一个数缩小了一半，递归的次数是$O(n)$的。而模运算的计算复杂度就是除法的复杂度$O(n^2)$，因此总的复杂度是$O(n^3)$。
 
-### 扩展欧几里得算法(EXGCD)
+### 扩展欧几里得算法
 
 对于方程$ax+by=d$，左边可以提取出$a,b$的最大公约数，因此$d$一定是$gcd(a,b)$的倍数。换句话说，$ax+by$构成的集合一定是“量子化”的，$gcd(a,b)$是最小的单位。如果$d$不是$gcd(a,b)$的倍数，那么方程一定是无解的。
 
-而我们要说明，$ax+by=gcd(a,b)$一定是有解的。由欧几里得算法得，$gcd(a,b)=gcd(b,a \mod b)$。我们列一个新的方程$bx'+(a\mod b)y'=gcd(b,a \mod b)$。联立可得$ax+by=bx'+(a\mod b)y'$。注意到$a \mod b = a-b\lfloor a/b \rfloor$。因此有$ax+by=ay'+b(x'-\lfloor a/b \rfloor y')$。假设我们已经递归地解得了$x',y'$，就可知$x=y',y=x'-\lfloor a/b\rfloor y'$是一组可行的解。而由于$gcd(a,b)$递归的尽头$b=0$，此时$x$一定有解，因此返回去最初的$x,y$一定有解。这样求解方程的方法就成为扩展欧几里得算法。
+而我们要说明，$ax+by=gcd(a,b)$一定是有解的。由“欧几里得算法(GCD)”得，$gcd(a,b)=gcd(b,a \mod b)$。我们列一个新的方程$bx'+(a\mod b)y'=gcd(b,a \mod b)$。联立可得$ax+by=bx'+(a\mod b)y'$。注意到$a \mod b = a-b\lfloor a/b \rfloor$。因此有$ax+by=ay'+b(x'-\lfloor a/b \rfloor y')$。假设我们已经递归地解得了$x',y'$，就可知$x=y',y=x'-\lfloor a/b\rfloor y'$是一组可行的解。而由于$gcd(a,b)$递归的尽头$b=0$，此时$x$一定有解，因此返回去最初的$x,y$一定有解。这样求解方程的方法就成为“扩展欧几里得算法(EXGCD)”。
 
 我们通过Exgcd已经求出了$(x_0,y_0)$是$ax+by=gcd(a,b)$的一组解，如何用它去找到方程的所有可行解呢？如果$a(x_0+p)+b(y_0+q)=gcd(a,b)$也是一组解，那么必须满足$ap+bq=0$（很像线性代数中的零空间的解）。反过来，所有满足$ap+bq=0$的$p,q$一定能够保证$(x+p,y+q)$还是方程的解。因此我们只需解出$ap+bq=0$的所有可行解$(p,q)$即可。设$a,b$除掉彼此的最大公约数得到$a',b'$，$ap+bq=0$当且仅当$a'p+b'q=0$。要使得$a'p$是$b'$的倍数，$a'p$必须是$lcm(a',b')$的倍数，而$gcd(a',b')=1$，所以$lcm(a',b')=a'b'$，$a'p$必须是$a'b'$的倍数，即$p$必须是$b'$的倍数，因此必须满足$p=\dfrac{kb}{gcd(a,b)}$。而容易验证所有这样的$p$都是满足的。综上，$ax+by=gcd(a,b)$的全部解就是$(x_0+\dfrac{kb}{gcd(a,b)},y_0-\dfrac{ka}{gcd(a,b)})$。
 

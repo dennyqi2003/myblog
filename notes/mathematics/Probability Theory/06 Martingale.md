@@ -34,11 +34,11 @@
 - 若$G_1\subseteq G_2$，则$\mathbb{E}[\mathbb{E}[X_1|G_1]|G_2]=\mathbb{E}[\mathbb{E}[X_1|G_2]|G_1]=\mathbb{E}[X|G_1]$（Tower Rule：“粗人和细人打架，粗人获胜”——chihao）；
 - 条件期望的Jensen不等式，对于凸函数$f$满足$\mathbb{E}[f(X)\mid G]\geq f(\mathbb{E}[X\mid G])$。
 
-## Martingale(鞅)的定义
+## 鞅的定义
 
 假设用一个公平游戏来赌博，比如抛硬币，设正面算我们赢，反面算我们输。我们第一次下注￥1，如果赢了就结束，输了就下注￥2再来一次，再输就下注￥4……每次翻倍。我们能够发现只要我们赢一次，我们手上的钱就一定是￥1。这样的赌博策略就是Martingale的原意。这个策略可以用严格的数学语言来描述。在这个例子里，我们设$X_i$是第$i$轮结束时手上的钱数，$Y_i$是第$i$轮赚或输的钱数。那么$X_{n+1}=X_n+Y_n$。抛硬币这一公平游戏的实质在于$\mathbb{E}[X_{n+1}\mid\sigma(X_1,\cdots,X_n)]=X_n$对于每一轮都成立：$\mathbb{E}[X_{n+1}\mid \sigma(X_1,\cdots,X_n)]=\mathbb{E}[X_n+Y_{n+1}\mid \sigma(X_1,\cdots,X_n)]$，根据线性性化简为$X_n+\mathbb{E}[Y_{n+1}\mid \sigma(X_1,\cdots,X_n)]$，而抛硬币一定成立$\mathbb{E}[Y_{n+1}\mid\sigma(X_1,\cdots,X_n)]=0$，由此得到$\mathbb{E}[X_{n+1}\mid\sigma(X_1,\cdots,X_n)]= X_n$。（我们也会把$\mathbb{E}[X_{n+1}\mid \sigma(X_1,\cdots,X_n)]$简写为$\mathbb{E}[X_{n+1}\mid X_1,\cdots,X_n]$）
 
-我们更一般地描述Martingale的定义。对于一列$\sigma$-algebra $\mathcal{F_0}\subseteq\mathcal{F_1}\subseteq\cdots$（称为一个filtration）和一列随机变量$X_0,X_1,\cdots$，如果每个$X_n$都是$\mathcal{F}_n$可测的，且对于每个$n$都满足$\mathbb{E}[X_{n+1}\mid \mathcal{F}_n]=X_n$，则称$\{X_n\}$是关于$\{\mathcal{F}_n\}$的Martingale。
+我们更一般地描述Martingale的定义。对于一列$\sigma$-algebra $\mathcal{F_0}\subseteq\mathcal{F_1}\subseteq\cdots$（称为一个filtration）和一列随机变量$X_0,X_1,\cdots$，如果每个$X_n$都是$\mathcal{F}_n$可测的，且对于每个$n$都满足$\mathbb{E}[X_{n+1}\mid \mathcal{F}_n]=X_n$，则称$\{X_n\}$是关于$\{\mathcal{F}_n\}$的“鞅(martingale)”。
 
 > 如果条件$\mathbb{E}[X_{n+1}\mid \mathcal{F}_n]=X_n$改为$\mathbb{E}[X_{n+1}\mid \mathcal{F}_n]\geq X_n$，则称为Submartingale；改为$\mathbb{E}[X_{n+1}\mid \mathcal{F}_n]\leq X_n$，则称为Supermartingale；不等号的情况可以分解为等号的情况，对于Submartingale，满足$\mathbb{E}[X_{n+1}\mid\mathcal{F}_{n}]\geq X_n$，那么记$Y_n=\sum\limits_{i<n}(\mathbb{E}[X_{i+1}\mid\mathcal{F}_{i}]-X_i)$，则有$X_n-Y_n$是（关于$\mathcal{F}_n$的）Martingale。
 
@@ -50,11 +50,11 @@
 - 对于凸函数$\phi$，如果$X_n$是Martingale，那么$\phi(X_n)$是Submartingale；
 - 对于随机变量列$\{X_n\}$，记$\mathcal{F}_n=\sigma(X_1,\cdots,X_n)$，令$X=f(X_1,\cdots,X_n)$，则$\mathbb{E}[X\mid \mathcal{F}_n]$（这是一个随机变量，记为$Y_n$）总是关于$\mathcal{F}_n$的Martingale。（Pf：$\mathbb{E}[Y_{n+1}\mid\mathcal{F}_n]=\mathbb{E}[\mathbb{E}[X\mid \mathcal{F}_{n+1}]\mid \mathcal{F}_n]=\mathbb{E}[X\mid \mathcal{F}_n]=Y_n$。）也就是由已知信息的增长形成的条件期望列一定会形成一个Martingale，这称为Doob Martingale。
 
-## Optional Stopping Theorem(OST，选择停时定理)
+## 选择停时定理
 
 我们已经看到对于$\mathcal{F}_n$上的martingale $X_n$，对于任何$n\in\N$满足$\mathbb{E}[X_n]=\mathbb{E}[X_0]$。现在我们想知道如果把下标$n$换做一个随机变量，这一事实还是否成立。特别地，我们把$n$换成一个称为stopping time(停时)的随机变量$\tau$。stopping time随机变量满足对于任意的$n \in \N$，可以由$n$轮以前的信息决定$\tau$是否大于$n$。例如，玩游戏时如果玩$\tau$把之后停下，那么把stopping time设定为“连赢5把就不玩了”就是一个停时，因为在任何一轮游戏结束后有没有连赢五把都是这之前的游戏结果决定的。严格地，我们定义$\tau$是随机变量$\Omega\to \N$，满足$\forall n>0$，$\mathbb{1}[\tau > n]$都是$\mathcal{F}_n$可测的。容易发现，$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$此时不总是成立的了，在最初的martingale的例子中，每次停下来时都恰好赢了一块钱，因此$\mathbb{E}[X_\tau]=1$，而$\mathbb{E}[X_0]=0$。
 
-所以我们想要探究使得$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$的stopping time $\tau$应当满足的条件。我们有以下Optional Stopping Theorem，它指出满足下列三个条件之一就一定成立$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$：
+所以我们想要探究使得$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$的stopping time $\tau$应当满足的条件。我们有以下“选择停时定理(optional stopping theorem, OST)”，它指出满足下列三个条件之一就一定成立$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$：
 
 - ① $\tau$ a.s. 有界（也即$\exists M>0,\Pr[\tau\leq M]=1$）；
 - ② $\Pr[\tau < \infty]=1$且$\exists M$使得$|X_i|\leq M$对任意$i \leq \tau$成立；
@@ -107,9 +107,9 @@ Upcrossing Theorem对于sub-martingale也是成立的。我们令$N\to\infty$，
 
 为什么是almost surely收敛呢？考虑使得$X_n(\omega)$发散的样本点$\omega$，此时一定有数列的下极限小于上极限。那么我们一定可以找到位于上下极限之间的两个不同的数$a,b$，$X_n(\omega)$一定穿过了区间$[a,b]$无穷次（不然就与上下极限的定义矛盾）。而Upcrossing Theorem指出穿越次数的期望是有限的，因此所有穿越无数次的样本点$\omega$构成的集合必定是零测集。因此$X_n$在一个测度为1的集合上收敛。
 
-## Martingale and Uniformly Integrable(UI，一致可积)
+## 鞅与一致可积
 
-我们定义过$X_n$以$L_1$收敛到$X$意味着$\lim\limits_{n\to\infty}\mathbb{E}[X_n]=\mathbb{E}[X]$。依概率收敛意味着$\forall \varepsilon>0$，$\lim\limits_{n\to \infty}\Pr[|X_n-X|>\varepsilon]=0$。我们已经知道$X_n\stackrel{L_1}\to X\implies X_n\stackrel{p}\to X$，我们想知道什么时候成立$X_n\stackrel{p}\to X\implies X_n\stackrel{L_1}\to X$。这其实又是一个期望和极限何时可交换的问题，如果记$\lim\limits_{n\to \infty}X_n=X$表示$X_n\stackrel{p}\to X$，那么我们就是在讨论$\mathbb{E}[\lim\limits_{n\to\infty}X_n]=\lim\limits_{n\to\infty}\mathbb{E}[X_n]$的成立条件。这个条件就是$X_n$一致可积。我们的定理表述如下：若$\mathbb{E}[|X_n|],\mathbb{E}[|X|]<\infty$，那么$X_n\stackrel{L_1}\to X \iff (X_n\stackrel{p}\to X \land X_n一致可积)$。（证明略）
+我们定义过$X_n$以$L_1$收敛到$X$意味着$\lim\limits_{n\to\infty}\mathbb{E}[X_n]=\mathbb{E}[X]$。依概率收敛意味着$\forall \varepsilon>0$，$\lim\limits_{n\to \infty}\Pr[|X_n-X|>\varepsilon]=0$。我们已经知道$X_n\stackrel{L_1}\to X\implies X_n\stackrel{p}\to X$，我们想知道什么时候成立$X_n\stackrel{p}\to X\implies X_n\stackrel{L_1}\to X$。这其实又是一个期望和极限何时可交换的问题，如果记$\lim\limits_{n\to \infty}X_n=X$表示$X_n\stackrel{p}\to X$，那么我们就是在讨论$\mathbb{E}[\lim\limits_{n\to\infty}X_n]=\lim\limits_{n\to\infty}\mathbb{E}[X_n]$的成立条件。这个条件就是$X_n$“一致可积(uniformly integrable, UI)”。我们的定理表述如下：若$\mathbb{E}[|X_n|],\mathbb{E}[|X|]<\infty$，那么$X_n\stackrel{L_1}\to X \iff (X_n\stackrel{p}\to X \land X_n一致可积)$。（证明略）
 
 其中一致可积就是随机变量在所有样本点上“以相同的速率可积”。可积可以定义为$\lim\limits_{N\to\infty}\displaystyle\int_{|X|>N}|X|dP=0$，表示无穷的样本点积分收敛于0。那么一致可积就可以定义为$\forall\varepsilon>0$，$\exists N>0$使得$\forall \alpha \in I$都有$\lim\limits_{N\to\infty}\displaystyle\int_{|X_\alpha|>N}|X_\alpha|dP\leq \varepsilon$，这样我们就保证了在所有样本点上步调一致。
 

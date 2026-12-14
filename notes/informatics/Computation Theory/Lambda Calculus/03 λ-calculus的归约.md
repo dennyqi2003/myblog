@@ -5,7 +5,7 @@
 
 在《$\lambda$-calculus的语法》中，我们定义了$\beta$-conversion“$=_\beta$”：它是包含$\beta$-axiom的最小的同余关系，因此具有对称性。这就意味着，我们不仅可以说$(\lambda x.xx)N=_\beta NN$，根据对称性也可以说$NN=_\beta(\lambda x.xx)N$。前者是一种“演算”，后者听上去却很奇怪，与其说是“演算”，它更像是一种“构造”。作为演算规则，$\beta$-axiom本身有一个自然的方向：它总是把形如$(\lambda xM)N$的项“化简”为$M[x:=N]$，而$=_\beta$抹去了这个方向。因此我们意识到，何为“化简”还没有得到严格的定义。我们应当在集合$\Lambda$上严格定义一个有方向的二元关系，来描述“化简”。
 
-## 归约(Reduction)
+## 归约
 
 由于我们已经把$\alpha$-equivalence处理为语法上的约定（$\Lambda$是$\alpha$-等价类的集合，并且总是按照变量约定选取代表元，避免受限变量与自由变量重名），$\lambda$-calculus中唯一的演算规则就是对$\lambda$-term整体或其某一局部使用$\beta$-axiom。我们定义符号$\to_\beta$表示“单步$\beta$-reduction”：
 

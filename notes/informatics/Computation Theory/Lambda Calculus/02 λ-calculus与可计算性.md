@@ -3,7 +3,7 @@
 [^Tag]: Informatics, Computation Theory, Lambda Calculus
 [^Order]: 2
 
-图灵证明了图灵机可计算的函数恰好就是能用$\lambda$-calculus定义的函数。在$\lambda$-calculus中，“计算”是通过$\beta$-conversion（对$\lambda$-term的局部改写）来完成的；而要在$\lambda$-calculus中表示自然数上的计算，往往需要让一个函数“递归”地调用它自身。下面我们将会定义递归函数(recursive functions)的概念，并证明一个数值函数是递归函数当且仅当它能用$\lambda$-term定义。
+图灵证明了图灵机可计算的函数恰好就是能用$\lambda$-calculus定义的函数。在$\lambda$-calculus中，“计算”是通过$\beta$-conversion（对$\lambda$-term的局部改写）来完成的；而要在$\lambda$-calculus中表示自然数上的计算，往往需要让一个函数“递归”地调用它自身。下面我们将会定义“递归函数(recursive functions)”的概念，并证明一个“数值函数(numeric function)”是递归函数当且仅当它能用$\lambda$-term定义。
 
 本文沿用《$\lambda$-calculus的语法》中的记号：$\equiv$表示（模$\alpha$的）语法相等，$=_\beta$表示$\beta$-conversion，$\lambda x_1\cdots x_n.M$表示$\lambda x_1(\lambda x_2(\cdots(\lambda x_nM)))$，apply左结合；$\textsf{I}\equiv\lambda x.x$，$\textsf{K}\equiv\lambda xy.x$，$\textsf{K}_\ast\equiv\lambda xy.y$。
 
@@ -19,7 +19,7 @@
 
 ## 数学的$\lambda$-calculus表示
 
-### 逻辑的表示(Logic)
+### 逻辑的表示
 
 我们可以用combinator来表示逻辑真和逻辑假：用combinator $\textsf{K}$表示逻辑真，用$\textsf{K}_\ast$表示逻辑假。记$\textsf{true}\equiv \textsf{K}$，$\textsf{false}\equiv \textsf{K}_\ast$。把$\textsf{true}$和$\textsf{false}$称为布尔值(Boolean values)。
 
@@ -44,7 +44,7 @@ $$
 
 至于存在量词$\exists$和全称量词$\forall$，它们需要一个取值范围。在$\lambda$-calculus中我们取自然数作为取值范围，所以要先表示自然数，还要用到后文的不动点定理。我们放在后文“谓词与量词的表示”一节中讨论。
 
-### 自然数的表示(Numerals)
+### 自然数的表示
 
 利用布尔值，我们可以表示有序对(ordered pair)。对于$M,N\in\Lambda$，记$[M,N]\equiv\lambda z.zMN$（由变量约定，$z\not\in\text{FV}(M)\cup\text{FV}(N)$），那么$[M,N]\textsf{true}=_\beta\textsf{true}MN=_\beta M$，$[M,N]\textsf{false}=_\beta\textsf{false}MN=_\beta N$。
 
@@ -54,11 +54,11 @@ $$
 
 还可以找到一个combinator用来判断一个数是否是$0$：只需令$\textsf{Zero}\equiv \lambda x.x\textsf{true}$，我们有$\textsf{Zero}\lceil 0\rceil \equiv (\lambda x.x\textsf{true})(\lambda x.x)=_\beta(\lambda x.x)\textsf{true}=_\beta\textsf{true}$，以及$\textsf{Zero}\lceil n+1\rceil\equiv(\lambda x.x\textsf{true})[\textsf{false},\lceil n\rceil]=_\beta[\textsf{false},\lceil n\rceil]\textsf{true}=_\beta\textsf{false}$。
 
-### 数值函数的表示(Numeric Functions)
+### 数值函数的表示
 
 自然数上的$p$元函数$\varphi:\mathbb{N}^p\to \mathbb{N}$称为一个$p$-数值函数。对于一个$p$-数值函数$\varphi$，如果能找到一个combinator $F$满足：对于任意的$n_1,\cdots,n_p\in\mathbb{N}$，都有$F\lceil n_1\rceil\cdots \lceil n_p\rceil=_\beta\lceil\varphi(n_1,\cdots,n_p)\rceil$，就称$\varphi$是$\lambda$-definable的（或称$\varphi$ is $\lambda$-defined by $F$）。
 
-## 递归函数(Recursive Functions)
+## 递归函数
 
 下面三类数值函数称为initial functions(初始函数)：
 
@@ -149,9 +149,9 @@ $$
 
 ## 谓词与量词的表示
 
-### 谓词(Predicates)
+### 谓词
 
-自然数上的$p$元关系$R\subseteq\mathbb{N}^p$也称为$p$元谓词。对于一个$p$元谓词$R$，如果能找到一个combinator $P$满足：对于任意的$n_1,\cdots,n_p\in\mathbb{N}$，$R(n_1,\cdots,n_p)$成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{true}$，不成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{false}$，就称$R$是$\lambda$-definable的（或称$R$ is $\lambda$-defined by $P$）。例如，谓词“$n=0$”由$\textsf{Zero}$定义。
+自然数上的$p$元关系$R\subseteq\mathbb{N}^p$也称为$p$元“谓词(predicate)”。对于一个$p$元谓词$R$，如果能找到一个combinator $P$满足：对于任意的$n_1,\cdots,n_p\in\mathbb{N}$，$R(n_1,\cdots,n_p)$成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{true}$，不成立时$P\lceil n_1\rceil\cdots\lceil n_p\rceil=_\beta\textsf{false}$，就称$R$是$\lambda$-definable的（或称$R$ is $\lambda$-defined by $P$）。例如，谓词“$n=0$”由$\textsf{Zero}$定义。
 
 谓词与数值函数通过特征函数相互转化。记$R$的特征函数为$\chi_R$（$R$成立时取$0$，否则取$1$）。
 
@@ -162,7 +162,7 @@ $$
 
 由逻辑联结词的表示立即可知，$\lambda$-definable的谓词对$\neg,\land,\lor$封闭：若$R,S$分别由$P,Q$定义，那么$\neg R$由$\lambda\vec x.\textsf{not}(P\vec x)$定义，$R\land S$由$\lambda\vec x.\textsf{and}(P\vec x)(Q\vec x)$定义，$R\lor S$由$\lambda\vec x.\textsf{or}(P\vec x)(Q\vec x)$定义（$\vec x$是$x_1\cdots x_p$的简写）。
 
-### 有界量词(Bounded Quantifiers)
+### 有界量词
 
 设$(p+1)$元谓词$R(n_1,\cdots,n_p,m)$由$P$定义。考虑$(p+1)$元谓词“$\exists m<k.R(\vec n,m)$”（以$k,\vec n$为参数）。它满足递归关系：
 $$
@@ -183,9 +183,9 @@ $$
 $$
 \textsf{A}\,x\,\vec y=_\beta\textsf{Zero}\,x\,\textsf{true}\,\big(\textsf{and}\,(\textsf{A}(\textsf{P}^-x)\vec y)\,(P\vec y(\textsf{P}^-x))\big)
 $$
-也可以直接利用$\forall m<k.R\iff\neg\exists m<k.\neg R$，由$\textsf{E}$和$\textsf{not}$得到。总之，$\lambda$-definable的谓词对有界量词封闭。
+也可以直接利用$\forall m<k.R\iff\neg\exists m<k.\neg R$，由$\textsf{E}$和$\textsf{not}$得到。总之，$\lambda$-definable的谓词对“有界量词(bounded quantifiers)”封闭。
 
-### 无界量词(Unbounded Quantifiers)
+### 无界量词
 
 对于无界的$\exists m.R(\vec n,m)$，自然的想法是仿照取最小值的构造，从$m=0$开始逐个检查：构造$\textsf{S}$满足
 $$
@@ -197,7 +197,7 @@ $$
 $$
 但如果不存在这样的$m$，这条等式链就会无穷延伸下去，永远得不到一个布尔值：搜索永远不会结束。与取最小值不同，这里没有“存在性条件”来保证搜索终止。
 
-这不是这个构造的缺陷。一般地，不存在一种办法能从定义$R$的$P$得到定义$\exists m.R$的combinator，因为$\lambda$-definable的谓词对无界量词并不封闭。回忆《哥德尔不完全性定理》中的停机问题：谓词“程序$P$在输入空串时$s$步之内停机”是可判定的（模拟$s$步即可），但在它前面加上无界的$\exists s$，就得到了不可判定的$\Pi_{\text{halt}}'$。由$\Lambda_F=\mathcal{R}$以及递归函数与寄存器机可计算函数的等价性（这里不证明），$\lambda$-definable的谓词恰好就是可判定的谓词。因此如果$\lambda$-definable的谓词对无界$\exists$封闭，停机问题就会是可判定的，矛盾。
+这不是这个构造的缺陷。一般地，不存在一种办法能从定义$R$的$P$得到定义$\exists m.R$的combinator，因为$\lambda$-definable的谓词对“无界量词(unbounded quantifiers)”并不封闭。回忆《哥德尔不完全性定理》中的停机问题：谓词“程序$P$在输入空串时$s$步之内停机”是可判定的（模拟$s$步即可），但在它前面加上无界的$\exists s$，就得到了不可判定的$\Pi_{\text{halt}}'$。由$\Lambda_F=\mathcal{R}$以及递归函数与寄存器机可计算函数的等价性（这里不证明），$\lambda$-definable的谓词恰好就是可判定的谓词。因此如果$\lambda$-definable的谓词对无界$\exists$封闭，停机问题就会是可判定的，矛盾。
 
 上面的$\textsf{E}_\infty$所能做到的，正好对应“可枚举”而非“可判定”：$\exists m.R$成立时它在有限步内给出$\textsf{true}$，不成立时它永远不停。对偶地，对于$\forall m.R$，我们只能在它不成立时，通过找到一个反例在有限步内给出$\textsf{false}$。
 
