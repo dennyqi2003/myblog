@@ -306,7 +306,7 @@ function rawText(node) {
 
 const processor = unified()
   .use(remarkParse)
-  .use(remarkGfm)
+  .use(remarkGfm, { singleTilde: false })  // "2~7cm" is a range, not strikethrough (Typora only strikes ~~x~~)
   .use(remarkMath)
   .use(remarkBreaks)
   .use(remarkRehype, { allowDangerousHtml: true })
@@ -324,7 +324,7 @@ const processor = unified()
 
 const parser = unified()
   .use(remarkParse)
-  .use(remarkGfm)
+  .use(remarkGfm, { singleTilde: false })  // "2~7cm" is a range, not strikethrough (Typora only strikes ~~x~~)
   .use(remarkMath)
   .use(remarkBreaks)
 
