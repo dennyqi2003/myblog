@@ -307,8 +307,9 @@ function rawText(node) {
 /**
  * KaTeX's blackboard font has capitals only, so \mathbb{1} falls back to a
  * plain 1. Each \mathbb{1} is rewritten to U+1D7D9 (𝟙) inside a `bb-one`
- * class; markdown.css draws that one code point from a 2 KB subset of
- * STIX Two Math (public/fonts/blackboard-one.woff). No other formula changes.
+ * class; markdown.css draws that one code point from a 1 KB one-glyph font
+ * (public/fonts/blackboard-one-cm.woff, the New Computer Modern 𝟙 that
+ * Typora's MathJax uses). No other formula changes.
  */
 const BB_ONE = /\\mathbb\s*(?:\{\s*1\s*\}|1(?![0-9]))/g
 const bbOne = (tex) => tex.replace(BB_ONE, '\\htmlClass{bb-one}{\\text{\u{1D7D9}}}')
