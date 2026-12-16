@@ -1,5 +1,5 @@
 [^Date]: 2025.08.03
-[^Title]: 贝尔曼方程
+[^Title]: Bellman Equation
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 1
 
@@ -83,7 +83,7 @@ $$
 
 既然已经有了能够精确计算的值迭代，为什么我们还要讨论策略迭代呢？我们发现，策略迭代在每一步迭代地用$v^{(j+1)}_k=r_{\pi_j}+\gamma P_{\pi_0}v^{(j)}_k$解贝尔曼方程的时候，所作的计算和值迭代中的$v_{j+1}=r_{\pi_0}+\gamma P_{\pi_0}v_j$所作的计算是相同的，但是策略迭代会进行多轮这样的计算。可以证明，策略迭代的收敛速度是高于值迭代的。截断策略迭代的收敛速度介于值迭代与策略迭代之间。
 
-## 参考资料
+## Reference
 
 [1] 赵世钰 - 强化学习的数学原理
 

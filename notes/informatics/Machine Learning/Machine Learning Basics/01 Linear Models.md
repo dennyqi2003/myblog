@@ -1,11 +1,11 @@
 [^Date]: 2024.05.07
-[^Title]: 线性模型
+[^Title]: Linear Models
 [^Tag]: Informatics, Machine Learning, Machine Learning Basics
 [^Order]: 1
 
-## 线性回归
+## Linear Regression
 
-### 线性回归问题
+### Linear Regression Problem
 
 给定$n$个样本$\mathcal D=\{(x_i,y_i)\}_{i=1}^{n}$，$x_i\in\mathbb R^{p}$，$y_i\in\mathbb R$，其中$x_i=(x_{i1},\dots,x_{ip})^\top$称为第$i$个样本的输入，$y_i$称为第$i$个样本的标签(label)。在“回归(regression)”问题中，我们希望找到一个函数$f$（称为“模型(model)”），使对于样本里的每个$x_i$，$f(x_i)$都尽可能准确地预测$y_i$，<u>并且在训练集之外的输入上表现一样好</u>。
 
@@ -29,7 +29,7 @@ $$
 X=\begin{bmatrix}x_1^\top\\ \vdots\\ x_n^\top\end{bmatrix}\in\mathbb R^{n\times(p+1)}, \,\,\, y=\begin{bmatrix}y_1\\\vdots\\y_n\end{bmatrix}\in\mathbb R^{n}
 $$
 
-### 最大似然估计
+### Maximum Likelihood Estimation
 
 在上面定义的预设下，<u>模型的最“好”权重$\theta$就应该是$\beta$</u>。然而，我们无法知道世界预设的$\beta$的具体值。我们只能通过样本集来估计$\beta$。机器学习中经常采用常用统计学上称为“最大似然估计(maximum likelihood estimation, MLE)”的方法。它的基本想法是：当估计一个已经建立的模型的参数$\beta$时，最好的估计$\theta$应当使得样本集以最大的概率被采样。用贝叶斯的语言来说，先验是权重$\beta$均匀分布，证据是已经采用得到的样本集，当先验假设取某个具体的参数选择$\tilde\beta$时，似然就是$\tilde\beta$下采样到样本集的概率，最大似然估计说的是，我们应该取让似然最大的那个$\tilde\beta$。
 
@@ -45,7 +45,7 @@ J(\theta)=\|X\theta-y\|^2
 $$
 求出$J(\theta)$的最小值点$\theta^*$就是我们的目标。在机器学习里，$J(\theta)$称为“目标函数(objective function)”。
 
-### 交叉熵
+### Cross Entropy
 
 从信息论的视角看，最大似然估计是在最小化“经验分布”和“模型分布”之间的[交叉熵](/post/5ryouo/#交叉熵)：
 
@@ -57,7 +57,7 @@ $$
 
 > 交叉熵$-\sum p\log q$还可以写作$\sum p\log \dfrac{p}{q}-\sum p\log p$，也就是$D_{\text{KL}}(p\| q)+H(p)$。而在这里，$H(\hat p_{\text{data}})$是定值。因此最大似然估计又等价于在最小化“模型分布”和“经验分布”之间的KL divergence。
 
-### 损失函数
+### Loss Function
 
 给定一组$\theta$，对于样本$x_i$，记模型预测的结果$f(x_i;\theta)=\hat y_i$。根据最大似然估计，我们要最小化$J(\theta)=\|X\theta-y\|^2$。也就是最小化$\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)^2$。也就是最小化$\sum\limits_{i=1}^{n}\big(\hat y_i-y_i\big)^2$。
 
@@ -67,7 +67,7 @@ $$
 $$
 在线性回归里，目标函数恰好等于每个样本上损失函数之和。
 
-### 梯度下降
+### Gradient Descent
 
 计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
 $$
@@ -87,13 +87,13 @@ $$
 
 实践中，一个更优的方案是每次选取一个$n$个样本里一个小的子集(batch)，在这些样本上更新参数。这称为“小批量梯度下降(mini-batch gradient descent)”。每次的batch可以从$n$个样本里随机抽取，这称为“随机梯度下降(stochastic gradient descent, SGD)”。从数学上看，这是用一个“<u>带有噪声的</u>梯度方向”代替完全精确的梯度方向，这个下降方向虽然不是“下降最快”的方向，但只需要更小的计算代价，也总体保持下降趋势。在实践中，相比于全批量梯度下降，这是达成训练效果所消耗资源更少的训练方法。
 
-这些关于如何让梯度下降或其他最优化算法做得更好的研究一般称为“优化器(optimizer)”。我们之后还会讨论更多与优化器有关的内容（比如[Adam算法](/post/4h4f9z/#adam算法)）。
+这些关于如何让梯度下降或其他最优化算法做得更好的研究一般称为“优化器(optimizer)”。我们之后还会讨论更多与优化器有关的内容（比如[Adam算法](/post/4h4f9z/#adam)）。
 
 > 其实，线性回归里的最优$\theta$可以直接由最小二乘法给出封闭解$\theta=(X^\top X)^{-1}X^\top y$。封闭解虽然能够一步到位、无需调参，但计算量约为$O(np^2+p^3)$，当样本输入维数$p$很大时，这甚至是不可接受的。而梯度下降每次迭代只需$O(np)$。另一方面，线性回归只是一类极其特殊的问题，而绝大多数机器学习问题是没有封闭解的。
 
-## 逻辑回归
+## Logistic Regression
 
-### 逻辑回归问题
+### Logistic Regression Problem
 
 考虑一个“心脏病预测”的问题。医院根据体检报告来预测受检者一年后是否会有得心脏病的风险。一年后会不会得病将是事实，也即结果可以表示为$\{0,1\}$中的一个元素；而医院的预测则是根据体检报告中有限个指标来预测概率，也即$[0,1]$中的一个实数。之所以要引入概率，是因为受检者存在诸多“未被记录”的因素。
 
@@ -122,7 +122,7 @@ $$
 
 > 其实，我们先预设了正态分布，然后推出了一个必要不充分条件“$\text{logit}(P(Y=1\mid X=x))$是关于$x$的线性函数”，这才是逻辑回归真正用到的预设。这个预设比正态分布的预设弱。我们将在高斯判别分析（超链接TODO）一节中讨论预设和正态分布一样强的情形。
 
-### 逻辑回归模型
+### Logistic Regression Model
 
 在我们的预设下，存在$\beta$使得：
 $$
@@ -155,9 +155,9 @@ $$
 
 这个迭代式同样可以应用随机梯度下降。
 
-### 线性二分类问题
+### Linear Binary Classification
 
-#### 感知机
+#### Perceptron
 
 逻辑回归的样本集里，标签是二元的。从数据上看，它对应一个“二分类问题(binary classification problem)”：根据体检数据，把受检者分为“一年后会得病”和“一年后不会得病”两类。由sigmoid函数定义的逻辑回归模型并不天然是一个二分类的模型，但我们可以很方便的把它改造为一个二分类模型。给定$x,\theta$，只需设定固定一个阈值$t$，令
 
@@ -204,7 +204,7 @@ $$
 $$
 这称为“0-1 loss”。我们看到，这个预设下的线性分类问题由最大似然估计给出的目标函数是一个分段常数函数。这意味着，当感知机的分类面转动一个微小的角度时，目标函数的值不会有任何变化。所以，梯度下降法在这里失效了——梯度不是0就是无穷大！
 
-#### 二分类问题的逻辑回归模型
+#### Logistic Regression for Binary Classification
 
 回过头来，我们能不能直接借用逻辑回归里的sigmoid模型呢？比较逻辑回归的模型$f$和感知机模型$h$，把它们都看作关于$x^\top \theta$的函数，分别对应$f(s)=\dfrac{1}{1+e^{-s}}$与$h(s)=\mathbb{1}[s>0]$。它们的函数图像如下：
 
@@ -216,15 +216,15 @@ $$
 
 因此，用逻辑回归模型$f(x;\theta)$做二分类问题，相当于用$f(x;\theta)$给出一个对分布函数$\beta(x)$的估计。而我们起初用$g(x;\theta)=\mathbb{1}[f(x;\theta)>1/2]$对$f$所做的改造，和我们在感知机的弱化版本预设里所做的是同一件事：选分布占比高的品种作为判断结果。而经过上述推导，我们得以理解把逻辑回归模型用于二分类问题，绝不仅是感知机的0-1 loss失效后仅仅出于光滑化的理由选择的替代品。对于二分类问题，逻辑回归模型$f(x;\theta)$本身恰好给出了一种特定的关于$\beta(x)$的预设下对$\beta(x)$本身的估计。
 
-## 线性多分类问题
+## Linear Multiclass Classification
 
 基于我们关于线性二分类问题的讨论，很容易把它推广到“线性多分类问题(linear multiclass classification)”。例如，如果现在花有$A_1,\cdots,A_N$共$N$个品种，现在要对花的品种做分类，样本点标签取$y_i=\{1,\cdots,N\}$。延续我们对世界的预设，假设$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$是真实世界里各种品种的花的占比，$\beta_{A_1}(x)+\cdots+\beta_{A_N}(x)=1$。
 
-### 多分类感知机
+### Multiclass Perceptron
 
 如果像上一节的感知机模型那样，关于$x$独立的要求模型预测占比最多的品种，也即“存在$\gamma_1,\cdots,\gamma_N$，使得$\arg\max\limits_{j}\beta_{A_j}(x)=\arg\max\limits_{j}x^\top\gamma_j$”，就会再次遇到目标函数不可求导的情况。令模型为$h(x;\theta^{(1)},\cdots,\theta^{(N)})=\arg\max\limits_{j}x^\top\theta^{(j)}$，这也称为“多分类感知机(multiclass perceptron)”。用相同方法做最大似然估计，得到的目标函数是$J(\theta)=\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\theta^{(1)},\cdots,\theta^{(N)})\neq y_i]$。这同样对应0-1 loss，无法做梯度下降。
 
-### Softmax回归
+### Softmax Regression
 
 因此，我们再次转向逻辑回归那种“光滑”的模型。从对世界的预设出发推导：假设各品种满足正态分布$\mathcal{N}(\mu_1,\Sigma),\cdots,\mathcal{N}(\mu_N,\Sigma)$，这可以推出（必要不充分条件）$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$之间的比值为$\text{Num}_{A_1}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)\right), \cdots,\text{Num}_{A_N}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_N)^\top\Sigma^{-1}(x-\mu_N)\right)$（其中$\text{Num}_{A_j}$表示$A_j$品种的花的总数，是常数），也即$\exp\left(\mu_1^\top\Sigma^{-1}x+C_1\right),\cdots,\exp\left(\mu_N^\top\Sigma^{-1}x+C_N\right)$，$C_j$是常数。也就是说，我们可以令模型含有$N$个线性系数$\theta^{(1)},\cdots,\theta^{(N)}$，使得$\{e^{x^{\top}\theta^{(j)}}\}$的比例与$\{\beta_{A_j}(x)\}$的比例吻合。也即，对于任意$j\in [N]$，$\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i=1}^{N}e^{x^{\top}\theta^{(i)}}}=\dfrac{\beta_{A_j}(x)}{\sum\limits_{i=1}^{N}\beta_{A_i}(x)}=\beta_{A_j}(x)$。换言之，在这个预设下，下面这个模型就可以用来预测占比：
 $$
@@ -270,7 +270,7 @@ $$
 \theta^{(u)}\leftarrow\theta^{(u)}-\alpha\sum\limits_{i=1}^{n}\left(f_u(x_i;\theta)-\mathbb{1}[y_i=u]\right)x_i
 $$
 
-## 参考资料
+## Reference
 
 [1] Andrew Ng - Machine Learning
 [2] Stanford CS229 Notes - Machine Learning

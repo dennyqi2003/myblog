@@ -20,7 +20,7 @@ $$
 
 #### Algorithm
 
-最简单的基于梯度下降的优化器就是[机器学习](/post/2tzrsc/#梯度下降)里的随机梯度下降(Stochastic Gradient Descent, SGD)，它在每一步只用庞大数据集的一小部分来估计梯度下降的方向，然后把所有参数都往这个方向调。
+最简单的基于梯度下降的优化器就是[机器学习](/post/2tzrsc/#gradient-descent)里的随机梯度下降(Stochastic Gradient Descent, SGD)，它在每一步只用庞大数据集的一小部分来估计梯度下降的方向，然后把所有参数都往这个方向调。
 
 对于一个随机的初始权重$\theta_0$，第$t$步从训练集$D$中随机选取一个子集$B_t$，称为一个batch(批)。确定学习率$\alpha$，用下面的迭代式做更新：
 $$

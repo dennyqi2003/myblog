@@ -1,5 +1,5 @@
 [^Date]: 2025.08.16
-[^Title]: 时序差分方法
+[^Title]: Temporal-Difference Learning
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 3
 
@@ -183,7 +183,7 @@ J(w,w_T)=\mathbb{E}[(R+\gamma\cdot \max\limits_{a} \hat q(S',a,w_T)-\hat q(S,A,w
 $$
 在训练时，我们暂时固定target不做更新，只关于$w$做更新。在这一步更新中，设已经采样得到$s,a,r,s'$，此时要最小化关于$w$的函数$(r+\gamma\cdot \max\limits_{a_0} \hat q(s',a_0,w_T)-\hat q(s,a,w))^2$，只需调用传统的梯度下降算法。在梯度下降进行若干步以后，我们把更新后的$w$赋值给$w_T$。重复上述过程。实践证明，这样的DQN算法有非常好的效果。
 
-## 参考资料
+## Reference
 
 [1] 赵世钰 《强化学习的数学原理》
 

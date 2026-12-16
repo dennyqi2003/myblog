@@ -1,5 +1,5 @@
 [^Date]: 2025.08.05
-[^Title]: 蒙特卡洛方法
+[^Title]: Monte-Carlo Learning
 [^Tag]: Informatics, Machine Learning, Reinforcement Learning
 [^Order]: 2
 
@@ -59,7 +59,7 @@ $$
 
 现在，我们可以用RM算法来改进Batch Gradient Descent。要求$J(w)$的最小值，通常的做法就是解方程$\nabla _w J(w)=0$。所以RM算法中的$g(w)$我们就用$\nabla_wJ(w)$，也就是$\mathbb{E}[\nabla_w f(w,X)]$来代替。根据RM算法，只要满足三个条件，递推式$w_{k+1}=w_k-\alpha_k \nabla_w f(w_k,x_k)$就会正确地收敛到$\nabla_w J(w)=0$的点上。因此，只要我们选取合适的步长$\alpha_k$使之满足RM算法的条件，同时函数$J$满足恰当的性质使得RM算法的条件成立，这样一个batch大小为$1$的迭代算法就已经能正确求出$J(w)$的最小值了。这就是随机梯度下降(stochastic gradient descent)算法。
 
-## 参考资料
+## Reference
 
 [1] 赵世钰 《强化学习的数学原理》
 
