@@ -1,6 +1,6 @@
 // Hovering a link to a post shows where it leads: the target's category path,
 // its title and, for a link to a section, the headings down to that section,
-// joined by " › " (信息 › 机器学习 › 语言模型 › Transformer › Attention › KV-Cache).
+// joined by " › " (信息 › 机器学习 › 大语言模型 › Transformer › Attention › KV-Cache).
 // Every step is itself a link — a category opens the Categories page filtered
 // to it, the title opens the post, a heading opens the post at that heading —
 // and the box stays open while the pointer moves from the link onto it.
