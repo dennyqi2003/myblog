@@ -39,7 +39,7 @@ L(\theta)=\prod\limits_{i=1}^{n}\dfrac{1}{\sqrt{2\pi}\,\sigma}\exp\!\Big(-\dfrac
 $$
 $L(\theta)$称为“似然函数(likelihood function)”。根据最大似然估计，我们要求$L(\theta)$的最大值点。
 
-对$L(\theta)$取对数，得$\log L(\theta)=-n\log\big(\sqrt{2\pi}\,\sigma\big)-\dfrac{1}{2\sigma^{2}}\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)^{2}$。去掉和$\theta$无关的项，最大化$\log L(\theta)$等价于最小化$\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)^{2}$。令
+对$L(\theta)$取对数，得$\log L(\theta)=-n\log\big(\sqrt{2\pi}\,\sigma\big)-\dfrac{1}{2\sigma^{2}}\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)^{2}$。去掉和$\theta$无关的项，最大化$\log L(\theta)$等价于最小化$\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)^{2}$。令
 $$
 J(\theta)=\|X\theta-y\|^2
 $$
@@ -49,7 +49,7 @@ $$
 
 从信息论的视角看，最大似然估计是在最小化“经验分布”和“模型分布”之间的[交叉熵](/post/5ryouo/#交叉熵)：
 
-用$\hat p_{\text{data}}$表示“经验分布”，它在样本点上的等概率分布，其余位置概率为0。用$p(y\mid x;\theta)$表示“选定参数$\theta$时，模型输入样本$x$时输出$y$的概率”，这就是“模型分布”。根据最大似然估计，要选择最好的$\theta$，只需最大化$\prod\limits_{i=1}^{n} p(y_i\mid x_i;\theta)$，也即最小化$-\sum\limits_{i=1}^{n}\log p(y_i\mid x_i;\theta)$。根据经验分布的定义，这可以写作$-\mathbb{E}_{x\sim \hat p_{\text{data}}}[\log p(y\mid x;\theta)]$，也即$x$在经验分布中采样时模型与标签吻合概率的对数的期望，也就是
+用$\hat p_{\text{data}}$表示“经验分布”，它在样本点上的等概率分布，其余位置概率为0。用$p(y\mid x;\theta)$表示“选定参数$\theta$时，模型输入样本$x$时输出$y$的概率”，这就是“模型分布”。根据最大似然估计，要选择最好的$\theta$，只需最大化$\prod\limits_{i=1}^{n} p(y_i\mid x_i;\theta)$，也即最小化$-\sum\limits_{i\in [n]}\log p(y_i\mid x_i;\theta)$。根据经验分布的定义，这可以写作$-\mathbb{E}_{x\sim \hat p_{\text{data}}}[\log p(y\mid x;\theta)]$，也即$x$在经验分布中采样时模型与标签吻合概率的对数的期望，也就是
 $$
 -\sum\limits_{x,y}\hat p_{\text{data}}(x,y)\log p(y\mid x;\theta)
 $$
@@ -59,7 +59,7 @@ $$
 
 ### Loss Function
 
-给定一组$\theta$，对于样本$x_i$，记模型预测的结果$f(x_i;\theta)=\hat y_i$。根据最大似然估计，我们要最小化$J(\theta)=\|X\theta-y\|^2$。也就是最小化$\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)^2$。也就是最小化$\sum\limits_{i=1}^{n}\big(\hat y_i-y_i\big)^2$。
+给定一组$\theta$，对于样本$x_i$，记模型预测的结果$f(x_i;\theta)=\hat y_i$。根据最大似然估计，我们要最小化$J(\theta)=\|X\theta-y\|^2$。也就是最小化$\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)^2$。也就是最小化$\sum\limits_{i\in [n]}\big(\hat y_i-y_i\big)^2$。
 
 其中，$(\hat y_i-y_i)^2$这一项是对于单个样本的。机器学习里，称这个函数为“损失函数(loss function)”，记为
 $$
@@ -69,9 +69,9 @@ $$
 
 ### Gradient Descent
 
-计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
+计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
 $$
-\theta\ \leftarrow\ \theta-\alpha\sum\limits_{i=1}^{n}\big(x_i^\top\theta-y_i\big)x_i
+\theta\ \leftarrow\ \theta-\alpha\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)x_i
 $$
 其中$\alpha>0$，在机器学习里称为学习率(learning rate)。
 
@@ -144,13 +144,13 @@ $$
 $$
 L(\theta)=\prod\limits_{i=1}^{n}\dfrac{e^{y_ix_i^\top\theta}}{1+e^{x_i^\top \theta}}
 $$
-取对数得$\log L(\theta)=\sum\limits_{i=1}^{n}\left[y_ix_i^\top \theta-\log(1+e^{x_i^\top \theta})\right]$。令目标函数$J(\theta)=-\log L(\theta)$，这关于$\theta$是一个凸函数，可以用梯度下降来求最小值。
+取对数得$\log L(\theta)=\sum\limits_{i\in [n]}\left[y_ix_i^\top \theta-\log(1+e^{x_i^\top \theta})\right]$。令目标函数$J(\theta)=-\log L(\theta)$，这关于$\theta$是一个凸函数，可以用梯度下降来求最小值。
 
 > 计算可得，单个样本上的损失函数为$\ell(\hat y_i,y_i)=-\Big[y_i\log\hat y_i+(1-y_i)\log(1-\hat y_i)\Big]$。这恰好是单个样本上模型分布$(\hat y_i,1-\hat y_i)$相对于样本分布$(y_i,1-y_i)$的交叉熵。
 
-$\dfrac{\partial J}{\partial \theta_j}=-\sum\limits_{i=1}^{n}\left[y_i-\dfrac{e^{x_i^\top \theta}}{1+e^{x_i^\top \theta}}\right]x_{ij}=-\sum\limits_{i=1}^{n}(y_i-f(x_i;\theta))x_{ij}$，因此梯度下降的迭代式为
+$\dfrac{\partial J}{\partial \theta_j}=-\sum\limits_{i\in [n]}\left[y_i-\dfrac{e^{x_i^\top \theta}}{1+e^{x_i^\top \theta}}\right]x_{ij}=-\sum\limits_{i\in [n]}(y_i-f(x_i;\theta))x_{ij}$，因此梯度下降的迭代式为
 $$
-\theta\leftarrow\theta+\alpha\sum\limits_{i=1}^{n}(y_i-f(x_i;\theta))x_i
+\theta\leftarrow\theta+\alpha\sum\limits_{i\in [n]}(y_i-f(x_i;\theta))x_i
 $$
 
 这个迭代式同样可以应用随机梯度下降。
@@ -192,11 +192,11 @@ $\gamma$固定时，它确定了一个分类面$x^\top \gamma=0$。不妨假设�
 * 当$x_i^\top\gamma>0$时，预设要求$\tilde\beta(x_i)>\dfrac12$。如果$y_i=1$，也即$h(x_i;\gamma)=y_i$时，那么这个样本点为$L(\tilde\beta)$贡献$\tilde \beta(x_i)$，因为贡献越大越好，所以应该取$\tilde \beta(x_i)=1$；如果$y_i=0$，也即$h(x_i;\gamma)\neq y_i$时，则贡献$1-\tilde\beta(x_i)$，应该取$\tilde \beta(x_i)$趋向$1/2$；
 * 当$x_i^\top\gamma<0$时，预设要求$\tilde\beta(x_i)<\dfrac12$。如果$y_i=0$，也即$h(x_i;\gamma)=y_i$时，则贡献$1-\tilde \beta(x_i)$，应该取$\tilde \beta(x_i)=0$；如果$y_i=1$，也即$h(x_i;\gamma)\neq y_i$时，则贡献$\tilde\beta(x_i)$，应该取$\tilde \beta(x_i)$趋向$1/2$；
 
-由此可见，对于固定的$\gamma$，使得似然函数最大的$\tilde\beta$应该满足：对于每个$x_i$，$h(x_i;\gamma)=y_i$时取$\tilde\beta(x_i)=y_i$，贡献为1；$h(x_i;\gamma)\neq y_i$时取$\tilde\beta(x_i)=1/2$，贡献为$1/2$。因此，似然函数的最大值可以写作$\left(\dfrac{1}{2}\right)^{\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\gamma)\neq y_i]}$。
+由此可见，对于固定的$\gamma$，使得似然函数最大的$\tilde\beta$应该满足：对于每个$x_i$，$h(x_i;\gamma)=y_i$时取$\tilde\beta(x_i)=y_i$，贡献为1；$h(x_i;\gamma)\neq y_i$时取$\tilde\beta(x_i)=1/2$，贡献为$1/2$。因此，似然函数的最大值可以写作$\left(\dfrac{1}{2}\right)^{\sum\limits_{i\in [n]}\mathbb{1}[h(x_i;\gamma)\neq y_i]}$。
 
-接下来寻找最好的$\gamma$。要使得$\left(\dfrac{1}{2}\right)^{\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\gamma)\neq y_i]}$尽量大，就要让满足$h(x_i;\gamma)\neq y_i$的样本点尽量少。这就是最大似然估计的分析结果——模型的最好权重$\theta$应该让满足$h(x_i;\theta)=y_i$的样本点<u>个数</u>尽量多，也即让不满足的个数尽量少。目标函数是一个样本点上计数的函数：
+接下来寻找最好的$\gamma$。要使得$\left(\dfrac{1}{2}\right)^{\sum\limits_{i\in [n]}\mathbb{1}[h(x_i;\gamma)\neq y_i]}$尽量大，就要让满足$h(x_i;\gamma)\neq y_i$的样本点尽量少。这就是最大似然估计的分析结果——模型的最好权重$\theta$应该让满足$h(x_i;\theta)=y_i$的样本点<u>个数</u>尽量多，也即让不满足的个数尽量少。目标函数是一个样本点上计数的函数：
 $$
-J(\theta)=\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\theta)\neq y_i]
+J(\theta)=\sum\limits_{i\in [n]}\mathbb{1}[h(x_i;\theta)\neq y_i]
 $$
 对应单个样本上的损失函数就是
 $$
@@ -222,17 +222,17 @@ $$
 
 ### Multiclass Perceptron
 
-如果像上一节的感知机模型那样，关于$x$独立的要求模型预测占比最多的品种，也即“存在$\gamma_1,\cdots,\gamma_N$，使得$\arg\max\limits_{j}\beta_{A_j}(x)=\arg\max\limits_{j}x^\top\gamma_j$”，就会再次遇到目标函数不可求导的情况。令模型为$h(x;\theta^{(1)},\cdots,\theta^{(N)})=\arg\max\limits_{j}x^\top\theta^{(j)}$，这也称为“多分类感知机(multiclass perceptron)”。用相同方法做最大似然估计，得到的目标函数是$J(\theta)=\sum\limits_{i=1}^{n}\mathbb{1}[h(x_i;\theta^{(1)},\cdots,\theta^{(N)})\neq y_i]$。这同样对应0-1 loss，无法做梯度下降。
+如果像上一节的感知机模型那样，关于$x$独立的要求模型预测占比最多的品种，也即“存在$\gamma_1,\cdots,\gamma_N$，使得$\arg\max\limits_{j}\beta_{A_j}(x)=\arg\max\limits_{j}x^\top\gamma_j$”，就会再次遇到目标函数不可求导的情况。令模型为$h(x;\theta^{(1)},\cdots,\theta^{(N)})=\arg\max\limits_{j}x^\top\theta^{(j)}$，这也称为“多分类感知机(multiclass perceptron)”。用相同方法做最大似然估计，得到的目标函数是$J(\theta)=\sum\limits_{i\in [n]}\mathbb{1}[h(x_i;\theta^{(1)},\cdots,\theta^{(N)})\neq y_i]$。这同样对应0-1 loss，无法做梯度下降。
 
 ### Softmax Regression
 
-因此，我们再次转向逻辑回归那种“光滑”的模型。从对世界的预设出发推导：假设各品种满足正态分布$\mathcal{N}(\mu_1,\Sigma),\cdots,\mathcal{N}(\mu_N,\Sigma)$，这可以推出（必要不充分条件）$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$之间的比值为$\text{Num}_{A_1}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)\right), \cdots,\text{Num}_{A_N}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_N)^\top\Sigma^{-1}(x-\mu_N)\right)$（其中$\text{Num}_{A_j}$表示$A_j$品种的花的总数，是常数），也即$\exp\left(\mu_1^\top\Sigma^{-1}x+C_1\right),\cdots,\exp\left(\mu_N^\top\Sigma^{-1}x+C_N\right)$，$C_j$是常数。也就是说，我们可以令模型含有$N$个线性系数$\theta^{(1)},\cdots,\theta^{(N)}$，使得$\{e^{x^{\top}\theta^{(j)}}\}$的比例与$\{\beta_{A_j}(x)\}$的比例吻合。也即，对于任意$j\in [N]$，$\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i=1}^{N}e^{x^{\top}\theta^{(i)}}}=\dfrac{\beta_{A_j}(x)}{\sum\limits_{i=1}^{N}\beta_{A_i}(x)}=\beta_{A_j}(x)$。换言之，在这个预设下，下面这个模型就可以用来预测占比：
+因此，我们再次转向逻辑回归那种“光滑”的模型。从对世界的预设出发推导：假设各品种满足正态分布$\mathcal{N}(\mu_1,\Sigma),\cdots,\mathcal{N}(\mu_N,\Sigma)$，这可以推出（必要不充分条件）$\beta_{A_1}(x),\cdots,\beta_{A_N}(x)$之间的比值为$\text{Num}_{A_1}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_1)^\top\Sigma^{-1}(x-\mu_1)\right), \cdots,\text{Num}_{A_N}\cdot\exp\left(-\dfrac{1}{2}(x-\mu_N)^\top\Sigma^{-1}(x-\mu_N)\right)$（其中$\text{Num}_{A_j}$表示$A_j$品种的花的总数，是常数），也即$\exp\left(\mu_1^\top\Sigma^{-1}x+C_1\right),\cdots,\exp\left(\mu_N^\top\Sigma^{-1}x+C_N\right)$，$C_j$是常数。也就是说，我们可以令模型含有$N$个线性系数$\theta^{(1)},\cdots,\theta^{(N)}$，使得$\{e^{x^{\top}\theta^{(j)}}\}$的比例与$\{\beta_{A_j}(x)\}$的比例吻合。也即，对于任意$j\in [N]$，$\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i\in [N]}e^{x^{\top}\theta^{(i)}}}=\dfrac{\beta_{A_j}(x)}{\sum\limits_{i\in [N]}\beta_{A_i}(x)}=\beta_{A_j}(x)$。换言之，在这个预设下，下面这个模型就可以用来预测占比：
 $$
-f_j(x;\theta^{(1)},\cdots,\theta^{(N)})=\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i=1}^{N}e^{x^{\top}\theta^{(i)}}}
+f_j(x;\theta^{(1)},\cdots,\theta^{(N)})=\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i\in [N]}e^{x^{\top}\theta^{(i)}}}
 $$
 把$N$个$x^\top \theta^{(j)}$看作自变量，这给出了一个$N$元函数
 $$
-\text{softmax}_j(s_1,\cdots,s_N)=\dfrac{e^{s_j}}{\sum\limits_{i=1}^{N}e^{s_i}}
+\text{softmax}_j(s_1,\cdots,s_N)=\dfrac{e^{s_j}}{\sum\limits_{i\in [N]}e^{s_i}}
 $$
 Softmax的$N$个输出可以看作一个$N$元概率分布。
 
@@ -240,26 +240,26 @@ Softmax的$N$个输出可以看作一个$N$元概率分布。
 
 可以为softmax函数引入“温度(temperature)” $T$：
 $$
-\text{softmax}_j(s_1,\cdots,s_N;T)=\dfrac{e^{s_j/T}}{\sum\limits_{i=1}^{N}e^{s_i/T}}
+\text{softmax}_j(s_1,\cdots,s_N;T)=\dfrac{e^{s_j/T}}{\sum\limits_{i\in [N]}e^{s_i/T}}
 $$
 以$s_1=1,s_2=2,s_3=0.5,s_4=3,s_5=2.6,s_6=1.5$为例，可以看到$T$越小softmax变得越尖锐，$T\to 0$时退化成argmax：
 
 ![image-20261213223408357](../../../image/image-20261213223408357.png)
 
-Sigmoid函数可以看作softmax的特例：当$N=2$时，$\text{softmax}_1(s_1,s_2)=\dfrac{e^{s_1}}{e^{s_1}+e^{s_2}}=\dfrac{1}{1+e^{s_2-s_1}}=\sigma(s_1-s_2)$。而$\text{softmax}_1(s_1,s_2)$本质上是一个一元函数，因为softmax具有平移不变性：$\dfrac{e^{s_j+c}}{\sum\limits_{i=1}^{N}e^{s_i+c}}=\dfrac{e^c\cdot e^{s_j}}{e^c\sum\limits_{i=1}^{N}e^{s_i}}=\dfrac{e^{s_j}}{\sum\limits_{i=1}^{N}e^{s_i}}$。在这个意义下，可以写$\text{softmax}(s_1-s_2)=\sigma(s_1-s_2)$，也即$\text{softmax}(s)=\sigma(s)$。
+Sigmoid函数可以看作softmax的特例：当$N=2$时，$\text{softmax}_1(s_1,s_2)=\dfrac{e^{s_1}}{e^{s_1}+e^{s_2}}=\dfrac{1}{1+e^{s_2-s_1}}=\sigma(s_1-s_2)$。而$\text{softmax}_1(s_1,s_2)$本质上是一个一元函数，因为softmax具有平移不变性：$\dfrac{e^{s_j+c}}{\sum\limits_{i\in [N]}e^{s_i+c}}=\dfrac{e^c\cdot e^{s_j}}{e^c\sum\limits_{i\in [N]}e^{s_i}}=\dfrac{e^{s_j}}{\sum\limits_{i\in [N]}e^{s_i}}$。在这个意义下，可以写$\text{softmax}(s_1-s_2)=\sigma(s_1-s_2)$，也即$\text{softmax}(s)=\sigma(s)$。
 
-由此可见，“用softmax函数光滑化多分类感知机”其实是“用逻辑回归的sigmoid函数光滑化二分类感知机”的自然推广。使用$f_j(x;\theta^{(1)},\cdots,\theta^{(N)})=\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i=1}^{N}e^{x^{\top}\theta^{(i)}}}$做线性多分类问题也被称为“softmax回归”。
+由此可见，“用softmax函数光滑化多分类感知机”其实是“用逻辑回归的sigmoid函数光滑化二分类感知机”的自然推广。使用$f_j(x;\theta^{(1)},\cdots,\theta^{(N)})=\dfrac{e^{x^{\top}\theta^{(j)}}}{\sum\limits_{i\in [N]}e^{x^{\top}\theta^{(i)}}}$做线性多分类问题也被称为“softmax回归”。
 
-下面推导softmax回归的最大似然估计给出的目标函数。给定样本集$(x_i,y_i)$，似然函数为$L(\theta^{(1)},\cdots,\theta^{(N)})=\prod\limits_{i=1}^{n}\text{softmax}_{y_i}(x_i^\top \theta^{(1)},\cdots,x_i^\top \theta^{(N)})$。简写为$L(\theta)=\prod\limits_{i=1}^{n}f_{y_i}(x_i;\theta)$。目标函数就是它的负对数$J(\theta)=- \sum\limits_{i=1}^{n}\log f_{y_i}(x_i;\theta)$。这个函数可以求梯度：
+下面推导softmax回归的最大似然估计给出的目标函数。给定样本集$(x_i,y_i)$，似然函数为$L(\theta^{(1)},\cdots,\theta^{(N)})=\prod\limits_{i=1}^{n}\text{softmax}_{y_i}(x_i^\top \theta^{(1)},\cdots,x_i^\top \theta^{(N)})$。简写为$L(\theta)=\prod\limits_{i=1}^{n}f_{y_i}(x_i;\theta)$。目标函数就是它的负对数$J(\theta)=- \sum\limits_{i\in [n]}\log f_{y_i}(x_i;\theta)$。这个函数可以求梯度：
 
 $$
 \begin{aligned}
-\dfrac{\partial J(\theta)}{\partial\theta^{(u)}}&=-\sum\limits_{i=1}^{n}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log f_{y_i}(x_i;\theta)\right)\\
-&=-\sum\limits_{i=1}^{n}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log\text{softmax}_{y_i}(x_i^\top \theta^{(1)},\cdots,x_i^\top \theta^{(N)})\right)\\
-&=-\sum\limits_{i=1}^{n}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log\dfrac{e^{x_i^{\top}\theta^{(y_i)}}}{\sum\limits_{k=1}^{N}e^{x_i^{\top}\theta^{(k)}}}\right)\\
-&=-\sum\limits_{i=1}^{n}\dfrac{\partial }{\partial\theta^{(u)}}\left(x_i^\top\theta^{(y_i)}-\log\sum\limits_{k=1}^{N}e^{x_i^{\top}\theta^{(k)}}\right)\\
-&=-\sum\limits_{i=1}^{n}\left(\mathbb{1}[y_i=u]\cdot x_i-\dfrac{e^{x_i^{\top}\theta^{(u)}}}{\sum\limits_{k=1}^{N}e^{x_i^{\top}\theta^{(k)}}}\cdot x_i\right)\\
-&=\sum\limits_{i=1}^{n}\left(f_u(x_i;\theta)-\mathbb{1}[y_i=u]\right)x_i
+\dfrac{\partial J(\theta)}{\partial\theta^{(u)}}&=-\sum\limits_{i\in [n]}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log f_{y_i}(x_i;\theta)\right)\\
+&=-\sum\limits_{i\in [n]}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log\text{softmax}_{y_i}(x_i^\top \theta^{(1)},\cdots,x_i^\top \theta^{(N)})\right)\\
+&=-\sum\limits_{i\in [n]}\dfrac{\partial }{\partial\theta^{(u)}}\left(\log\dfrac{e^{x_i^{\top}\theta^{(y_i)}}}{\sum\limits_{k\in [N]}e^{x_i^{\top}\theta^{(k)}}}\right)\\
+&=-\sum\limits_{i\in [n]}\dfrac{\partial }{\partial\theta^{(u)}}\left(x_i^\top\theta^{(y_i)}-\log\sum\limits_{k\in [N]}e^{x_i^{\top}\theta^{(k)}}\right)\\
+&=-\sum\limits_{i\in [n]}\left(\mathbb{1}[y_i=u]\cdot x_i-\dfrac{e^{x_i^{\top}\theta^{(u)}}}{\sum\limits_{k\in [N]}e^{x_i^{\top}\theta^{(k)}}}\cdot x_i\right)\\
+&=\sum\limits_{i\in [n]}\left(f_u(x_i;\theta)-\mathbb{1}[y_i=u]\right)x_i
 \end{aligned}
 $$
 
@@ -267,7 +267,7 @@ $$
 
 梯度下降的表达式为：
 $$
-\theta^{(u)}\leftarrow\theta^{(u)}-\alpha\sum\limits_{i=1}^{n}\left(f_u(x_i;\theta)-\mathbb{1}[y_i=u]\right)x_i
+\theta^{(u)}\leftarrow\theta^{(u)}-\alpha\sum\limits_{i\in [n]}\left(f_u(x_i;\theta)-\mathbb{1}[y_i=u]\right)x_i
 $$
 
 ## Reference
