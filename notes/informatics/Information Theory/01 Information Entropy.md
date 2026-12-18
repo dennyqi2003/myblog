@@ -147,11 +147,9 @@ $$
 
 对于$D(p(x,y)||q(x,y))$，会出现$\log \dfrac{p(x,y)}{q(x,y)}$一项，根据条件概率可以展开为$\log \dfrac{p(x)p(y\mid x)}{q(x)q(y\mid x)}=\log \dfrac{p(x)}{q(x)}+\log \dfrac{p(y\mid x)}{q(y\mid x)}$。因此$D(p(x,y)||q(x,y))=D(p(x)||q(x))+D(p(y\mid x)||q(y\mid x))$。这是相对熵的链式法则。
 
-## 马尔可夫链
+## 数据处理不等式
 
-根据链式法则，三个随机变量的分布满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid x,y)$。假如我们发现分布可以进一步满足$p(x,y,z)=p(x)p(y\mid x)p(z\mid y)$，也即在$X,Y,Z$的联合分布中$Z$总是只依赖于$Y$而不依赖于$X$，就称这三个随机变量形成了马尔可夫链（超链接TODO，目前还没有）$X\to Y \to Z$。一个常见的情形是，$Z=f(Y)$，此时自然有$X \to Y \to f(Y)$。
-
-对于$X\to Y\to Z$，根据马尔可夫链定义有$p(x,z\mid y)=\dfrac{p(x,y,z)}{p(y)} =\dfrac{p(x)p(y\mid x)p(z\mid y)}{p(y)} =\dfrac{p(x,y)p(z\mid y)}{p(y)}=p(x\mid y)p(z\mid y)$。这个等式的直观是，在“$Y$的条件概率”意义下，马尔可夫链里$X,Z$是“独立”的。这意味着，如果$X\to Y\to Z$是马尔可夫链，那么$Z\to Y \to X$也是马尔可夫链。
+设$X,Y,Z$形成[马尔可夫链](/post/178git/#条件独立性)$X\to Y\to Z$，也即$p(z\mid x,y)=p(z\mid y)$，$Z$只通过$Y$依赖于$X$。一个常见的情形是$Z=f(Y)$，此时自然有$X\to Y\to f(Y)$。马尔可夫链的[条件独立性](/post/178git/#条件独立性)告诉我们，在给定$Y$的条件下$X,Z$是独立的：$p(x,z\mid y)=p(x\mid y)p(z\mid y)$。
 
 对于马尔可夫链$X\to Y \to Z$，成立
 $$

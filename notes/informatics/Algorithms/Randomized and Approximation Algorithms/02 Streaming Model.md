@@ -1,7 +1,7 @@
 [^Date]: 2024.12.17
 [^Title]: Streaming Model
-[^Tag]: Informatics, Algorithms, Modern Algorithms
-[^Order]: 1
+[^Tag]: Informatics, Algorithms, Randomized and Approximation Algorithms
+[^Order]: 2
 
 ## Streaming Model
 

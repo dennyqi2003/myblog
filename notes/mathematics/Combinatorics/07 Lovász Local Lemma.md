@@ -1,7 +1,7 @@
 [^Date]: 2023.05.17
 [^Title]: Lovász Local Lemma
-[^Tag]: Informatics, Algorithms, Modern Algorithms
-[^Order]: 4
+[^Tag]: Mathematics, Combinatorics
+[^Order]: 7
 
 ## 洛瓦兹局部引理
 

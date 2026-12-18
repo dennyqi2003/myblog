@@ -19,7 +19,7 @@
 
 > 如果$\varepsilon$太大，那么greedy策略与$\varepsilon$-greedy策略的转化会影响决策最优性；如果$\varepsilon$太小，那么采样的效率就会降低。所以实践中，我们需要调整参数$\varepsilon$来达到最好的效果。一个常见的办法是，在刚开始采样的时候设定较高$\varepsilon$的值，以提高效率；随后慢慢降低$\varepsilon$，以保证最优性。
 
-上面这种用“采样”来代替“建模”的方法，其实反映出统计学方法中的一个核心观念：要能做出好的决策，要么需要建立好的数学模型，要么需要充分的统计数据。关于如何高效地用采样代替建模，发展出了一个称为[随机近似](/post/315nvg/)(stochastic approximation)的学科。下一篇的TD-Learning要用到其中的[Robbins-Monro算法](/post/315nvg/#robbins-monro算法)，它也是机器学习中随机梯度下降的理论基础。
+上面这种用“采样”来代替“建模”的方法，其实反映出统计学方法中的一个核心观念：要能做出好的决策，要么需要建立好的数学模型，要么需要充分的统计数据。关于如何高效地用采样代替建模，发展出了一个称为[随机近似](/post/ru7yo9/)(stochastic approximation)的学科。下一篇的TD-Learning要用到其中的[Robbins-Monro算法](/post/ru7yo9/#robbins-monro算法)，它也是机器学习中随机梯度下降的理论基础。
 
 ## Reference
 

@@ -69,7 +69,7 @@ $$
 
 ### Gradient Descent
 
-计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/1wj7do/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
+计算可知，目标函数$J(\theta)$的Hessian矩阵$\nabla^2 J(\theta)=X^\top X\succeq 0$，可见$J(\theta)$是凸函数。因此我们可以用凸优化的方法来求$J(\theta)$的最小值点。[梯度下降](/post/4rooyq/#梯度下降)是最常见的凸优化算法。根据$\nabla J(\theta)=(X\theta-y)^\top X=\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)x_i$，梯度下降的迭代$\theta\ \leftarrow\ \theta-\alpha\nabla J(\theta)$在这里就是：
 $$
 \theta\ \leftarrow\ \theta-\alpha\sum\limits_{i\in [n]}\big(x_i^\top\theta-y_i\big)x_i
 $$
@@ -85,7 +85,7 @@ $$
 $$
 不过，如果每次只用一个样本点更新参数，硬件上的计算单元大部分时间都将在空转。此外，从数学上看用单个样本点的更新代替全批量的更新，相当于在曲面上选择了一个下降速度更慢的方向，此时学习率不能开得太大，不然难以收敛。而小的学习率也将意味着更慢的收敛速度。可见，这种在单个样本点上做的更新也不是最佳的方案。
 
-实践中，一个更优的方案是每次选取一个$n$个样本里一个小的子集(batch)，在这些样本上更新参数。这称为“小批量梯度下降(mini-batch gradient descent)”。每次的batch可以从$n$个样本里随机抽取，这称为“随机梯度下降(stochastic gradient descent, SGD)”。从数学上看，这是用一个“<u>带有噪声的</u>梯度方向”代替完全精确的梯度方向，这个下降方向虽然不是“下降最快”的方向，但只需要更小的计算代价，也总体保持下降趋势。在适当的条件下（例如步长逐渐减小），可以严格证明随机梯度下降仍然收敛到最优解，详见[随机近似](/post/315nvg/#随机梯度下降)一文。在实践中，相比于全批量梯度下降，这是达成训练效果所消耗资源更少的训练方法。
+实践中，一个更优的方案是每次选取一个$n$个样本里一个小的子集(batch)，在这些样本上更新参数。这称为“小批量梯度下降(mini-batch gradient descent)”。每次的batch可以从$n$个样本里随机抽取，这称为“随机梯度下降(stochastic gradient descent, SGD)”。从数学上看，这是用一个“<u>带有噪声的</u>梯度方向”代替完全精确的梯度方向，这个下降方向虽然不是“下降最快”的方向，但只需要更小的计算代价，也总体保持下降趋势。在适当的条件下（例如步长逐渐减小），可以严格证明随机梯度下降仍然收敛到最优解，详见[随机近似](/post/ru7yo9/#随机梯度下降)一文。在实践中，相比于全批量梯度下降，这是达成训练效果所消耗资源更少的训练方法。
 
 这些关于如何让梯度下降或其他最优化算法做得更好的研究一般称为“优化器(optimizer)”。我们之后还会讨论更多与优化器有关的内容（比如[Adam算法](/post/4h4f9z/#adam)）。
 

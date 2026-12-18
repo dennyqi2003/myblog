@@ -1,7 +1,7 @@
 [^Date]: 2025.11.08
 [^Title]: Multi-Armed Bandit
-[^Tag]: Informatics, Algorithms, Modern Algorithms
-[^Order]: 2
+[^Tag]: Informatics, Algorithms, Online Algorithms
+[^Order]: 7
 
 ## 问题描述
 

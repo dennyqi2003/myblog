@@ -1,7 +1,7 @@
 [^Date]: 2025.11.23
 [^Title]: Itô Calculus
-[^Tag]: Informatics, Algorithms, Modern Algorithms
-[^Order]: 8
+[^Tag]: Mathematics, Stochastic Processes
+[^Order]: 3
 
 ## Brownian Motion
 ### Wiener Process

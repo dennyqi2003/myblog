@@ -26,10 +26,10 @@ Mathematics
   Linear Algebra
   Measure Theory
   Probability Theory
+  Stochastic Processes
   Abstract Algebra
   Topology
   Combinatorics
-  Optimization
   Category Theory
   Geometry
   Dynamical Systems
@@ -48,8 +48,8 @@ Informatics
   Algorithms
     Classical Algorithms
     Online Algorithms
-    Approximation Algorithms
-    Modern Algorithms
+    Randomized and Approximation Algorithms
+    Optimization Methods
     Cryptography
     Data Structures
     Game Theory

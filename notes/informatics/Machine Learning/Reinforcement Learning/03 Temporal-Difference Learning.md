@@ -13,7 +13,7 @@ v_\pi(s)=\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]
 $$
 这称为贝尔曼期望方程(Bellman Expectation Equation)。经过这样的改写，我们就可以通过对随机变量$R,S'$做采样，来代替期望的计算，从而也就不再要求$p_\delta$是已知的。
 
-我们用[Robbins-Monro算法](/post/315nvg/#robbins-monro算法)来求解贝尔曼期望方程：令$g(v(s))=v(s)-\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]$，那么方程$g(v(s))=0$的解$v$就是状态值的准确值$v_\pi$。根据Robbins-Monro算法，我们需要对所有$s\in S$迭代$v_{t+1}(s)=v_t(s)-a_t\tilde g(v_t(s))$。其中，为了采样$\tilde g(v_t(s))$，需要在状态$s$采样两个随机变量$R ,S'$的值$r,s'$：$\tilde g(v(s))=v(s)-(r+\gamma\cdot v_\pi(s'))$。这样得到的迭代式为：$v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_\pi(s'_t))]$。但是这个迭代式右边出现了$v_\pi$，而这是未知量，导致我们无法用这个式子做求解。于是，人们把右边的$v_\pi$直接替换为了$v_t$，得到了这样一个迭代式：
+我们用[Robbins-Monro算法](/post/ru7yo9/#robbins-monro算法)来求解贝尔曼期望方程：令$g(v(s))=v(s)-\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]$，那么方程$g(v(s))=0$的解$v$就是状态值的准确值$v_\pi$。根据Robbins-Monro算法，我们需要对所有$s\in S$迭代$v_{t+1}(s)=v_t(s)-a_t\tilde g(v_t(s))$。其中，为了采样$\tilde g(v_t(s))$，需要在状态$s$采样两个随机变量$R ,S'$的值$r,s'$：$\tilde g(v(s))=v(s)-(r+\gamma\cdot v_\pi(s'))$。这样得到的迭代式为：$v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_\pi(s'_t))]$。但是这个迭代式右边出现了$v_\pi$，而这是未知量，导致我们无法用这个式子做求解。于是，人们把右边的$v_\pi$直接替换为了$v_t$，得到了这样一个迭代式：
 $$
 v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_t(s'_t))]
 $$

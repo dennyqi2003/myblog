@@ -1,7 +1,7 @@
 [^Date]: 2024.01.09
 [^Title]: Martingale
-[^Tag]: Mathematics, Probability Theory
-[^Order]: 6
+[^Tag]: Mathematics, Stochastic Processes
+[^Order]: 2
 
 ## 条件期望
 
