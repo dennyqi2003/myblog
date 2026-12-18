@@ -19,8 +19,13 @@ $$
 
 其中$g$为激活函数，它为模型引入非线性，通常取$\tanh(x)=\dfrac{e^{x}-e^{-x}}{e^x+e^{-x}}$。$W_x$可以看作embedding。$W_h$是RNN中的一个关键设计，它可以看作对历史信息的一种控制与筛选机制。例如，当$W_h$取单位矩阵$I$时，历史信息$W_x x_1,W_x x_2,\cdots$只会做简单累加；当$W_h=0$时，模型会直接遗忘所有历史信息；当$W_h=0.9I$时，模型会以等比数列的方式对历史信息做权重衰减；等等。
 
-为了做预测，再引入一个待学习参数$W_y\in\mathbb{R}^{K\times n}$用来做预测。在预测$s_t$的next symbol时，令$F_t=W_yh_t$，它是一个$K$维向量，把它看作一个打分表，做softmax预测概率：
+为了做预测，再引入一个待学习参数$W_y\in\mathbb{R}^{K\times n}$用来做预测。在预测$s_t$的next symbol时，令
 
+$$
+F_t=W_yh_t
+$$
+
+这是一个$K$维向量，把它看作一个打分表，做softmax预测概率：
 $$
 P(s_{t+1}\mid s_{1},\cdots,s_t)=\text{softmax}_{s_{t+1}}(F_t) =\frac{e^{F_{t}^{(s_{t+1})}}}{\sum\limits_{v\in\mathcal V} e^{F_{t}^{(v)}}}
 $$
@@ -51,108 +56,75 @@ J(\theta)&=-\log L(\theta)\\
 $$
 令$\ell_t=\log\sum\limits_{v\in\mathcal V}e^{F_t^{(v)}}-F_t^{(s_{t+1})}$，则$J(\theta)=\sum\limits_{t=1}^{T-1}\ell_t$。根据梯度下降的迭代公式$\theta\leftarrow\theta-\eta\dfrac{\partial J}{\partial\theta}$，我们要计算梯度$\dfrac{\partial J}{\partial\theta}$。为此只需计算$\dfrac{\partial\ell_t}{\partial\theta}$。根据$\theta=(W_h,W_x,b,W_y)$，分四部分来计算。
 
-首先计算$\dfrac{\partial\ell_t}{\partial W_y}$。记$W_y$的第$v$行为$(W_y^{(v)})^\top$。根据$F_t=W_yh_t$，有$F_t^{(v)}=(W_y^{(v)})^\top h_t$。由链式法则$\dfrac{\partial\ell_t}{\partial W_y^{(v)}}
-=\dfrac{\partial\ell_t}{\partial F_t^{(v)}}\dfrac{\partial F_t^{(v)}}{\partial W_y^{(v)}}
-=\dfrac{\partial\left(\log\sum\limits_{u\in\mathcal V}e^{F_t^{(u)}}-F_t^{(s_{t+1})}\right)}{\partial F_t^{(v)}}\cdot\frac{\partial\left((W_y^{(v)})^\top h_t\right)}{\partial W_y^{(v)}}
-=\left(\dfrac{e^{F_t^{(v)}}}{\sum\limits_{u\in\mathcal V}e^{F_t^{(u)}}}-\mathbb 1[v=s_{t+1}]\right)h_t
-=\left(\text{softmax}_v(F_t)-\mathbb 1[v=s_{t+1}]\right)h_t$。令$r_t\in\mathbb R^K$，满足$r_t^{(v)}=\text{softmax}_v(F_t)-\mathbb 1[v=s_{t+1}]$，得到$\dfrac{\partial\ell_t}{\partial W_y}=r_th_t^\top$。
-
-
-
-
-
-由于$W_y$只通过各个时刻的$F_t$影响$J$，根据链式法则，先计算$\ell_t$对$F_t$的偏导。对于任意一个$v\in\mathcal V$，有
+首先计算$\dfrac{\partial\ell_t}{\partial W_y}$。记$W_y$的第$v$行为$(W_y^{(v)})^\top$。根据$F_t=W_yh_t$，有$F_t^{(v)}=(W_y^{(v)})^\top h_t$。由链式法则
 $$
 \begin{aligned}
-\frac{\partial\ell_t}{\partial F_{t,v}}
-&=\frac{\partial}{\partial F_{t,v}}\left(\log\sum_{u\in\mathcal V}e^{F_{t,u}}-F_{t,s_{t+1}}\right)\\
-&=\frac{e^{F_{t,v}}}{\sum\limits_{u\in\mathcal V}e^{F_{t,u}}}-\mathbb 1[v=s_{t+1}]\\
-&=\text{softmax}_v(F_t)-\mathbb 1[v=s_{t+1}]
+\frac{\partial\ell_t}{\partial W_y^{(v)}}
+&=\frac{\partial\ell_t}{\partial F_t^{(v)}}\frac{\partial F_t^{(v)}}{\partial W_y^{(v)}}\\
+&=\frac{\partial\left(\log\sum\limits_{u\in\mathcal V}e^{F_t^{(u)}}-F_t^{(s_{t+1})}\right)}{\partial F_t^{(v)}}\cdot\frac{\partial\left((W_y^{(v)})^\top h_t\right)}{\partial W_y^{(v)}}\\
+&=\left(\frac{e^{F_t^{(v)}}}{\sum\limits_{u\in\mathcal V}e^{F_t^{(u)}}}-\mathbb 1[v=s_{t+1}]\right)h_t\\
+&=\left(\text{softmax}_v(F_t)-\mathbb 1[v=s_{t+1}]\right)h_t
 \end{aligned}
 $$
-可见，和逻辑回归一样，损失对打分的偏导就是“预测值减去真实值”。记$e_t=\dfrac{\partial\ell_t}{\partial F_t}\in\mathbb R^K$。由于$F_{t,v}=\sum\limits_{j=1}^n W_{y,vj}h_{t,j}$，根据链式法则，
+令$r_t\in\mathbb R^K$，满足$r_t^{(v)}=\text{softmax}_v(F_t)-\mathbb 1[v=s_{t+1}]$，得到
+$$
+\frac{\partial\ell_t}{\partial W_y}=r_th_t^\top
+$$
+下面计算$\dfrac{\partial\ell_t}{\partial W_h}$。$\ell_t$是关于$F_t$的函数，$F_t$是关于$W_h$和$h_t$的函数。其中$h_t=g(z_t)$，$z_t=W_hh_{t-1}+W_xx_t+b$。这是一个递推式，$h_{t-1}$可以继续展开为$g(z_{t-1})$，依次类推。因此，$\ell_t$对$W_h$需要本质上需要先把表达式展开到$h_1$。为了方便书写，暂时把每一层的$W_h$看作$t$个不同的矩阵$W_h^{[1]},\cdots,W_h^{[t]}$，其中$z_k=W_h^{[k]}h_{k-1}+W_xx_k+b$。根据链式法则
+
+$$
+\dfrac{\partial\ell_t}{\partial W_h}
+=\sum\limits_{k=1}^t\dfrac{\partial\ell_t}{\partial W_h^{[k]}}
+$$
+
+$\ell_t$对$W_h^{[k]}$求导时，只需把$\ell_t$展开到第$k$层，也即$\ell_t=(\cdots g(\cdots g(z_k)))$，$z_k=W_h^{[k]}h_{k-1}+W_xx_k+b$。那么，$\dfrac{\partial\ell_t}{\partial W_h^{[k]}}
+=\dfrac{\partial\ell_t}{\partial z_k}\dfrac{\partial z_k}{\partial W_h^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}h_{k-1}^\top$。令$\delta_{t,k}=\dfrac{\partial\ell_t}{\partial z_k}\in\mathbb R^n$，则$\dfrac{\partial\ell_t}{\partial W_h}=\sum\limits_{k=1}^t\delta_{t,k}h_{k-1}^\top$。
+
+下面计算$\delta_{t,k}$：
+
+对于第$t$层，也即$k=t$时，有$\delta_{t,t}
+=\dfrac{\partial\ell_t}{\partial z_t}=\dfrac{\partial\ell_t}{\partial F_t}\dfrac{\partial F_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_t}=g'(z_t)\cdot(W_y^\top r_t)$。
+
+对于第$t-1$层，也即$k=t-1$时，$\delta_{t,t-1}
+=\dfrac{\partial\ell_t}{\partial z_{t-1}}
+=\dfrac{\partial\ell_t}{\partial z_t}\dfrac{\partial z_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_{t-1}}
+=g'(z_{t-1})\cdot\left((W_h^{[t]})^\top\delta_{t,t}\right)
+=g'(z_{t-1})\cdot(W_h^\top\delta_{t,t})$。
+
+对于第$t-2$层，也即$k=t-2$时，$\delta_{t,t-2}=\dfrac{\partial\ell_t}{\partial z_{t-2}}=\dfrac{\partial\ell_t}{\partial z_{t-1}}\dfrac{\partial z_{t-1}}{\partial h_{t-2}}\dfrac{\partial h_{t-2}}{\partial z_{t-2}}=g'(z_{t-2})\cdot\left((W_h^{[t-1]})^\top\delta_{t,t-1}\right)=g'(z_{t-2})\cdot(W_h^\top\delta_{t,t-1})$。
+
+以此类推会发现，求导的结果也是一个递推式，第$k$层$\delta_{t,k}$总是可以复用$\delta_{t,k+1}$层求导的结果：
+$$
+\delta_{t,k}=g'(z_k)\cdot(W_h^\top\delta_{t,k+1})
+$$
+这和MLP的反向传播的计算原理是一样的：MLP是在不同的层之间传播（横向），RNN是在同一个层关于时间$t$的迭代之间传播（纵向）。所以把RNN里这种计算梯度方式称为“关于时间的反向传播(back-propagation through time, BPTT)”。换言之，如果把RNN沿着时间展开，它就等效于一个$T$层的前馈神经网络（其实我们在计算梯度时就用到了这种等效）。从这个视角看，RNN相当于一种“参数共享”的多层神经网络，且网络深度$T$可以在test-time时灵活变化。这是“recurrent”架构（或“loop”架构）的特点，“recurrent GNN”、“looped transformer”都有这样的特点，训练时都需要做关于时间的反向传播。
+
+下面计算$\dfrac{\partial\ell_t}{\partial W_x}$。和$W_h$一样，$W_x$也需要展开到最后一层。不过这里可以复用上面算出来的$\delta$：$\dfrac{\partial\ell_t}{\partial W_x^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}\dfrac{\partial z_k}{\partial W_x^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}x_k^\top=\delta_{t,k}x_k^\top$。因此$\dfrac{\partial\ell_t}{\partial W_x}=\sum\limits_{k=1}^t\delta_{t,k}x_k^\top$。
+
+最后计算$\dfrac{\partial\ell_t}{\partial b}$。同理，有$\dfrac{\partial\ell_t}{\partial b^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}\dfrac{\partial z_k}{\partial b^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}=\delta_{t,k}$。因此$\dfrac{\partial\ell_t}{\partial b}=\sum\limits_{k=1}^t\delta_{t,k}$。
+
+综上所述
+
 $$
 \begin{aligned}
-\frac{\partial J}{\partial W_{y,vj}}
-&=\sum_{t=1}^{T-1}\frac{\partial\ell_t}{\partial F_{t,v}}\frac{\partial F_{t,v}}{\partial W_{y,vj}}\\
-&=\sum_{t=1}^{T-1}e_{t,v}h_{t,j}
+\dfrac{\partial J}{\partial W_y}&=\sum\limits_{t<T}r_th_t^\top\\
+\dfrac{\partial J}{\partial W_h}&=\sum\limits_{t<T}\sum\limits_{k\in[t]}\delta_{t,k}h_{k-1}^\top\\
+\dfrac{\partial J}{\partial W_x}&=\sum\limits_{t<T}\sum\limits_{k\in[t]}\delta_{t,k}x_k^\top\\
+\dfrac{\partial J}{\partial b}&=\sum\limits_{t<T}\sum\limits_{k\in[t]}\delta_{t,k}
 \end{aligned}
 $$
-写成矩阵的形式就是
-$$
-\frac{\partial J}{\partial W_y}=\sum_{t=1}^{T-1}e_th_t^\top
-$$
-下面来计算$J$对$W_h,W_x,b$的偏导。令$z_t=W_hh_{t-1}+W_xx_t+b$，则$h_t=g(z_t)$。这里的求导比刚才稍微复杂一些。刚才的$F_t$只影响第$t$个时刻的损失$\ell_t$，而$z_t$除了通过$h_t$影响$\ell_t$之外，还会通过$h_t$影响$z_{t+1}$，进而影响$\ell_{t+1}$，以此类推。换言之，<u>第$t$个时刻的隐状态会影响从第$t$个时刻开始的所有损失</u>。
 
-我们先来看最后两个时刻。记$\delta_t=\dfrac{\partial J}{\partial z_t}\in\mathbb R^n$。对于最后一个时刻$T-1$，由于$z_{T-1}$只影响$\ell_{T-1}$，根据链式法则，
-$$
-\begin{aligned}
-\delta_{T-1,j}
-&=\frac{\partial\ell_{T-1}}{\partial z_{T-1,j}}\\
-&=\sum_{v\in\mathcal V}
-\frac{\partial\ell_{T-1}}{\partial F_{T-1,v}}
-\frac{\partial F_{T-1,v}}{\partial h_{T-1,j}}
-\frac{\partial h_{T-1,j}}{\partial z_{T-1,j}}\\
-&=\sum_{v\in\mathcal V}e_{T-1,v}W_{y,vj}g'(z_{T-1,j})\\
-&=g'(z_{T-1,j})\sum_{v\in\mathcal V}W_{y,vj}e_{T-1,v}
-\end{aligned}
-$$
-写成向量的形式就是
-$$
-\delta_{T-1}=g'(z_{T-1})\odot(W_y^\top e_{T-1})
-$$
-其中$\odot$表示两个向量逐元素相乘。
+其中，$\delta_{t,1},\cdots,\delta_{t,t}$只需计算一次。
 
-对于倒数第二个时刻$T-2$，$z_{T-2}$通过两条路径影响$J$。一条是$z_{T-2}\to h_{T-2}\to F_{T-2}\to\ell_{T-2}$，另一条是$z_{T-2}\to h_{T-2}\to z_{T-1}\to h_{T-1}\to F_{T-1}\to\ell_{T-1}$。根据链式法则，
-$$
-\begin{aligned}
-\delta_{T-2,j}
-&=\frac{\partial\ell_{T-2}}{\partial z_{T-2,j}}+\frac{\partial\ell_{T-1}}{\partial z_{T-2,j}}\\
-&=g'(z_{T-2,j})\sum_{v\in\mathcal V}W_{y,vj}e_{T-2,v}\\
-&\quad+\sum_{k=1}^n
-\frac{\partial\ell_{T-1}}{\partial z_{T-1,k}}
-\frac{\partial z_{T-1,k}}{\partial h_{T-2,j}}
-\frac{\partial h_{T-2,j}}{\partial z_{T-2,j}}
-\end{aligned}
-$$
-注意到，$\dfrac{\partial\ell_{T-1}}{\partial z_{T-1,k}}=\delta_{T-1,k}$是我们刚才已经算过的结果。而$z_{T-1,k}=\sum\limits_{j=1}^nW_{h,kj}h_{T-2,j}+\sum\limits_{j=1}^pW_{x,kj}x_{T-1,j}+b_k$，因此$\dfrac{\partial z_{T-1,k}}{\partial h_{T-2,j}}=W_{h,kj}$。代入上式，得到
-$$
-\delta_{T-2,j}=g'(z_{T-2,j})\left(\sum_{v\in\mathcal V}W_{y,vj}e_{T-2,v}+\sum_{k=1}^nW_{h,kj}\delta_{T-1,k}\right)
-$$
-写成向量的形式就是
-$$
-\delta_{T-2}=g'(z_{T-2})\odot(W_y^\top e_{T-2}+W_h^\top\delta_{T-1})
-$$
-把上面的计算推广到更早的各个时刻，会发现求导的链式法则给出了一个递推式：
-$$
-\boxed{\delta_t=g'(z_t)\odot(W_y^\top e_t+W_h^\top\delta_{t+1})}
-$$
-其中令$\delta_T=0$。这个递推式的含义很直观。$W_y^\top e_t$来自当前时刻的预测误差，而$W_h^\top\delta_{t+1}$来自未来所有时刻的预测误差。在计算第$t$个时刻的梯度时，我们可以直接复用第$t+1$个时刻计算出来的$\delta_{t+1}$，因为其中已经包含了第$t+1,t+2,\cdots,T-1$个时刻的损失对$z_{t+1}$的全部导数。
+## Long-Range Dependencies
 
-现在有了各个时刻的$\delta_t$，就可以计算$J$对$W_h,W_x,b$的偏导了。以$W_h$为例，注意到$W_h$在每一个时刻都参与了$z_t$的计算。我们可以暂时把不同时刻的$W_h$看作不同的参数$W_h^{[1]},\cdots,W_h^{[T-1]}$，那么
-$$
-\frac{\partial J}{\partial W_{h,jk}^{[t]}}
-=\frac{\partial J}{\partial z_{t,j}}\frac{\partial z_{t,j}}{\partial W_{h,jk}^{[t]}}
-=\delta_{t,j}h_{t-1,k}
-$$
-而实际上$W_h^{[1]}=\cdots=W_h^{[T-1]}=W_h$，根据链式法则，
-$$
-\frac{\partial J}{\partial W_{h,jk}}
-=\sum_{t=1}^{T-1}\frac{\partial J}{\partial W_{h,jk}^{[t]}}
-=\sum_{t=1}^{T-1}\delta_{t,j}h_{t-1,k}
-$$
-同理可以计算$J$对$W_x$和$b$的偏导。综上，我们应该用如下迭代式来做梯度下降：
-$$
-\begin{aligned}
-W_y&\leftarrow W_y-\eta\sum_{t=1}^{T-1}e_th_t^\top\\
-W_h&\leftarrow W_h-\eta\sum_{t=1}^{T-1}\delta_th_{t-1}^\top\\
-W_x&\leftarrow W_x-\eta\sum_{t=1}^{T-1}\delta_tx_t^\top\\
-b&\leftarrow b-\eta\sum_{t=1}^{T-1}\delta_t
-\end{aligned}
-$$
-可见，RNN的反向传播与MLP的反向传播非常相似。在MLP里，我们从最后一层开始逐层往前计算梯度，而在RNN里，我们从最后一个时刻开始逐个时刻往前计算梯度。这就是“随时间反向传播(back-propagation through time, BPTT)”。
+## Long Short-Term Memory
 
-实际上，如果把RNN沿着时间展开，就会发现它可以看作一个很深的前馈神经网络。只不过每一层除了接受上一层的输出$h_{t-1}$以外，还会额外接受一个输入$x_t$，并且每一层都会独立做一次预测。更重要的是，所有层共用同一组参数，因此在更新参数时，要把所有层对这组参数的梯度贡献加起来。
+## Gated Recurrent Unit
+
+## Bidirectional RNN
+
+[TODO]
 
 ## Reference
 
