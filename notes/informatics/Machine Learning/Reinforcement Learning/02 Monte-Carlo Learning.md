@@ -19,45 +19,7 @@
 
 > 如果$\varepsilon$太大，那么greedy策略与$\varepsilon$-greedy策略的转化会影响决策最优性；如果$\varepsilon$太小，那么采样的效率就会降低。所以实践中，我们需要调整参数$\varepsilon$来达到最好的效果。一个常见的办法是，在刚开始采样的时候设定较高$\varepsilon$的值，以提高效率；随后慢慢降低$\varepsilon$，以保证最优性。
 
-## Stochastic Approximation
-
-上面这种用“采样”来代替“建模”的方法，其实反映出统计学方法中的一个核心观念：要能做出好的决策，要么需要建立好的数学模型，要么需要充分的统计数据。关于如何高效地用采样代替建模，发展出了一个称为随机近似(stochastic approximation)的学科。让我们初步讨论一下这门学科。
-
-随机近似中最基本的问题是，给定一个随机变量$X$，当我并不事先清楚$X$的概率分布时，如何求出$X$的期望？蒙特卡洛方法的做法是，对$X$做$N$次采样$\{x_i\}$，根据大数定律可知当$N$足够大时$\dfrac{1}{N}\sum\limits_{i=1}^{n}x_i$就“逼近”$\mathbb{E} [X]$（这里的“逼近”的严格表述就是概率论中的随机过程的收敛性，根据“依概率收敛”和“almost surely收敛”分为弱大数定理和强大数定理）。我们可以对这个方法做一些小的调整：令$w_{k+1}=\dfrac{1}{k}\sum\limits_{i=1}^{k}x_i$，那么序列$\{w_{k}\}$就可以可视化地展示出平均值是如何逼近期望的。而显然，$w_k$可以这样递推地计算：$w_{k+1}=\dfrac{(k-1)w_k+x_{k}}{k}$。整理一下，写作：
-$$
-w_{k+1}=w_k-\dfrac{1}{k}(w_k-x_k)
-$$
-可见，$w_{k+1}$与$w_{k}$之间只相差一个修正项$-\dfrac{1}{k}(w_k-x_k)$，这个修正项正比于新的一次采样结果$x_k$与上一次的平均值$w_k$的差，再乘上一个反比于步数$k$的系数。
-
-### Robins-Monro Algorithm
-
-我们来推广一下上面这个问题。上面的问题其实等价于求解关于$w$的方程$w-\mathbb{E}[X]=0$。也即$\mathbb{E}[w-X]=0$。令$g(w)=\mathbb{E}[w-X]$，我们就是要近似求解方程$g(w)=0$的根。然而，我们并不提前清楚$g$这个函数的解析式，甚至也不能把$g$看作一个能够返回准确值的黑盒：对于任意$w_0$，我们并不知道$g(w_0)$的准确值。但是对于任意$w_0$，我们可以用“采样”的方法来获取$g(w_0)$的一个近似值。 例如，对于给定的$w_0$，我们可以对$X$进行一次采样得到$x_0$，然后把$\tilde g(w_0)=w_0-x_0$看作$g(w_0)$的近似值，这个近似值与准确值之间实际上有偏差$g(w_0)-\tilde g(w_0)=x_0-\mathbb{E}[X]$。
-
-所以我们可以这样描述推广后的问题：要尽量准确地求解方程$g(w)=0$的根，其中$g$的表达式是未知的，并且对于第$k$次采样，输入$w_k$我们能获得$\tilde g(w_k)$，它满足$\tilde g(w_k)-g(w_k)=\eta_k$，$\eta_k$是第$k$次采样的噪声(noise)。
-
-上一节的例子告诉我们，当$g$的真实表达式为$g(w)=\mathbb{E}[w-X]$时，我们可以用下面这个迭代算法逼近$g$的根：$w_{k+1}=w_k-\dfrac{1}{k}\tilde g(w_k)$。大数定律保证了这个算法的正确性。
-
-随机近似中有一个奠基性的算法，称为Robbins-Monro(RM)算法。它说我们可以用下面的迭代算法来求$g$的根：
-$$
-w_{k+1}=w_k-a_k\tilde g(w_k)
-$$
-只要满足下面三个条件，上面这个递推式中$w_k$就会（almost surely）收敛到$g$的根：
-
-- 存在常数$c_1,c_2$，使得$\forall w,0<c_1\leq \nabla_w g(w)\leq c_2$；
-- $\sum\limits_{i=1}^{\infty}a_i=\infty$且$\sum\limits_{i=1}^{\infty}a_i^2<\infty$；
-- $\mathbb{E}[\eta_k\mid \mathcal{H}_k]=0$且$\mathbb{E}[\eta_k^2\mid \mathcal{H}_k]<\infty$；其中，$\eta_k=\tilde g(w_k)-g(w_k)$，$\mathcal{H}_k:=\{w_k,w_{k-1},\cdots\}$
-
-### Stochastic Gradient Descent
-
-我们来看RM算法的一个应用，称为随机梯度下降，这个算法在机器学习中有广泛应用。
-
-我们的问题是：要求函数$J(w)$的最小值，其中这个函数$J(w)$可以写成$J(w)=\mathbb{E}[f(w,X)]$的形式。
-
-普通的梯度下降的做法是：做迭代$w_{k+1}=w_k-\alpha_k\nabla _w J(w)$。这要求我们能够求出$\nabla_w J(w)$，也就是求出$\nabla _w\mathbb{E}[f(w,X)]=\mathbb{E}[\nabla_w f(w,X)]$。
-
-我们可以用蒙特卡洛的“采样”代替“求期望”的方法，把上面这个算法改为$w_{k+1}=w_k-\alpha_k\cdot \dfrac{1}{N} \sum\limits_{i=1}^{n}\nabla_w f(w_k,x_i)$。这就称为Batch Gradient descent算法，其中$N$就称为batch的大小。
-
-现在，我们可以用RM算法来改进Batch Gradient Descent。要求$J(w)$的最小值，通常的做法就是解方程$\nabla _w J(w)=0$。所以RM算法中的$g(w)$我们就用$\nabla_wJ(w)$，也就是$\mathbb{E}[\nabla_w f(w,X)]$来代替。根据RM算法，只要满足三个条件，递推式$w_{k+1}=w_k-\alpha_k \nabla_w f(w_k,x_k)$就会正确地收敛到$\nabla_w J(w)=0$的点上。因此，只要我们选取合适的步长$\alpha_k$使之满足RM算法的条件，同时函数$J$满足恰当的性质使得RM算法的条件成立，这样一个batch大小为$1$的迭代算法就已经能正确求出$J(w)$的最小值了。这就是随机梯度下降(stochastic gradient descent)算法。
+上面这种用“采样”来代替“建模”的方法，其实反映出统计学方法中的一个核心观念：要能做出好的决策，要么需要建立好的数学模型，要么需要充分的统计数据。关于如何高效地用采样代替建模，发展出了一个称为[随机近似](/post/315nvg/)(stochastic approximation)的学科。下一篇的TD-Learning要用到其中的[Robbins-Monro算法](/post/315nvg/#robbins-monro算法)，它也是机器学习中随机梯度下降的理论基础。
 
 ## Reference
 

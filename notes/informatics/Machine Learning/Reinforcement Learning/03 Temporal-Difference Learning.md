@@ -13,7 +13,7 @@ v_\pi(s)=\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]
 $$
 这称为贝尔曼期望方程(Bellman Expectation Equation)。经过这样的改写，我们就可以通过对随机变量$R,S'$做采样，来代替期望的计算，从而也就不再要求$p_\delta$是已知的。
 
-我们用上一文中的Robbins-Monro算法来求解贝尔曼期望方程：令$g(v(s))=v(s)-\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]$，那么方程$g(v(s))=0$的解$v$就是状态值的准确值$v_\pi$。根据Robbins-Monro算法，我们需要对所有$s\in S$迭代$v_{t+1}(s)=v_t(s)-a_t\tilde g(v_t(s))$。其中，为了采样$\tilde g(v_t(s))$，需要在状态$s$采样两个随机变量$R ,S'$的值$r,s'$：$\tilde g(v(s))=v(s)-(r+\gamma\cdot v_\pi(s'))$。这样得到的迭代式为：$v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_\pi(s'_t))]$。但是这个迭代式右边出现了$v_\pi$，而这是未知量，导致我们无法用这个式子做求解。于是，人们把右边的$v_\pi$直接替换为了$v_t$，得到了这样一个迭代式：
+我们用[Robbins-Monro算法](/post/315nvg/#robbins-monro算法)来求解贝尔曼期望方程：令$g(v(s))=v(s)-\mathbb{E}[R+\gamma\cdot v_\pi(S')\mid s]$，那么方程$g(v(s))=0$的解$v$就是状态值的准确值$v_\pi$。根据Robbins-Monro算法，我们需要对所有$s\in S$迭代$v_{t+1}(s)=v_t(s)-a_t\tilde g(v_t(s))$。其中，为了采样$\tilde g(v_t(s))$，需要在状态$s$采样两个随机变量$R ,S'$的值$r,s'$：$\tilde g(v(s))=v(s)-(r+\gamma\cdot v_\pi(s'))$。这样得到的迭代式为：$v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_\pi(s'_t))]$。但是这个迭代式右边出现了$v_\pi$，而这是未知量，导致我们无法用这个式子做求解。于是，人们把右边的$v_\pi$直接替换为了$v_t$，得到了这样一个迭代式：
 $$
 v_{t+1}(s)=v_t(s)-a_t\cdot[v_t(s)-(r_t+\gamma\cdot v_t(s'_t))]
 $$
@@ -80,9 +80,9 @@ $$
 
 ## Q-Learning
 
-到目前为止的TD-Learning算法，都是基于给定的策略$\pi$，用Robins-Monro算法求解贝尔曼方程。我们看到，通过把这样的算法和策略迭代结合起来，它就可以用来求解最优策略。
+到目前为止的TD-Learning算法，都是基于给定的策略$\pi$，用Robbins-Monro算法求解贝尔曼方程。我们看到，通过把这样的算法和策略迭代结合起来，它就可以用来求解最优策略。
 
-从另一方面看，如果可以用Robins-Monro算法直接求解贝尔曼最优化方程，那么我们不需要做策略迭代。因为我们已经证明了，假设我们已经求出各个“状态-动作对”上的动作值，那么取动作值最大的状态做转移就是最优策略。
+从另一方面看，如果可以用Robbins-Monro算法直接求解贝尔曼最优化方程，那么我们不需要做策略迭代。因为我们已经证明了，假设我们已经求出各个“状态-动作对”上的动作值，那么取动作值最大的状态做转移就是最优策略。
 
 我们证明，只要把SARSA算法的更新修改为下面的形式，就可以求出贝尔曼最优化方程的解$q$。这个算法称为Q-Learning：
 $$
@@ -144,7 +144,7 @@ $$
 $$
 J(w)=\mathbb{E}[(v_\pi(S)-\hat v(S,w))^2]
 $$
-定义了损失函数以后，“求解（实际上是拟合）”状态值函数的任务就转化为了最小化损失函数$J(w)$。这可以转化为求方程$\nabla _w J(w)=0$。注意，$J(w)$表达式中的$v_\pi$是未知的，所以这个方程也必须用Robins-Monro算法来求解：$w_{k+1}= w_k-a_k\tilde g(w_k)$，其中$\tilde g(w_k)$是对$\nabla_w J(w_k)$的近似。 我们做计算：$\nabla_w J(w)= \mathbb{E}[\nabla_w(v_\pi(S)-\hat v(S,w))^2]=-2\cdot \mathbb{E}[(v_\pi(S)-\hat v(S,w))\nabla_w\hat v(S,w)]$。因为$\hat v$的模型是已知的，随机变量$S$可以通过一次采样$s_t$得到，所以唯一困难之处在于估计$v_\pi(s_t)$。显然，我们不能用$\hat v(s_t,w_t)$来估计，不然迭代项会被减为$0$。一个常用的方法是用“TD-target” $r_{t+1}+\gamma \cdot\hat  v(s_{t+1},w_t)$来估计$v_\pi(s_t)$，这样得到迭代式：
+定义了损失函数以后，“求解（实际上是拟合）”状态值函数的任务就转化为了最小化损失函数$J(w)$。这可以转化为求方程$\nabla _w J(w)=0$。注意，$J(w)$表达式中的$v_\pi$是未知的，所以这个方程也必须用Robbins-Monro算法来求解：$w_{k+1}= w_k-a_k\tilde g(w_k)$，其中$\tilde g(w_k)$是对$\nabla_w J(w_k)$的近似。 我们做计算：$\nabla_w J(w)= \mathbb{E}[\nabla_w(v_\pi(S)-\hat v(S,w))^2]=-2\cdot \mathbb{E}[(v_\pi(S)-\hat v(S,w))\nabla_w\hat v(S,w)]$。因为$\hat v$的模型是已知的，随机变量$S$可以通过一次采样$s_t$得到，所以唯一困难之处在于估计$v_\pi(s_t)$。显然，我们不能用$\hat v(s_t,w_t)$来估计，不然迭代项会被减为$0$。一个常用的方法是用“TD-target” $r_{t+1}+\gamma \cdot\hat  v(s_{t+1},w_t)$来估计$v_\pi(s_t)$，这样得到迭代式：
 $$
 w_{k+1}=w_k+a_k\left[r_{t+1}+\gamma\cdot \hat v(s_{t+1},w_t)-\hat v(s_{t},w_t)\right]\nabla_w \hat v(s_t,w_t)
 $$
