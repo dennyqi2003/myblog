@@ -43,7 +43,7 @@ $h(a) := \begin{cases}  f(a), & \text{if} \, a \in \bigcup_{i=0}^{\infty} C_i \\
 
 所以，Schröder-Bernstein定理的证明思路其实很直观。我们每次从右侧用$g$映射一个像集到左侧，抠除像集得到的圆环用$f$映射到右侧（也是一个圆环）恰好得到一个双射。那么只需不断重复以上步骤，不断剥去圆环，证明双射。最后我们根据定义再证明余下部分可以由$g$形成双射即可。该过程可以用下图清晰地表示：
 
-![image-20250218225936949](https://blog-static.cnblogs.com/files/qixingzhi/schroder_bernstein.gif?t=1739898449&download=true)
+![image-20250218225936949](../../image/schroder_bernstein.gif)
 
 以上Schröder-Bernstein定理的证明本身就是构造性的。我们可以由此给出一个$[0,1]\to [0,1)$的双射。其中$f(x)=x/2,g(x)=x$。$C_0=[0,1]\setminus [0,1)=\{1\}$，$D_0=f(C_0)=\{1/2\}$，$A_1=[0,1),B_1=[0,1)\setminus\{1/2\}$，$C_1=\{1/2\}$，$D_1=\{1/4\}$，$A_2=[0,1)\setminus \{1/2\}$，$B_2=[0,1)\setminus\{1/4,1/2\}$，$C_2=\{1/4\},D_2=\{1/8\}$，……以此类推，$A^\ast = B^\ast = [0,1)\setminus\{1/2,1/4,\cdots,1/2^k,\cdots\}$，所以$h$可以构造如下：
 
