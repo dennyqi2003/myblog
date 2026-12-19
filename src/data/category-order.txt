@@ -26,7 +26,6 @@ Mathematics
   Linear Algebra
   Measure Theory
   Probability Theory
-  Stochastic Processes
   Abstract Algebra
   Topology
   Combinatorics

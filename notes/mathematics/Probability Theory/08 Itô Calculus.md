@@ -1,7 +1,7 @@
 [^Date]: 2025.11.23
 [^Title]: Itô Calculus
-[^Tag]: Mathematics, Stochastic Processes
-[^Order]: 3
+[^Tag]: Mathematics, Probability Theory
+[^Order]: 8
 
 ## Brownian Motion
 ### Wiener Process

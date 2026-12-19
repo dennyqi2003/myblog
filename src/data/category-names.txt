@@ -22,7 +22,6 @@ Mathematics = 数学
   Measure Theory = 测度论
   Abstract Algebra = 抽象代数
   Probability Theory = 概率论
-  Stochastic Processes = 随机过程
   Topology = 拓扑学
   Combinatorics = 组合数学
   Category Theory = 范畴论

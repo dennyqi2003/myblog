@@ -149,7 +149,7 @@ $$
 
 ## 数据处理不等式
 
-设$X,Y,Z$形成[马尔可夫链](/post/178git/#条件独立性)$X\to Y\to Z$，也即$p(z\mid x,y)=p(z\mid y)$，$Z$只通过$Y$依赖于$X$。一个常见的情形是$Z=f(Y)$，此时自然有$X\to Y\to f(Y)$。马尔可夫链的[条件独立性](/post/178git/#条件独立性)告诉我们，在给定$Y$的条件下$X,Z$是独立的：$p(x,z\mid y)=p(x\mid y)p(z\mid y)$。
+设$X,Y,Z$形成[马尔可夫链](/post/4k0e7c/#条件独立性)$X\to Y\to Z$，也即$p(z\mid x,y)=p(z\mid y)$，$Z$只通过$Y$依赖于$X$。一个常见的情形是$Z=f(Y)$，此时自然有$X\to Y\to f(Y)$。马尔可夫链的[条件独立性](/post/4k0e7c/#条件独立性)告诉我们，在给定$Y$的条件下$X,Z$是独立的：$p(x,z\mid y)=p(x\mid y)p(z\mid y)$。
 
 对于马尔可夫链$X\to Y \to Z$，成立
 $$
