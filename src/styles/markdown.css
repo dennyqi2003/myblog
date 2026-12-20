@@ -77,14 +77,15 @@
   font-size: 16px;
 }
 
-/* Links in an article: the red of inline code, a shade darker, with a faint
-   rule of the same red that turns solid on hover. */
+/* Links in an article: near-black, darker than the grey body text, with a
+   faint rule of the same colour that turns solid on hover. In dark mode the
+   counterpart is the brightest text colour. */
 :root {
-  --md-link: color-mix(in srgb, var(--code-inline-color) 78%, #000);
+  --md-link: #111111;
 }
 
 :root[data-theme='dark'] {
-  --md-link: color-mix(in srgb, var(--code-inline-color) 88%, #000);
+  --md-link: var(--text);
 }
 
 .markdown-body a {
