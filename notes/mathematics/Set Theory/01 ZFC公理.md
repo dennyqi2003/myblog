@@ -1,4 +1,4 @@
-[^Date]: 2026.12.18
+[^Date]: 2025.09.01
 [^Title]: ZFC公理
 [^Tag]: Mathematics, Set Theory
 [^Order]: 1
