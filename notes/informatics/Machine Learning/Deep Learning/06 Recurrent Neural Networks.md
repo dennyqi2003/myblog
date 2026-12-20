@@ -77,19 +77,13 @@ $$
 =\sum\limits_{k=1}^t\dfrac{\partial\ell_t}{\partial U^{[k]}}
 $$
 
-$\ell_t$对$U^{[k]}$求导时，只需把$\ell_t$展开到第$k$层，也即$\ell_t=(\cdots g(\cdots g(z_k)))$，$z_k=U^{[k]}h_{k-1}+Wx_k+b$。那么，$\dfrac{\partial\ell_t}{\partial U^{[k]}}
-=\dfrac{\partial\ell_t}{\partial z_k}\dfrac{\partial z_k}{\partial U^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}h_{k-1}^\top$。令$\delta_{t,k}=\dfrac{\partial\ell_t}{\partial z_k}\in\mathbb R^n$，则$\dfrac{\partial\ell_t}{\partial U}=\sum\limits_{k=1}^t\delta_{t,k}h_{k-1}^\top$。
+$\ell_t$对$U^{[k]}$求导时，只需把$\ell_t$展开到第$k$层，也即$\ell_t=(\cdots g(\cdots g(z_k)))$，$z_k=U^{[k]}h_{k-1}+Wx_k+b$。那么，$\dfrac{\partial\ell_t}{\partial U^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}\dfrac{\partial z_k}{\partial U^{[k]}}=\dfrac{\partial\ell_t}{\partial z_k}h_{k-1}^\top$。令$\delta_{t,k}=\dfrac{\partial\ell_t}{\partial z_k}\in\mathbb R^n$，则$\dfrac{\partial\ell_t}{\partial U}=\sum\limits_{k=1}^t\delta_{t,k}h_{k-1}^\top$。
 
 下面计算$\delta_{t,k}$：
 
-对于第$t$层，也即$k=t$时，有$\delta_{t,t}
-=\dfrac{\partial\ell_t}{\partial z_t}=\dfrac{\partial\ell_t}{\partial F_t}\dfrac{\partial F_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_t}=g'(z_t)\cdot(V^\top \varepsilon_t)$。
+对于第$t$层，也即$k=t$时，有$\delta_{t,t}=\dfrac{\partial\ell_t}{\partial z_t}=\dfrac{\partial\ell_t}{\partial F_t}\dfrac{\partial F_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_t}=g'(z_t)\cdot(V^\top \varepsilon_t)$。
 
-对于第$t-1$层，也即$k=t-1$时，$\delta_{t,t-1}
-=\dfrac{\partial\ell_t}{\partial z_{t-1}}
-=\dfrac{\partial\ell_t}{\partial z_t}\dfrac{\partial z_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_{t-1}}
-=g'(z_{t-1})\cdot\left((U^{[t]})^\top\delta_{t,t}\right)
-=g'(z_{t-1})\cdot(U^\top\delta_{t,t})$。
+对于第$t-1$层，也即$k=t-1$时，$\delta_{t,t-1}=\dfrac{\partial\ell_t}{\partial z_{t-1}}=\dfrac{\partial\ell_t}{\partial z_t}\dfrac{\partial z_t}{\partial h_t}\dfrac{\partial h_t}{\partial z_{t-1}}=g'(z_{t-1})\cdot\left((U^{[t]})^\top\delta_{t,t}\right)=g'(z_{t-1})\cdot(U^\top\delta_{t,t})$。
 
 对于第$t-2$层，也即$k=t-2$时，$\delta_{t,t-2}=\dfrac{\partial\ell_t}{\partial z_{t-2}}=\dfrac{\partial\ell_t}{\partial z_{t-1}}\dfrac{\partial z_{t-1}}{\partial h_{t-2}}\dfrac{\partial h_{t-2}}{\partial z_{t-2}}=g'(z_{t-2})\cdot\left((U^{[t-1]})^\top\delta_{t,t-1}\right)=g'(z_{t-2})\cdot(U^\top\delta_{t,t-1})$。
 
@@ -122,7 +116,7 @@ $$
 
 在BPTT计算$\delta_{t,k}$时，$\delta_{t,k}=g'(z_k)\cdot(U^\top\delta_{t,k+1})$这一递推式意味着每次计算更早的$k$时，就要先乘一次$U$再乘一次$g'(z_k)$。这形成了一种累乘效应：从整体上来看，只要这个累乘没有恰好达到某个平衡点，而是“每次缩小一点点”或是“每次放大一点点”，就会随着BPTT中$k$的减小而出现“梯度消失(vanishing gradient)”或者“梯度爆炸(exploding gradient)”。“梯度爆炸”意味着用来更新的梯度会越来越大，这会使得训练过程中参数总是在剧烈地震荡，导致无法收敛。
 
-如果说我们可以用梯度裁剪（超链接TODO）等方法控制“梯度爆炸”的问题，那么“梯度消失”则对应着一个更无法绕开的问题：“梯度消失”意味着$k$越小的层越没法参与到梯度下降的更新过程中来，所以模型总是容易把注意力放在更近的历史信息而不是更早的历史信息里。例如在一个自然语言的例子里，当我们要预测“The writer of the books ___”时，正确答案是“is”，因为主语是“writer”。但是如果出现梯度消失，模型总是容易更关注更近的对象，于是容易根据复数名词books回答“are”。
+如果说我们可以用[梯度裁剪](/post/19wpor/#gradient-clipping)等方法控制“梯度爆炸”的问题，那么“梯度消失”则对应着一个更无法绕开的问题：“梯度消失”意味着$k$越小的层越没法参与到梯度下降的更新过程中来，所以模型总是容易把注意力放在更近的历史信息而不是更早的历史信息里。例如在一个自然语言的例子里，当我们要预测“The writer of the books (?)”时，正确答案是“is”，因为主语是“writer”。但是如果出现梯度消失，模型总是容易更关注更近的对象，于是容易根据复数名词books回答“are”。
 
 ### LSTM Architecture
 
