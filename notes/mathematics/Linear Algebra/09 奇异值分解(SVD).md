@@ -63,7 +63,7 @@ AA^\top \left(\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}\right)=\lambda_
 $$
 这意味着，$\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}$恰好是矩阵$AA^\top$（注意不是$A^\top A$）的特征向量，而每个$A^\top A$的特征值$\lambda_i$恰好也是$AA^\top$的特征值！直觉上我们已经感受到，$A^\top A$和$AA^\top$有完全相同的特征值，但我们还需要小心的验证这个断言。我们已经知道这两个矩阵拥有“相同种类”的特征值，但还不知道每个数值的特征值个数是否相同。其实这也是容易验证的，因为我们已经知道$v_i$是线性独立的，$\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}$也是线性独立的。每个$v_i$占了一维来对应$\lambda_i$，而每个$\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}$也占了一维来对应$\lambda_i$。因此每个$\lambda_i$在$A^\top A$和$AA^\top$中的维数（即代数重数和几何重数，它们是相等的）是相等的。综上，$A^\top A$和$AA^\top$有完全相同的特征值。
 
-$v_1,\cdots,v_r$可以扩展为$\R^n$的一组基$v_1,\cdots,v_n$，同时依然保证它们是标准正交的特征向量，对于每个$i$都有$A^\top A v_i=\lambda_iv_i$。同时，我们令$u_i=\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}$，同时把$u_1,\cdots,u_r$也扩展为$\R^m$的一组基$u_1,\cdots,u_m$，同时保证它们是两两正交的单位向量。于是我们令$V = \begin{bmatrix}v_1 & \cdots & v_n\end{bmatrix},U=\begin{bmatrix}u_1 & \cdots & u_m\end{bmatrix}$，令$\sigma_i=\sqrt{\lambda_i}$，就有：
+$v_1,\cdots,v_r$可以扩展为$\mathbb{R}^n$的一组基$v_1,\cdots,v_n$，同时依然保证它们是标准正交的特征向量，对于每个$i$都有$A^\top A v_i=\lambda_iv_i$。同时，我们令$u_i=\dfrac{1}{\sqrt{\lambda_{i}}} A \boldsymbol{v}_{i}$，同时把$u_1,\cdots,u_r$也扩展为$\mathbb{R}^m$的一组基$u_1,\cdots,u_m$，同时保证它们是两两正交的单位向量。于是我们令$V = \begin{bmatrix}v_1 & \cdots & v_n\end{bmatrix},U=\begin{bmatrix}u_1 & \cdots & u_m\end{bmatrix}$，令$\sigma_i=\sqrt{\lambda_i}$，就有：
 $$
 AV=\left[\begin{array}{llllll}
 \boldsymbol{u}_{1} & \ldots & \boldsymbol{u}_{r} & \boldsymbol{u}_{r+1} & \ldots & \boldsymbol{u}_{m}
@@ -97,7 +97,7 @@ $$
 
 ### 直线拟合
 
-给出$\R^n$中的$m$个点$a_1,\cdots,a_m$（点和向量是等价的），要想找到一条直线（用单位向量$w$表示），使得所有点到直线的距离平方和最小，这就是直线的拟合问题。
+给出$\mathbb{R}^n$中的$m$个点$a_1,\cdots,a_m$（点和向量是等价的），要想找到一条直线（用单位向量$w$表示），使得所有点到直线的距离平方和最小，这就是直线的拟合问题。
 
 考虑$a_i$在$w$上的投影$p_i$，那么我们要最小化$\sum\limits_{i \in [n]}d_i^2=\sum\limits_{i \in [n]}a_i^2-\sum\limits_{i \in [n]}p_i^2$就等价于最大化$\sum\limits_{i \in [n]}p_i^2$。而$p_i^2=(w \cdot a_i)^2$。如果我们构造矩阵$A=\begin{bmatrix}a_1^\top \\ \vdots \\ a_m^\top \end{bmatrix}$，那么我们只需最大化$(Aw)^2$，即最大化$\|Aw\|$。
 
@@ -110,7 +110,7 @@ $，因此得到$Aw$在$u_1,\cdots,u_m$这组基下的坐标为$(\sigma_1c_1,\cd
 
 ### 子空间拟合
 
-同直线拟合类似，现在我们要找到一个子空间，使得给出$\R^n$中的$m$个点$a_1,\cdots,a_m$到子空间$W$的距离平方和最小。为了找到这样的子空间，只需要找到$W$的一组基$w_1,\cdots,w_k$。而$a_i$到$W$的距离平方就是$a_i^2$减去其在$W$上的投影向量的平方（我们曾经在正交性中证明过这一点），因此要最小化这个距离平方和，就是最大化$\sum\limits_{i \in [m]}p_i^2$。
+同直线拟合类似，现在我们要找到一个子空间，使得给出$\mathbb{R}^n$中的$m$个点$a_1,\cdots,a_m$到子空间$W$的距离平方和最小。为了找到这样的子空间，只需要找到$W$的一组基$w_1,\cdots,w_k$。而$a_i$到$W$的距离平方就是$a_i^2$减去其在$W$上的投影向量的平方（我们曾经在正交性中证明过这一点），因此要最小化这个距离平方和，就是最大化$\sum\limits_{i \in [m]}p_i^2$。
 
 我们也曾经证明过，如果我们选取$W$的标准正交基，就一定满足$p_i=\sum\limits_{j \in [k]}w_j w_j^\top a_i$，即一个向量在某个子空间上的投影恰好等于其在标准正交基的每个向量上的投影之和，“正交”是具有这种“独立性”的。于是，$p_i=\sum\limits_{j \in [k]}(w_j^\top a_i)w_j$，这可以理解为$p_i$在$\{w_{1..k}\}$这组基下的坐标是$(w_1^\top a_i,\cdots,w_k^\top a_i)$。再次根据标准正交基下向量的长度和其坐标向量的长度相等，得到$p_i^2=\sum\limits_{j \in [k]}(w_j^\top a_i)^2$。
 

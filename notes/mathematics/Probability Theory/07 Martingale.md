@@ -13,7 +13,7 @@
 
 在大多数应用场景下，我们只需要$X$是离散的就够了。但我们能够定义$X$是连续情形下的$\mathbb{E}[Y\mid X]$。
 
-首先，如果$X,Y$有joint density，那么可以直接仿照离散情形写出$\mathbb{E}[Y\mid X=x]=\displaystyle\int_\R y \cdot f_{Y\mid X}(y\mid x)\text{d}y$，它就是一个随机变量。
+首先，如果$X,Y$有joint density，那么可以直接仿照离散情形写出$\mathbb{E}[Y\mid X=x]=\displaystyle\int_{\mathbb{R}} y \cdot f_{Y\mid X}(y\mid x)\text{d}y$，它就是一个随机变量。
 
 而如果joint density不存在，问题就变得复杂。本质上，我们要对于一个$\sigma$-algebra $G$定义$\mathbb{E}[Y \mid G]$。对于固定的$G$，我们观察到对于离散的随机变量会满足两个性质：
 
