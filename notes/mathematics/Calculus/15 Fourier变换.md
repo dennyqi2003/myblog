@@ -1,7 +1,7 @@
 [^Date]: 2024.01.30
 [^Title]: 傅里叶变换
 [^Tag]: Mathematics, Calculus
-[^Order]: 15
+[^Order]: 12
 
 ## Fourier变换及其逆变换
 
