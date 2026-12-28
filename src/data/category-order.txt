@@ -15,10 +15,6 @@
 # Rebuild (npm run build) after editing.
 
 Philosophy
-Physics
-  Classical Physics
-  Relativity
-  Quantum Mechanics
 Mathematics
   Mathematical Logic
   Set Theory
@@ -63,6 +59,10 @@ Informatics
     Reinforcement Learning
     Language Models
     Harness Engineering
+Physics
+  Classical Physics
+  Relativity
+  Quantum Mechanics
 Music
   Tonal Music
     Tonal Harmony
