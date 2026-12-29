@@ -52,13 +52,13 @@
 
 ## 选择停时定理
 
-我们已经看到对于$\mathcal{F}_n$上的martingale $X_n$，对于任何$n\in\N$满足$\mathbb{E}[X_n]=\mathbb{E}[X_0]$。现在我们想知道如果把下标$n$换做一个随机变量，这一事实还是否成立。特别地，我们把$n$换成一个称为stopping time(停时)的随机变量$\tau$。stopping time随机变量满足对于任意的$n \in \N$，可以由$n$轮以前的信息决定$\tau$是否大于$n$。例如，玩游戏时如果玩$\tau$把之后停下，那么把stopping time设定为“连赢5把就不玩了”就是一个停时，因为在任何一轮游戏结束后有没有连赢五把都是这之前的游戏结果决定的。严格地，我们定义$\tau$是随机变量$\Omega\to \N$，满足$\forall n>0$，$\mathbb{1}[\tau > n]$都是$\mathcal{F}_n$可测的。容易发现，$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$此时不总是成立的了，在最初的martingale的例子中，每次停下来时都恰好赢了一块钱，因此$\mathbb{E}[X_\tau]=1$，而$\mathbb{E}[X_0]=0$。
+我们已经看到对于$\mathcal{F}_n$上的martingale $X_n$，对于任何$n\in\mathbb{N}$满足$\mathbb{E}[X_n]=\mathbb{E}[X_0]$。现在我们想知道如果把下标$n$换做一个随机变量，这一事实还是否成立。特别地，我们把$n$换成一个称为stopping time(停时)的随机变量$\tau$。stopping time随机变量满足对于任意的$n \in \mathbb{N}$，可以由$n$轮以前的信息决定$\tau$是否大于$n$。例如，玩游戏时如果玩$\tau$把之后停下，那么把stopping time设定为“连赢5把就不玩了”就是一个停时，因为在任何一轮游戏结束后有没有连赢五把都是这之前的游戏结果决定的。严格地，我们定义$\tau$是随机变量$\Omega\to \mathbb{N}$，满足$\forall n>0$，$\mathbb{1}[\tau > n]$都是$\mathcal{F}_n$可测的。容易发现，$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$此时不总是成立的了，在最初的martingale的例子中，每次停下来时都恰好赢了一块钱，因此$\mathbb{E}[X_\tau]=1$，而$\mathbb{E}[X_0]=0$。
 
 所以我们想要探究使得$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$的stopping time $\tau$应当满足的条件。我们有以下“选择停时定理(optional stopping theorem, OST)”，它指出满足下列三个条件之一就一定成立$\mathbb{E}[X_\tau]=\mathbb{E}[X_0]$：
 
 - ① $\tau$ a.s. 有界（也即$\exists M>0,\Pr[\tau\leq M]=1$）；
 - ② $\Pr[\tau < \infty]=1$且$\exists M$使得$|X_i|\leq M$对任意$i \leq \tau$成立；
-- ③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \N$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。
+- ③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \mathbb{N}$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。
 
 我们先来看看OST的强大作用，之后再证明它的正确性。
 
@@ -90,7 +90,7 @@
 
 ② $\Pr[\tau < \infty]=1$且$\exists M$使得$|X_i|\leq M$对任意$i \leq \tau$成立。考虑放缩：$\mathbb{E}[\mathbb{1}[\tau>n]\cdot(X_\tau-X_n)]]\leq \mathbb{E}[\mathbb{1}[\tau>n]\cdot(|X_\tau|+|X_n|]\leq 2M\cdot \mathbb{E}[\mathbb{1}[\tau>n]] =2M\cdot \Pr[\tau>n]$，$n\to\infty$时$\Pr[\tau>n]\to 0$。
 
-③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \N$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。这里我们要$从\mathbb{E}[\mathbb{1}[\tau>n]\cdot(X_\tau-X_n)]$出发构造出$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]$的形式，为此我们首先做裂项$\mathbb{E}[\sum\limits_{k=n}^{\infty}\left((X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\right)]$，容易验证这与$从\mathbb{E}[\mathbb{1}[\tau>n]\cdot(X_\tau-X_n)]$是恒等的。做放缩$\mathbb{E}[\sum\limits_{k=n}^{\infty}\left((X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\right)]\leq \mathbb{E}[\sum\limits_{k=n}^{\infty}\left(|X_{k+1}-X_k|\cdot \mathbb{1}[\tau>k]\right)]$后求和的每一项都是非负的，那么根据Monotone Convergence Theorem(MCT，单调收敛定理)可以交换期望和求和，得到$\sum\limits_{k=n}^{\infty}\mathbb{E}[(X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]]$。接下来是一个重要且常用的技巧，根据条件期望的Tower Rule，我们可以把它写成$\sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{E}[(X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\mid \mathcal{F}_k]]$。那么因为$\tau$的性质可以提出写作$\sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{1}[\tau>k]\cdot \mathbb{E}[(X_{k+1}-X_k)\mid \mathcal{F}_k]]$。这样我们就得到想要的结构了，因此有$\leq \sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{1}[\tau>k]\cdot M]=M\cdot \sum\limits_{k=n}^{\infty}\Pr[\tau>k]$。而我们知道$\mathbb{E}[\tau]=	\sum\limits_{k=1}^{\infty} \Pr[\tau > k]$，而条件告知我们$\mathbb{E}[\tau]<\infty$，所以这个级数的tail一定趋向0。也即当$n\to \infty$时，$\sum\limits_{k=n}^{\infty}\Pr[\tau>k]\to 0$。证毕。
+③ $\mathbb{E}[\tau]<\infty$且$\exists M$使得$\forall i \in \mathbb{N}$都有$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]\leq M$。这里我们要$从\mathbb{E}[\mathbb{1}[\tau>n]\cdot(X_\tau-X_n)]$出发构造出$\mathbb{E}[|X_{i+1}-X_i|\mid \mathcal{F}_i]$的形式，为此我们首先做裂项$\mathbb{E}[\sum\limits_{k=n}^{\infty}\left((X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\right)]$，容易验证这与$从\mathbb{E}[\mathbb{1}[\tau>n]\cdot(X_\tau-X_n)]$是恒等的。做放缩$\mathbb{E}[\sum\limits_{k=n}^{\infty}\left((X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\right)]\leq \mathbb{E}[\sum\limits_{k=n}^{\infty}\left(|X_{k+1}-X_k|\cdot \mathbb{1}[\tau>k]\right)]$后求和的每一项都是非负的，那么根据Monotone Convergence Theorem(MCT，单调收敛定理)可以交换期望和求和，得到$\sum\limits_{k=n}^{\infty}\mathbb{E}[(X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]]$。接下来是一个重要且常用的技巧，根据条件期望的Tower Rule，我们可以把它写成$\sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{E}[(X_{k+1}-X_k)\cdot \mathbb{1}[\tau>k]\mid \mathcal{F}_k]]$。那么因为$\tau$的性质可以提出写作$\sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{1}[\tau>k]\cdot \mathbb{E}[(X_{k+1}-X_k)\mid \mathcal{F}_k]]$。这样我们就得到想要的结构了，因此有$\leq \sum\limits_{k=n}^{\infty}\mathbb{E}[\mathbb{1}[\tau>k]\cdot M]=M\cdot \sum\limits_{k=n}^{\infty}\Pr[\tau>k]$。而我们知道$\mathbb{E}[\tau]=	\sum\limits_{k=1}^{\infty} \Pr[\tau > k]$，而条件告知我们$\mathbb{E}[\tau]<\infty$，所以这个级数的tail一定趋向0。也即当$n\to \infty$时，$\sum\limits_{k=n}^{\infty}\Pr[\tau>k]\to 0$。证毕。
 
 ## Convergence of Martingale
 

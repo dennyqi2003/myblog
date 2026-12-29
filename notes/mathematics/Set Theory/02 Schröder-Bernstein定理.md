@@ -29,9 +29,9 @@
 
 (2) $\forall a \in A^\ast, \exists b \in B^\ast, g(b) = a$；
 
-对于(1)，我们已知$\forall b\in B^\ast,\exists c \in A, g(b) = c$。那么只需证明$\forall n\in \N,c \notin C_n$。假设 $c \in C_n$，分类讨论：若$n = 0$，那么$c\in C_0=A\setminus g(B)$，因此$c\not\in g(B)$，与$g(b)=c$矛盾；若$n = m + 1$，那么$c \in C_{m+1}$，其中$C_{m+1}=A_{m+1}\setminus g(B_{m+1})$，因此$c\not\in g(B_{m+1})$，也即$g(b)\not\in g(B_{m+1})$，也即$b\not\in B_{m+1}$，也即$b\in \bigcup_{i=0}^{m}D_i$。而$b\in B^\ast$，矛盾。综上，$c \in A^\ast$。因此取$a=c$即可。
+对于(1)，我们已知$\forall b\in B^\ast,\exists c \in A, g(b) = c$。那么只需证明$\forall n\in \mathbb{N},c \notin C_n$。假设 $c \in C_n$，分类讨论：若$n = 0$，那么$c\in C_0=A\setminus g(B)$，因此$c\not\in g(B)$，与$g(b)=c$矛盾；若$n = m + 1$，那么$c \in C_{m+1}$，其中$C_{m+1}=A_{m+1}\setminus g(B_{m+1})$，因此$c\not\in g(B_{m+1})$，也即$g(b)\not\in g(B_{m+1})$，也即$b\not\in B_{m+1}$，也即$b\in \bigcup_{i=0}^{m}D_i$。而$b\in B^\ast$，矛盾。综上，$c \in A^\ast$。因此取$a=c$即可。
 
-对于(2)，我们有$\forall a\in A^\ast,\exists d \in B, g(b) = a$。否则，$a\not\in g(B)$，也即$a\in A\setminus g(B)=C_0$，与$a\in A^\ast$矛盾。那么只需证明$d\in B^\ast$，也即$\forall n\in \N,d \notin D_n$。假设 $d \in D_n$，也即$d\not\in B\setminus \bigcup_{i=0}^{n}D_n=B_{n+1}$，因此$a=g(d)\not\in g(B_{n+1})$，而$a\in A^\ast$，因此$a\in A_{n+1}$，所以$a \in A_{n+1}\setminus g(B_{n+1})$，也即$a \in C_{n+1}$。这与$a \in A^\ast$矛盾。综上，$d \in B^\ast$。因此取$b=d$即可。
+对于(2)，我们有$\forall a\in A^\ast,\exists d \in B, g(b) = a$。否则，$a\not\in g(B)$，也即$a\in A\setminus g(B)=C_0$，与$a\in A^\ast$矛盾。那么只需证明$d\in B^\ast$，也即$\forall n\in \mathbb{N},d \notin D_n$。假设 $d \in D_n$，也即$d\not\in B\setminus \bigcup_{i=0}^{n}D_n=B_{n+1}$，因此$a=g(d)\not\in g(B_{n+1})$，而$a\in A^\ast$，因此$a\in A_{n+1}$，所以$a \in A_{n+1}\setminus g(B_{n+1})$，也即$a \in C_{n+1}$。这与$a \in A^\ast$矛盾。综上，$d \in B^\ast$。因此取$b=d$即可。
 
 综上所述，我们只需令
 
@@ -47,7 +47,7 @@ $h(a) := \begin{cases}  f(a), & \text{if} \, a \in \bigcup_{i=0}^{\infty} C_i \\
 
 以上Schröder-Bernstein定理的证明本身就是构造性的。我们可以由此给出一个$[0,1]\to [0,1)$的双射。其中$f(x)=x/2,g(x)=x$。$C_0=[0,1]\setminus [0,1)=\{1\}$，$D_0=f(C_0)=\{1/2\}$，$A_1=[0,1),B_1=[0,1)\setminus\{1/2\}$，$C_1=\{1/2\}$，$D_1=\{1/4\}$，$A_2=[0,1)\setminus \{1/2\}$，$B_2=[0,1)\setminus\{1/4,1/2\}$，$C_2=\{1/4\},D_2=\{1/8\}$，……以此类推，$A^\ast = B^\ast = [0,1)\setminus\{1/2,1/4,\cdots,1/2^k,\cdots\}$，所以$h$可以构造如下：
 
-$h(x) := \begin{cases}  x/2, & \text{if} \, \exists k\in\N,x=1/2^k \\ x, & \text{if} \, \forall k\in\N,x \neq 1/2^k  \end{cases}$
+$h(x) := \begin{cases}  x/2, & \text{if} \, \exists k\in\mathbb{N},x=1/2^k \\ x, & \text{if} \, \forall k\in\mathbb{N},x \neq 1/2^k  \end{cases}$
 
 这是$[0,1]\to [0,1)$的双射。
 
